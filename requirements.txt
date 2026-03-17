@@ -1,5 +1,5 @@
-﻿streamlit
-openai
-chromadb
-python-dotenv
-tiktoken
+﻿streamlit==1.41.0
+openai==1.58.1
+chromadb==0.5.23
+python-dotenv==1.0.1
+tiktoken==0.8.0
