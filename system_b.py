@@ -14,16 +14,123 @@ import os
 import io
 
 load_dotenv()
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+# ============================================================
+# API KEY — supports both local .env and Streamlit Cloud secrets
+# ============================================================
+
+def get_api_key():
+    """
+    Returns the OpenAI API key.
+    Checks Streamlit secrets first (cloud deployment),
+    then falls back to .env file (local development).
+    """
+    try:
+        return st.secrets["OPENAI_API_KEY"]
+    except Exception:
+        return os.getenv("OPENAI_API_KEY")
+
+# ============================================================
+# OPENAI CLIENT — cached so it is only created once per session
+# ============================================================
+
+@st.cache_resource
+def get_openai_client():
+    """
+    Creates and returns the OpenAI client.
+    Cached by Streamlit so this only runs once.
+    """
+    return OpenAI(api_key=get_api_key())
+
+client = get_openai_client()
 
 # ============================================================
 # SECTION 1 — CONNECT TO CHROMADB
 # ============================================================
-# Connects to the chroma_db folder created in Stage 2.
-# Gets the collection where all 25 documents are stored.
+# On Streamlit Cloud, chroma_db/ does not exist on disk.
+# This function builds the ChromaDB collection automatically
+# at startup by reading the knowledge_base/ documents from
+# GitHub and embedding them using OpenAI.
+#
+# @st.cache_resource means this only runs ONCE per session —
+# not on every user interaction. After the first build,
+# the collection is reused from memory.
 
-chroma_client = chromadb.PersistentClient(path="chroma_db")
-collection = chroma_client.get_collection(name="esl_knowledge_base")
+@st.cache_resource
+def load_chroma_collection():
+    """
+    Builds the ChromaDB collection in memory from
+    the knowledge_base/ documents.
+    Uses EphemeralClient — stores in memory, not on disk.
+    Works on both local machines and Streamlit Cloud.
+    """
+
+    print("Building ChromaDB collection from knowledge base...")
+
+    # EphemeralClient stores data in memory
+    # Works on Streamlit Cloud where disk access is restricted
+    chroma_client = chromadb.EphemeralClient()
+
+    # Create the collection
+    collection = chroma_client.get_or_create_collection(
+        name="esl_knowledge_base"
+    )
+
+    # Knowledge base folder paths
+    base_path = "knowledge_base"
+    layers = {
+        "layer1": os.path.join(base_path, "layer1"),
+        "layer2": os.path.join(base_path, "layer2"),
+        "layer3": os.path.join(base_path, "layer3")
+    }
+
+    document_count = 0
+
+    for layer_name, layer_path in layers.items():
+
+        # Get all .txt files in this layer, sorted
+        files = [f for f in os.listdir(layer_path) if f.endswith(".txt")]
+        files.sort()
+
+        for filename in files:
+
+            file_path = os.path.join(layer_path, filename)
+
+            # Read document content
+            with open(file_path, "r", encoding="utf-8") as f:
+                content = f.read()
+
+            # Create unique ID from filename
+            doc_id = filename.replace(".txt", "")
+
+            # Create embedding using OpenAI
+            embedding_response = client.embeddings.create(
+                model="text-embedding-3-small",
+                input=content
+            )
+            embedding = embedding_response.data[0].embedding
+
+            # Store in ChromaDB
+            collection.add(
+                ids=[doc_id],
+                embeddings=[embedding],
+                documents=[content],
+                metadatas=[{
+                    "layer": layer_name,
+                    "filename": filename,
+                    "source": file_path
+                }]
+            )
+
+            document_count += 1
+            print(f"  Loaded: {filename} ({layer_name})")
+
+    print(f"ChromaDB ready — {document_count} documents loaded.")
+    return collection
+
+
+# Load the collection — builds automatically on first run
+collection = load_chroma_collection()
 
 # ============================================================
 # SECTION 2 — SYSTEM PROMPT
