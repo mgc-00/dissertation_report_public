@@ -1,0 +1,5 @@
+﻿streamlit
+openai
+chromadb
+python-dotenv
+tiktoken
