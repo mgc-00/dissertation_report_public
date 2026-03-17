@@ -1,0 +1,156 @@
+CEFR-CALIBRATED EXPLANATIONS: Formulaic Expression Overuse
+LAYER: 3 — CEFR-Calibrated Explanation Bank
+ERROR ID: L1-10
+LINKED LAYER 1 DOC: L1_10_formulaic_overuse.txt
+
+════════════════════════════════════════
+A1 / A2 EXPLANATION
+════════════════════════════════════════
+
+You know many English phrases from school.
+These phrases are useful! But some phrases are only good
+for formal writing — not for everyday conversation.
+
+FORMAL WRITING PHRASES (use in essays only):
+"First of all, I would like to state that..."
+"In conclusion, it can be said that..."
+"It goes without saying that..."
+
+EVERYDAY CONVERSATION PHRASES (use when speaking):
+"So, I think..."
+"The thing is..."
+"Honestly, I feel like..."
+"To be honest..."
+
+Try to use natural, simple English in conversation.
+It is okay to sound casual when speaking with your tutor.
+
+GOOD PRACTICE:
+Instead of: "First of all, I would like to introduce myself."
+Try: "Hi! My name is Jiyeon and I'm studying English."
+
+Instead of: "It is my opinion that English is very important."
+Try: "I think English is really important for my future."
+
+The simple version sounds more natural in conversation!
+
+════════════════════════════════════════
+B1 / B2 EXPLANATION
+════════════════════════════════════════
+
+South Korea's English education system has historically been
+strongly exam-focused (수능, Suneung; TOEIC; TOEFL). Many
+Korean learners have acquired a large repertoire of formal,
+fixed English phrases suited to test-taking but unnatural
+in authentic communicative contexts.
+
+REGISTER MISMATCH — THE CORE ISSUE:
+Formulaic phrases are not wrong — they are correct English.
+The problem is using formal written phrases in contexts that
+expect informal spoken English, or vice versa.
+
+OVERUSED FORMULAIC PHRASES AND NATURAL ALTERNATIVES:
+
+"First of all, I would like to..."
+→ Natural alternative (spoken): "So, I wanted to..."
+
+"It goes without saying that..."
+→ Natural alternative: "Obviously..." / "Of course..."
+
+"In conclusion, to summarise everything I have mentioned..."
+→ Natural alternative (spoken): "So basically..." / "To wrap up..."
+
+"I strongly believe that it is of utmost importance to..."
+→ Natural alternative: "I think it's really important to..."
+
+"Thank you for giving me this valuable opportunity..."
+→ Natural alternative (spoken): "Thanks for asking!"
+
+THE GOAL — FLEXIBILITY:
+The aim is NOT to forget your formulaic knowledge.
+It is to develop register flexibility — the ability to use
+the right style for the right context.
+
+CONTEXT GUIDE:
+Formal essay / academic writing → formal phrases are appropriate ✅
+Spoken conversation with tutor → natural, relaxed language ✅
+Formal email to professor → formal but not over-elaborate ✅
+Casual class discussion → natural, direct language ✅
+
+HOW TO DEVELOP FLEXIBLE LANGUAGE:
+1. Listen to natural English conversation (podcasts, YouTube)
+2. Notice the phrases real speakers use in casual contexts
+3. Practise generating sentences without fixed templates
+4. In tutoring sessions — try to speak naturally, not
+   "essay English"
+
+════════════════════════════════════════
+C1 EXPLANATION
+════════════════════════════════════════
+
+Formulaic language is a fundamental feature of native-like
+language competence. Research (Wray, 2002; Pawley & Syder, 1983)
+establishes that fluent speakers rely heavily on stored multiword
+units for fast, efficient language processing. The challenge for
+Korean L1 learners at C1 is not removing formulaic language
+but developing native-like selectivity about which formulas
+to use in which contexts.
+
+THE ROLE OF FORMULAIC LANGUAGE IN L2 ACQUISITION:
+Formulaic sequences serve important functions:
+1. Fluency: pre-fabricated chunks reduce processing load
+2. Idiomaticity: native-like expression often requires formulas
+3. Social bonding: recognisable phrases signal group membership
+4. Genre competence: academic and professional genres have
+   characteristic formulaic frames
+
+THE PROBLEM — EXAM-ORIENTED FORMULAIC REPERTOIRE:
+Korean learners' formulaic repertoire is disproportionately
+weighted toward:
+- Test-taking rhetorical structures (5-paragraph essay frames)
+- Formal academic register phrases
+- Fixed opening and closing formulas for written tasks
+- Polite but stilted conversational openers
+
+This repertoire may be:
+1. REGISTER-RESTRICTED: appropriate in written formal contexts
+   only; sounds stilted in spoken interaction
+2. GENRE-RESTRICTED: appropriate for essay writing; sounds
+   unnatural in email, seminar discussion, or casual conversation
+3. OVEREXTENDED: applied across all contexts regardless of
+   appropriateness
+
+DISTINGUISHING PRODUCTIVE FROM PROBLEMATIC FORMULAICITY:
+
+PRODUCTIVE FORMULAICITY (native-like):
+- Collocations: "make a decision", "do homework", "take a risk"
+- Pragmatic routines: "Could I ask you something?"
+- Discourse markers: "Having said that..." / "On the other hand..."
+- Genre-appropriate frames: thesis statements, topic sentences
+
+PROBLEMATIC FORMULAICITY (exam-register transfer):
+- "First of all, I would like to express my sincere gratitude..."
+  (opening formula from formal exam writing — unusual in speech)
+- "In conclusion, it is clear that all of the above points..."
+  (formal essay ending — unnatural in conversation)
+- Repeating the same structural template in every response
+
+DEVELOPING C1 FORMULAIC COMPETENCE:
+At C1, instruction should focus on:
+1. COLLOCATION EXTENSION: widening productive collocation
+   knowledge beyond exam-taught items
+2. REGISTER MAPPING: identifying which formulas belong to
+   which registers and genres
+3. DISCOURSE MARKER SOPHISTICATION: developing a broader
+   range of linking devices beyond the basic test repertoire
+4. CREATIVE COMBINATION: generating novel sentences using
+   partially formulaic frames
+   e.g. "It could be argued that X, though Y complicates
+   this picture"
+
+PEDAGOGICAL NOTE:
+Always affirm the learner's formulaic knowledge as a genuine
+achievement. The goal is extending range and developing
+contextual selectivity — not replacing what has been learned.
+Treat formulaic repertoire as a foundation to build on,
+not a problem to eliminate.

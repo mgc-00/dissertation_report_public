@@ -1,0 +1,55 @@
+ERROR PATTERN: Formulaic Expression Overuse
+LAYER: 1 — Korean L1 Error Pattern Documentation
+ERROR ID: L1-10
+LINGUISTIC LEVEL: Pragmatic
+
+DESCRIPTION:
+Korean L1 learners of English — particularly those educated in
+South Korea's exam-focused English system — frequently over-rely
+on memorised formulaic expressions. This can make their language
+sound repetitive, unnatural, or stilted in authentic communicative
+contexts.
+
+LINGUISTIC CAUSE:
+South Korea's English education system has historically been
+heavily oriented toward standardised examinations (수능, Suneung)
+and formal written English. Students acquire large numbers of
+fixed phrases and expressions that are practised for test contexts.
+When these learners enter authentic communicative situations,
+they may:
+1. Rely on memorised formulas rather than generating novel language
+2. Apply exam-style expressions in inappropriate contexts
+3. Produce grammatically correct but communicatively unnatural responses
+4. Struggle to adapt language creatively to new contexts
+
+COMMON ERROR FORMS:
+- Opening every response with "First of all, I would like to..."
+- "It goes without saying that..." in casual conversation
+- "In conclusion, to sum up everything I have mentioned above..."
+- Over-use of "I think that it is very important to..."
+- Applying essay-writing phrases to spoken or informal contexts
+- Repeating the same grammatical structure across all responses
+
+PROFICIENCY PATTERN:
+A1/A2: High reliance on fixed phrases due to limited generative ability
+B1/B2: Formulaic use is clearly exam-influenced; patterns are identifiable
+C1: Mostly flexible; formulaic patterns emerge under pressure or in formal contexts
+
+CORRECTION PRIORITY:
+LOW-MEDIUM — These patterns rarely cause communication breakdown
+but can limit the learner's perceived communicative competence
+and authenticity.
+
+PEDAGOGICAL NOTE:
+Treat formulaic knowledge as a strength — learners have worked
+hard to acquire these phrases and they are linguistically correct.
+The goal is to help learners understand register and context
+appropriateness, and to build flexible generative language use
+alongside their formulaic repertoire.
+Avoid dismissing memorised language — reframe it as "useful in
+formal/written contexts" and introduce more flexible alternatives
+for spoken or informal situations.
+
+RELATED ERROR PATTERNS:
+- Honorific transfer (L1-08)
+- Directness calibration (L1-09)

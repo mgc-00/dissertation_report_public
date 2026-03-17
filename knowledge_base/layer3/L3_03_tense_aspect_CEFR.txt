@@ -1,0 +1,118 @@
+CEFR-CALIBRATED EXPLANATIONS: Tense and Aspect Errors
+LAYER: 3 — CEFR-Calibrated Explanation Bank
+ERROR ID: L1-03
+LINKED LAYER 1 DOC: L1_03_tense_aspect_errors.txt
+
+════════════════════════════════════════
+A1 / A2 EXPLANATION
+════════════════════════════════════════
+
+In English, we change verbs to show when something happens.
+
+NOW: I eat lunch. / I am eating lunch.
+YESTERDAY: I ate lunch.
+EVERY DAY: I eat lunch.
+
+Some verbs do NOT use -ing.
+These verbs are about thinking and feeling:
+know, want, like, love, hate, understand, remember, believe, need
+
+Say this:  I know the answer. ✅
+NOT this:  I am knowing the answer. ❌
+
+Say this:  I want coffee. ✅
+NOT this:  I am wanting coffee. ❌
+
+This is different from Korean.
+In Korean, you can say these verbs in any form.
+In English, these special verbs don't use -ing.
+
+════════════════════════════════════════
+B1 / B2 EXPLANATION
+════════════════════════════════════════
+
+English has two main verb categories that affect how we
+use tense and aspect:
+
+DYNAMIC VERBS (actions — CAN use progressive -ing):
+run, eat, study, write, speak, build, read
+"I am studying English." ✅
+"She was running when it started to rain." ✅
+
+STATIVE VERBS (states — CANNOT use progressive -ing):
+Mental states: know, understand, believe, think (opinion),
+               remember, forget
+Emotional states: like, love, hate, prefer, want, need, wish
+Perceptual states: see, hear, smell, taste (non-deliberate)
+Relational states: own, belong, contain, consist, include, equal
+
+WRONG: "I am knowing the answer." → CORRECT: "I know the answer."
+WRONG: "She is wanting to leave." → CORRECT: "She wants to leave."
+WRONG: "I am understanding now." → CORRECT: "I understand now."
+
+WHY THIS IS DIFFICULT FOR KOREAN LEARNERS:
+Korean does not restrict progressive aspect to dynamic verbs.
+The Korean -go issda construction can attach to many verb types
+that would be stative in English. This makes the progressive
+feel grammatically possible even with stative verbs — it is
+grammatical in Korean, just not in English.
+
+TENSE ERRORS — PAST TENSE RULE:
+Add -ed to regular verbs for past tense:
+walk → walked / study → studied / stop → stopped
+
+Irregular verbs must be memorised:
+go → went / see → saw / eat → ate / come → came
+
+Always mark past tense in English.
+Do not use present form for past events.
+
+════════════════════════════════════════
+C1 EXPLANATION
+════════════════════════════════════════
+
+The stative/dynamic distinction in English has nuances that
+extend beyond the basic rule. At advanced levels, several
+apparent exceptions and context-sensitive uses require analysis.
+
+THE STATIVE/DYNAMIC DISTINCTION — ADVANCED ANALYSIS:
+
+DUAL-CLASS VERBS — some verbs can be stative OR dynamic
+depending on meaning:
+
+"think":
+Stative (opinion): "I think you are right."
+(NOT: I am thinking you are right.)
+Dynamic (active cognition): "I am thinking about the problem." ✅
+
+"have":
+Stative (possession): "I have a car."
+(NOT: I am having a car.)
+Dynamic (experience): "I am having a great time." ✅
+
+"see":
+Stative (perception): "I see a bird."
+(NOT: I am seeing a bird.)
+Dynamic (meeting): "I am seeing my doctor tomorrow." ✅
+
+"taste" / "smell":
+Stative: "This coffee tastes good."
+Dynamic: "The chef is tasting the soup." ✅
+
+PRESENT PERFECT VS SIMPLE PAST — A KEY DISTINCTION:
+
+Present Perfect: past event with present relevance / unspecified time
+"I have visited Seoul." (experience, time unspecified)
+"I have finished my homework." (recent completion, current relevance)
+
+Simple Past: past event at specified past time
+"I visited Seoul in 2019." (specific time — cannot use present perfect)
+"I finished my homework at 6pm." (specific time)
+
+CRITICAL RULE: Present perfect CANNOT co-occur with specific
+past time adverbials: yesterday, last week, in 2019, at 6pm.
+"I have seen him yesterday." ❌
+"I saw him yesterday." ✅
+
+Korean does not have a present perfect equivalent — this
+distinction must be explicitly mapped and consciously applied.

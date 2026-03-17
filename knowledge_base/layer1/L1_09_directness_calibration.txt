@@ -1,0 +1,67 @@
+ERROR PATTERN: Directness Calibration Errors in Speech Acts
+LAYER: 1 — Korean L1 Error Pattern Documentation
+ERROR ID: L1-09
+LINGUISTIC LEVEL: Pragmatic
+
+DESCRIPTION:
+Korean L1 learners of English sometimes produce speech acts —
+particularly requests, disagreements, and refusals — that are
+calibrated for directness according to Korean communicative
+norms rather than English norms. This can result in responses
+that appear too blunt, too indirect, or pragmatically unusual
+to English speakers.
+
+LINGUISTIC CAUSE:
+Korean communication is heavily influenced by Confucian values
+including the importance of group harmony (눈치, nunchi),
+face preservation, and hierarchical respect. Korean discourse
+strategies often involve:
+- High levels of indirectness in disagreement
+- Contextual implication rather than explicit statement
+- Avoiding direct "no" in refusals
+- Extended contextual framing before a main point
+
+English communication norms, particularly in academic and
+professional contexts, value directness, clarity, and explicit
+statement. However, English also uses a range of hedging and
+softening strategies that differ from Korean patterns.
+
+The mismatch occurs in both directions:
+UNDER-HEDGED (too direct by English norms):
+- "I don't agree."
+- "That is wrong."
+- "I cannot come."
+
+OVER-INDIRECT (too indirect by English norms):
+- Responses that never state the main point explicitly
+- Long contextual preamble before a simple answer
+- Apparent agreement that actually signals disagreement
+
+COMMON ERROR FORMS:
+- Unhedged disagreement: "No, that is not correct." (in peer discussion)
+- Unhedged refusal: "I can't do that."
+- Over-elaborated indirectness in contexts where English expects clarity
+- Omission of "I think", "I believe", "In my opinion" hedges
+- "Maybe... it could be... perhaps not entirely accurate"
+  (avoiding direct disagreement)
+
+PROFICIENCY PATTERN:
+A1/A2: Both under-hedged and over-indirect errors common
+B1/B2: Awareness developing; inconsistent hedging application
+C1: Context-sensitive; errors in unfamiliar or high-stakes interactions
+
+CORRECTION PRIORITY:
+MEDIUM — These errors can cause social friction or
+miscommunication, particularly in academic and professional
+contexts.
+
+PEDAGOGICAL NOTE:
+Explain English hedging and softening strategies explicitly as
+pragmatic tools — "I think", "It seems to me", "I wonder if",
+"Could you possibly...". Acknowledge that Korean communicative
+norms are equally valid and sophisticated. Frame this as
+learning an additional communication code, not replacing Korean norms.
+
+RELATED ERROR PATTERNS:
+- Honorific transfer (L1-08)
+- Formulaic expression overuse (L1-10)

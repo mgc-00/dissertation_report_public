@@ -1,0 +1,100 @@
+CEFR-CALIBRATED EXPLANATIONS: Article Omission and Misuse
+LAYER: 3 — CEFR-Calibrated Explanation Bank
+ERROR ID: L1-01
+LINKED LAYER 1 DOC: L1_01_article_omission.txt
+
+════════════════════════════════════════
+A1 / A2 EXPLANATION (Simple — no grammar terminology)
+════════════════════════════════════════
+
+In English, we use small words before nouns.
+These words are: a, an, the.
+
+"a" and "an" = one thing, not specific
+Example: I have a cat. (= one cat, any cat)
+
+"the" = one specific thing both speakers know about
+Example: I have the cat. (= we both know which cat)
+
+In Korean, we don't use these words.
+That is why it is easy to forget them in English.
+
+Correct: I have a cat.
+Correct: Please open the door.
+Correct: She is a teacher.
+
+Try to remember: most nouns in English need 'a', 'an', or 'the'.
+
+════════════════════════════════════════
+B1 / B2 EXPLANATION (Intermediate — some terminology)
+════════════════════════════════════════
+
+English has three articles: a, an, and the.
+
+THE INDEFINITE ARTICLE (a / an):
+Use 'a' or 'an' when:
+- You are introducing a noun for the first time
+- The noun is non-specific (any one of a category)
+- The noun is singular and countable
+Example: "I saw a film last night." (first mention, non-specific)
+
+THE DEFINITE ARTICLE (the):
+Use 'the' when:
+- The noun has already been mentioned
+- Both speaker and listener know the specific referent
+- The noun is unique (the sun, the moon, the internet)
+Example: "The film was excellent." (already mentioned)
+
+ZERO ARTICLE:
+Use no article with:
+- Uncountable nouns used generally (information, music, water)
+- Plural nouns used generally (cats are independent animals)
+- Proper nouns (Seoul, Korea, Professor Kim)
+
+WHY KOREAN SPEAKERS FIND THIS DIFFICULT:
+Korean does not have an article system. Definiteness in Korean
+is expressed through context and word order, not through
+grammatical determiners. This means the English article system
+is a new grammatical category — it must be consciously learned.
+
+KEY RULE: If the noun is singular and countable, it almost
+always needs an article — a, an, or the.
+
+════════════════════════════════════════
+C1 EXPLANATION (Advanced — full grammatical analysis)
+════════════════════════════════════════
+
+The English article system encodes definiteness and referentiality
+through a grammatical category (determiner) that has no direct
+equivalent in Korean. Korean expresses definiteness through
+discourse-level strategies, demonstrative pronouns (이/그/저),
+and contextual inference rather than obligatory grammatical marking.
+
+THE DEFINITENESS CONTINUUM:
+Articles encode a range of referential distinctions:
+
+1. SPECIFIC INDEFINITE: "A student came to see me."
+   (specific in speaker's mind but new to hearer)
+2. NON-SPECIFIC INDEFINITE: "I need a pen."
+   (any pen will do — non-specific to both)
+3. SPECIFIC DEFINITE: "The student I mentioned came."
+   (mutually identifiable referent)
+4. GENERIC DEFINITE: "The tiger is an endangered species."
+   (genus — formal/scientific register)
+5. GENERIC BARE: "Tigers are endangered."
+   (generic — natural spoken English)
+
+COMMON C1 RESIDUAL ERRORS:
+- Generic vs. specific definite confusion in abstract domains:
+  "The life is complicated." (should be zero article — generic)
+  "The happiness is important." (should be zero article)
+- Over-extension of definite article with proper nouns:
+  "I visited the Korea." (should be zero article)
+- Under-use of definite article in discourse-old contexts:
+  Second-mention noun without 'the' in formal writing
+
+PEDAGOGICAL NOTE:
+At C1, article errors are typically limited to abstract nouns,
+proper noun phrases, and generic constructions. Rule-based
+instruction should focus on these specific environments rather
+than re-teaching the entire article system.

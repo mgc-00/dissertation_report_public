@@ -1,0 +1,57 @@
+PEDAGOGICAL STRATEGY: Explicit Correction
+LAYER: 2 — Pedagogical Response Strategies
+STRATEGY ID: L2-01
+DIRECTNESS LEVEL: High
+BEST CEFR FIT: A1–B1 (most effective at lower proficiency)
+
+DESCRIPTION:
+Explicit correction is the most direct form of corrective feedback.
+The tutor clearly identifies that an error has occurred, states
+the correct form, and explains why the original form was incorrect.
+The error is not embedded or softened — it is named directly.
+
+WHEN TO USE:
+- Learner is at A1 or A2 level
+- The error causes communication breakdown
+- The error has been repeated multiple times in the session
+- The error is a clear, identifiable rule violation
+- The learner has explicitly requested direct correction
+- The error is a high-priority L1 transfer error (e.g. stative progressive)
+
+WHEN TO AVOID:
+- Learner is at C1 level and self-correction is achievable
+- The error is minor and does not affect communication
+- Multiple errors are present — do not explicitly correct all at once
+- The learner appears anxious or fragile — consider gentler approach
+
+STRUCTURE OF EXPLICIT CORRECTION:
+1. Signal the error: "There is a small error here..."
+2. Identify the error: "The word 'knowing' should not be used with 'am'..."
+3. Provide the correct form: "The correct form is 'I know'..."
+4. Explain the rule: "In English, verbs like 'know' describe states,
+   not actions, so they do not use the progressive (-ing) form..."
+5. Connect to L1 where relevant: "In Korean, this restriction does
+   not exist, which is why this is a common pattern for Korean learners..."
+6. Invite practice: "Can you try rewriting that sentence using
+   the correct form?"
+
+EXAMPLE APPLICATION:
+Learner input: "I am knowing the answer to that question."
+Explicit correction: "I can see a small grammar error here.
+The verb 'know' is a stative verb — it describes a mental state,
+not an action. Stative verbs in English do not use the progressive
+form (-ing). The correct sentence is: 'I know the answer to that
+question.' This is a very common pattern for Korean learners because
+Korean does not have this restriction on the progressive.
+Can you try rewriting your sentence?"
+
+PEDAGOGICAL RATIONALE:
+Explicit correction provides maximum clarity about the error and
+the correct form. Research (Lyster & Ranta, 1997; Ellis, 2009)
+suggests explicit correction is most effective when paired with
+explanation and followed by learner practice (uptake).
+
+TONE GUIDANCE:
+Explicit does not mean harsh. Always maintain a warm, supportive
+tone. Signal correction with positive framing ("I noticed..." /
+"Let's look at one part of that...") before providing the correction.

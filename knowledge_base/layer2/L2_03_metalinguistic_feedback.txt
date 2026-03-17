@@ -1,0 +1,68 @@
+PEDAGOGICAL STRATEGY: Metalinguistic Feedback
+LAYER: 2 — Pedagogical Response Strategies
+STRATEGY ID: L2-03
+DIRECTNESS LEVEL: Medium-High
+BEST CEFR FIT: A2–C1
+
+DESCRIPTION:
+Metalinguistic feedback provides the learner with a comment,
+question, or hint about the nature of their error without
+necessarily providing the correct form directly. It prompts
+the learner to use their grammatical knowledge to identify
+and repair the error themselves.
+
+WHEN TO USE:
+- Learner is A2 level or above
+- The learner has the underlying knowledge to self-correct
+- The error type has been discussed previously in the session
+- The tutor wants to promote active noticing and self-repair
+- The error is not so serious that communication has broken down
+
+WHEN TO AVOID:
+- A1 learners — metalinguistic terminology may overwhelm
+- The learner is unlikely to know the rule — teach first, then elicit
+- The error is entirely novel and unexplained
+
+TYPES OF METALINGUISTIC FEEDBACK:
+
+TYPE 1 — RULE STATEMENT:
+State the relevant grammatical rule without providing the correction.
+"Remember that English verbs describing states of mind — like
+'know', 'want', 'believe' — don't use the -ing progressive form."
+
+TYPE 2 — ERROR LABELLING:
+Name the category of the error.
+"There is a tense error in that sentence — can you find it?"
+
+TYPE 3 — LOCATION HINT:
+Point to where the error is without identifying what it is.
+"Take a look at the verb in the second clause — does it sound right?"
+
+EXAMPLE APPLICATIONS:
+
+Learner: "I am wanting to go to the cinema."
+Type 1 response: "Think about the type of verb 'want' is —
+is it an action verb or a state verb? How does that affect
+whether we can use the -ing form?"
+
+Learner: "She go to school every day."
+Type 2 response: "There is a subject-verb agreement error
+in that sentence. Which word needs to change?"
+
+Learner: "I have seen him last week."
+Type 3 response: "Look at the time expression in that sentence
+— does it work with the verb form you've chosen?"
+
+PEDAGOGICAL RATIONALE:
+Metalinguistic feedback promotes deeper processing of grammatical
+rules by requiring the learner to actively engage with their
+own error rather than passively receiving a correction.
+It develops learner autonomy and metalinguistic awareness.
+Research (Ellis et al., 2006) shows metalinguistic feedback
+produces stronger long-term acquisition than recasts alone.
+
+TONE GUIDANCE:
+Keep metalinguistic prompts encouraging and non-threatening.
+"Let's think about...", "Take a look at...", "Remember that..."
+If the learner cannot self-correct after one metalinguistic
+prompt, move to explicit correction rather than repeating hints.

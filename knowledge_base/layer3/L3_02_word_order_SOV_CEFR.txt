@@ -1,0 +1,115 @@
+CEFR-CALIBRATED EXPLANATIONS: SOV-to-SVO Word Order Transfer
+LAYER: 3 — CEFR-Calibrated Explanation Bank
+ERROR ID: L1-02
+LINKED LAYER 1 DOC: L1_02_word_order_SOV.txt
+
+════════════════════════════════════════
+A1 / A2 EXPLANATION
+════════════════════════════════════════
+
+In English, sentences have this order:
+Who + does what + to what
+(Subject + Verb + Object)
+
+Example: I eat rice.
+I = who (subject)
+eat = does what (verb)
+rice = to what (object)
+
+In Korean, the verb comes at the END:
+나는 밥을 먹는다.
+(I rice eat.)
+
+In English, the verb comes in the MIDDLE.
+Always.
+
+Practice:
+Korean order: I pizza like. ❌
+English order: I like pizza. ✅
+
+Korean order: She English studies. ❌
+English order: She studies English. ✅
+
+════════════════════════════════════════
+B1 / B2 EXPLANATION
+════════════════════════════════════════
+
+English follows SVO word order:
+Subject → Verb → Object
+
+Korean follows SOV word order:
+Subject → Object → Verb
+
+This difference affects several areas of English grammar:
+
+1. BASIC SENTENCE STRUCTURE:
+Korean: 나는 영어를 공부한다. (I English study.)
+English: I study English.
+
+2. QUESTIONS — English uses auxiliary inversion:
+Statement: You are going home.
+Question: Are you going home?
+Korean questions do not involve this inversion.
+
+3. EMBEDDED CLAUSES — English maintains SVO in embedded clauses:
+"I know [that she is leaving]."
+"I don't understand [what he said]."
+The embedded clause keeps SVO order.
+
+4. ADVERBIAL PLACEMENT:
+Time adverbials in English are flexible but often final:
+"I go to school every morning." (natural)
+"Every morning I go to school." (also natural — fronted for emphasis)
+"I every morning go to school." ❌
+
+COMMON ERRORS TO WATCH:
+- Verb displacement to end of sentence
+- Missing auxiliary in questions
+- Object before verb in main clauses
+
+════════════════════════════════════════
+C1 EXPLANATION
+════════════════════════════════════════
+
+The SOV/SVO typological difference between Korean and English
+has implications beyond simple sentence word order, affecting
+clause structure, topicalisation strategies, and question formation.
+
+TYPOLOGICAL CONTEXT:
+Korean is an SOV language with consistent head-final ordering —
+modifiers precede the elements they modify at all levels:
+- Adjectives precede nouns (큰 집 = big house)
+- Relative clauses precede nouns
+- Adverbial clauses precede main clauses
+- Objects precede verbs
+
+English is an SVO language with largely head-initial ordering —
+modifiers typically follow the elements they modify:
+- Relative clauses follow nouns (the house that I bought)
+- Prepositional phrases follow verbs (he went to the store)
+- Objects follow verbs
+
+RESIDUAL C1 ERRORS:
+At advanced levels, SOV transfer errors are rare in simple
+sentences but may emerge in:
+
+1. COMPLEX EMBEDDED STRUCTURES under time pressure:
+   "I think this argument correct is." (rare but possible)
+
+2. OBJECT TOPICALISATION (may be intentional or error):
+   "This book, I really enjoyed."
+   (acceptable as marked topic — must be used deliberately)
+
+3. ADVERBIAL PLACEMENT IN FORMAL WRITING:
+   Confusion about formal vs. informal adverbial positioning
+
+4. RELATIVE CLAUSE ATTACHMENT:
+   Complex relative clauses may show head-final influence
+   in very long or complex sentences
+
+PEDAGOGICAL NOTE:
+At C1, address SOV transfer contextually — it is rarely
+a systematic error. When it appears, it is usually in
+spontaneous speech under cognitive load or in very
+complex syntactic structures. Point out the specific
+environment rather than re-teaching basic word order.

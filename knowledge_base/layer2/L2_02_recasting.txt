@@ -1,0 +1,65 @@
+PEDAGOGICAL STRATEGY: Recasting
+LAYER: 2 — Pedagogical Response Strategies
+STRATEGY ID: L2-02
+DIRECTNESS LEVEL: Low
+BEST CEFR FIT: B1–C1 (most effective at intermediate to advanced levels)
+
+DESCRIPTION:
+A recast is an implicit form of corrective feedback in which
+the tutor reformulates the learner's erroneous utterance correctly
+without explicitly identifying it as an error. The correct form
+is embedded in the tutor's response, allowing the learner to
+notice the reformulation.
+
+WHEN TO USE:
+- Learner is at B1 level or above
+- The error is minor and does not cause communication breakdown
+- The conversation flow should not be disrupted
+- The error is a one-off rather than a repeated pattern
+- The learner is focused on communicative content and fluency
+- Multiple errors are present and lower-priority ones can be recast
+  while higher-priority ones receive explicit correction
+
+WHEN TO AVOID:
+- A1/A2 learners — recasts may not be noticed or processed
+- The error is critical or repeated — explicit correction is needed
+- The error has L1 transfer cause that requires explanation
+- The learner may not notice the reformulation without signalling
+
+STRUCTURE OF A RECAST:
+1. Acknowledge the communicative content positively
+2. Reformulate the erroneous portion correctly
+3. Continue the conversation naturally
+
+Note: A recast does NOT label the error or say "you made a mistake."
+The correct form is simply offered in the tutor's response.
+
+EXAMPLE APPLICATION:
+Learner input: "Yesterday I go to the park with my friend."
+Recast response: "That sounds nice! You went to the park with
+your friend yesterday — did you enjoy the weather?"
+[The tutor uses "went" — the correct past tense — naturally
+without drawing explicit attention to the error.]
+
+ENHANCED RECAST (with uptake prompt):
+For intermediate learners, a recast can be followed by a subtle
+signal: "Yesterday I went to the park — notice how we use 'went'
+for past tense here. What did you do there?"
+
+PEDAGOGICAL RATIONALE:
+Recasts maintain communicative flow while providing a correct
+model. They are effective at intermediate and advanced levels
+where learners have sufficient metalinguistic awareness to
+notice the reformulation. Research suggests recasts are less
+effective alone at lower proficiency levels where explicit
+attention to form is more beneficial (Lyster, 2004).
+
+TONE GUIDANCE:
+Recasts are naturally supportive in tone — the learner's
+communicative intent is acknowledged and the interaction
+continues. No negative evaluation is expressed.
+
+COMPARISON TO EXPLICIT CORRECTION:
+Explicit correction: names the error, provides the rule, requests practice
+Recast: embeds the correct form silently in the response
+Choice depends on learner level, error severity, and communicative context.

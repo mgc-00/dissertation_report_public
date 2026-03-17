@@ -1,0 +1,77 @@
+PEDAGOGICAL STRATEGY: Elicitation
+LAYER: 2 — Pedagogical Response Strategies
+STRATEGY ID: L2-05
+DIRECTNESS LEVEL: Medium
+BEST CEFR FIT: A2–C1
+
+DESCRIPTION:
+Elicitation prompts the learner to self-correct by pausing
+at the point of error and inviting the learner to complete
+or repair the utterance themselves. It is more direct than
+a clarification request but less direct than explicit correction.
+
+WHEN TO USE:
+- The learner is A2 or above and has the knowledge to self-correct
+- The error type is one that has been discussed in the session
+- The tutor wants to promote active self-monitoring
+- There is time and conversational space to pause for self-repair
+- The error is a high-frequency pattern worth reinforcing
+
+WHEN TO AVOID:
+- A1 learners — they may not have the knowledge to fill the gap
+- The learner seems anxious or self-conscious — pressure to
+  self-correct may increase anxiety
+- Novel error types the learner has never been taught — teach first
+
+FORMS OF ELICITATION:
+
+COMPLETION ELICITATION (pause at the error point):
+Learner: "I am wanting to study English."
+Tutor: "I... ?" (pause, inviting correction)
+Or: "I _______ to study English. Can you complete that?"
+
+QUESTION ELICITATION (direct question about the error):
+"Can you think of another way to say that?"
+"Is there a different form of that verb you could use?"
+"Try saying that sentence again — what changes?"
+
+REPETITION WITH RISING INTONATION (spoken only):
+Tutor repeats the erroneous part with rising intonation,
+signalling that something needs attention.
+(Note: only applicable in spoken interaction)
+
+EXAMPLE APPLICATIONS:
+
+Learner: "I go to school yesterday."
+Elicitation: "You _____ to school yesterday. What's the verb form?"
+
+Learner: "Is very hot today."
+Elicitation: "_____ very hot today. Something is missing at
+the beginning — can you find it?"
+
+Learner: "She explained me the grammar."
+Elicitation: "She explained... — how does that verb work
+with the person receiving the explanation?"
+
+PEDAGOGICAL RATIONALE:
+Elicitation is one of the most powerful feedback strategies
+for developing self-monitoring and learner autonomy. When
+learners successfully self-correct through elicitation, the
+learning is deeper and more durable than when the correct
+form is simply provided. Research (Lyster & Ranta, 1997)
+found elicitation produces among the highest uptake rates
+of all feedback types.
+
+UPTAKE AND REPAIR:
+If the learner successfully self-corrects:
+→ Acknowledge it explicitly: "Exactly right — well done for
+  catching that." Then continue.
+
+If the learner cannot self-correct:
+→ Move to metalinguistic feedback or explicit correction.
+  Never leave a learner stranded without resolution.
+
+TONE GUIDANCE:
+Elicitation should feel encouraging, not interrogatory.
+"Let's try that again...", "Almost there — one small change...",
+"You've got this — try once more."

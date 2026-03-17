@@ -1,0 +1,146 @@
+CEFR-CALIBRATED EXPLANATIONS: Fricative Substitution
+LAYER: 3 — CEFR-Calibrated Explanation Bank
+ERROR ID: L1-07
+LINKED LAYER 1 DOC: L1_07_fricative_substitution.txt
+
+IMPORTANT NOTE FOR ALL PROFICIENCY LEVELS:
+This is a phonological (pronunciation) error. It cannot be
+observed in written text. Only address this explanation when:
+- The learner has explicitly asked about pronunciation
+- The learner has mentioned difficulty with these sounds
+- The conversation topic is explicitly about spoken English
+
+════════════════════════════════════════
+A1 / A2 EXPLANATION
+════════════════════════════════════════
+
+English has some sounds that do not exist in Korean.
+These four sounds are the most difficult for Korean speakers:
+
+1. /f/ — "fish", "food", "life", "coffee"
+   Put your top teeth on your bottom lip. Push air through.
+   In Korean: this sound becomes /p/ → "pish" ❌
+
+2. /v/ — "video", "very", "love", "voice"
+   Same position as /f/ but add your voice.
+   In Korean: this sound becomes /b/ → "bery" ❌
+
+3. /th/ voiceless — "think", "three", "thank", "tooth"
+   Put your tongue between your teeth. Push air through.
+   In Korean: this becomes /s/ or /t/ → "sink" or "tink" ❌
+
+4. /th/ voiced — "this", "the", "that", "mother"
+   Same as above but add your voice.
+   In Korean: this becomes /d/ → "dis" ❌
+
+These are not mistakes — these sounds simply do not exist
+in Korean. You need to learn the new mouth positions.
+Practice in front of a mirror is very helpful.
+
+════════════════════════════════════════
+B1 / B2 EXPLANATION
+════════════════════════════════════════
+
+Korean does not have labiodental fricatives (/f/, /v/) or
+dental fricatives (/th/ voiceless, /th/ voiced) in its
+phoneme inventory. Korean learners substitute the nearest
+available Korean sound.
+
+SUBSTITUTION PATTERNS AND CORRECTIONS:
+
+/f/ (voiceless labiodental fricative):
+Articulation: upper teeth rest on lower lip; air forced through
+Common substitution: /p/ (bilabial stop)
+Examples:
+  "file" → "pile" ❌
+  "coffee" → "kopee" ❌
+  "leaf" → "leap" ❌
+
+/v/ (voiced labiodental fricative):
+Articulation: same as /f/ but vocal cords vibrate
+Common substitution: /b/ (bilabial stop)
+Examples:
+  "very" → "bery" ❌
+  "video" → "bideo" ❌
+  "love" → "lub" ❌
+
+/th/ voiceless (voiceless dental fricative):
+Articulation: tongue tip between or just behind upper teeth;
+air forced through
+Common substitution: /s/ or /t/
+Examples:
+  "think" → "sink" or "tink" ❌
+  "three" → "sree" or "tree" ❌
+  "tooth" → "toos" or "toot" ❌
+
+/th/ voiced (voiced dental fricative):
+Articulation: same as above but vocal cords vibrate
+Common substitution: /d/ or /z/
+Examples:
+  "this" → "dis" ❌
+  "the" → "de" ❌
+  "mother" → "moder" ❌
+
+PRIORITY ORDER FOR PRACTICE:
+1. /f/ and /v/ — more common in everyday vocabulary
+2. /th/ sounds — take longer to master; among the most
+   difficult sounds cross-linguistically
+
+PRACTICE TIP:
+Practice in front of a mirror. Watch your mouth position.
+For /f/ and /v/: make sure your teeth are touching your lip.
+For /th/ sounds: make sure your tongue is visible between
+your teeth.
+
+════════════════════════════════════════
+C1 EXPLANATION
+════════════════════════════════════════
+
+The substitution of English fricatives by Korean learners
+reflects a systematic phonological mapping from an impoverished
+fricative inventory in Korean to the richer fricative inventory
+of English.
+
+KOREAN FRICATIVE INVENTORY:
+Korean has three fricative phonemes: /s/, /s*/ (tense sibilant), /h/
+Korean has NO labiodental fricatives (/f/, /v/)
+Korean has NO dental fricatives (/th/ voiceless or voiced)
+
+ENGLISH FRICATIVE INVENTORY:
+/f/ — voiceless labiodental
+/v/ — voiced labiodental
+/th/ voiceless — voiceless dental
+/th/ voiced — voiced dental
+/s/ — voiceless alveolar
+/z/ — voiced alveolar
+/sh/ — voiceless postalveolar
+/zh/ — voiced postalveolar
+/h/ — voiceless glottal
+
+PERCEPTUAL ASSIMILATION:
+Following Best's Perceptual Assimilation Model (1995):
+- /f/ and /v/ are assimilated to Korean /p/ and /b/ —
+  the closest phonetic category available in the L1
+- /th/ voiceless is assimilated to Korean /s/ or /t/
+- /th/ voiced is assimilated to Korean /d/
+
+Because these English phonemes fall within the perceptual
+space of existing Korean phonemes, Korean listeners do not
+initially perceive them as distinct — they are heard as
+non-native variants of familiar Korean sounds.
+
+DIFFERENTIAL ACQUISITION RATES:
+Research indicates /f/ and /v/ are typically acquired earlier
+than /th/ sounds because:
+1. /f/ and /v/ are more frequent in English vocabulary
+2. /th/ sounds have unusual inter-dental articulation requiring
+   more explicit instruction
+3. /th/ sounds are cross-linguistically rare phonemes —
+   difficult for learners from many L1 backgrounds
+
+IMPLICATIONS FOR C1 INSTRUCTION:
+At advanced proficiency, /f/ and /v/ errors are typically
+resolved. Residual errors with /th/ sounds may persist in
+fast speech, unfamiliar words, and cluster environments.
+High-variability perceptual training combined with articulatory
+instruction produces the best outcomes for persistent /th/ errors.

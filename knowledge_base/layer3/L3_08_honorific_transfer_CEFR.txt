@@ -1,0 +1,137 @@
+CEFR-CALIBRATED EXPLANATIONS: Honorific Transfer in Requests and Refusals
+LAYER: 3 — CEFR-Calibrated Explanation Bank
+ERROR ID: L1-08
+LINKED LAYER 1 DOC: L1_08_honorific_transfer.txt
+
+════════════════════════════════════════
+A1 / A2 EXPLANATION
+════════════════════════════════════════
+
+In Korean, you use different words depending on who you are
+talking to. With a teacher or older person, you use formal words.
+With a friend, you use casual words. This is very important in Korean.
+
+In English, we also change how we speak — but it is different.
+English uses "polite words" instead of changing all the grammar.
+
+POLITE WORDS IN ENGLISH:
+
+For requests (asking for something):
+Polite: "Could you help me, please?"
+Polite: "Can I ask you something?"
+Too direct: "Help me." ❌ (sounds rude to a teacher)
+
+For saying no (refusals):
+Polite: "I'm sorry, I can't come tomorrow."
+Polite: "I'm afraid I'm not available."
+Too direct: "I can't do that." (sounds cold without softening)
+
+KEY WORDS TO LEARN:
+please — very important in English requests
+sorry / I'm afraid — important when saying no
+could / would — more polite than "can" / "will"
+
+With teachers and strangers: use "could", "would", "please", "sorry"
+With friends: more relaxed — "can you...?" / "is that okay?"
+
+════════════════════════════════════════
+B1 / B2 EXPLANATION
+════════════════════════════════════════
+
+Korean has a grammatically encoded honorific system (경어법).
+Verb endings, vocabulary, and pronouns all change depending
+on the social relationship between speakers.
+
+English politeness works differently. It is expressed through:
+- Modal verbs (could, would, might — more polite than can, will)
+- Hedging language (I think, I wonder if, I was hoping...)
+- Indirectness (Would it be possible to...? rather than Do this.)
+- Softeners (I'm afraid, I'm sorry, unfortunately...)
+- Please (always important in requests to authority figures)
+
+MAKING REQUESTS IN ENGLISH:
+
+To a teacher / authority figure (formal):
+"Could I possibly ask you a question after class?"
+"I was wondering if I could submit my assignment a day late."
+"Would it be possible to get some feedback on my essay?"
+
+To a classmate (informal):
+"Can you help me with this?"
+"Do you mind if I borrow your notes?"
+
+MAKING REFUSALS IN ENGLISH:
+
+With a teacher:
+"I'm very sorry, but I'm afraid I won't be able to attend
+tomorrow. I have a medical appointment. I apologise for
+the inconvenience."
+
+With a peer:
+"Sorry, I can't make it — I've already got plans."
+
+COMMON ERRORS FROM HONORIFIC TRANSFER:
+
+Over-formal (too deferential for English norms):
+"Most honoured teacher, I beg your forgiveness for my absence."
+→ This sounds unusual in English — simpler and warmer is better.
+
+Under-hedged (not enough softening):
+"I cannot attend class tomorrow."
+→ Correct but cold — add "I'm afraid" and "I'm sorry"
+
+CULTURAL NOTE:
+Korean honorific norms are sophisticated and important.
+Learning English politeness strategies is not replacing them —
+it is adding a new communication code for English contexts.
+
+════════════════════════════════════════
+C1 EXPLANATION
+════════════════════════════════════════
+
+The Korean honorific system (경어법, gyeongeobop) is one of the
+most elaborated grammatical systems for encoding social
+relationships in any natural language.
+
+THE KOREAN HONORIFIC SYSTEM — OVERVIEW:
+Korean encodes social relationships through:
+1. Speech level endings (six levels from formal-polite to informal-plain)
+2. Referent honorifics — verb morphology changes when the subject
+   is a social superior (subject honorific suffix -(으)시-)
+3. Addressee honorifics — verb endings change based on who is
+   being addressed
+4. Honorific vocabulary — special lexical items for social superiors
+   (진지 for 밥 [meal], 말씀 for 말 [words/speech])
+
+ENGLISH POLITENESS THEORY (Brown & Levinson, 1987):
+English politeness is analysed through face theory:
+- Positive face: desire to be liked, approved of, included
+- Negative face: desire for autonomy, not to be imposed upon
+Politeness strategies manage face threats in interaction.
+
+ENGLISH POLITENESS STRATEGIES:
+
+NEGATIVE POLITENESS STRATEGIES (reducing imposition):
+- Conventionally indirect forms: "Could you...?" "Would you mind...?"
+- Hedges and softeners: "I was wondering if..." "Perhaps..."
+- Minimisers: "just", "a little", "if it's not too much trouble"
+- Apologies before face-threatening acts: "I'm sorry to bother you..."
+
+POSITIVE POLITENESS STRATEGIES (affirming solidarity):
+- Common ground markers: "I know you're busy, but..."
+- Inclusive forms: "Could we perhaps...?"
+
+TRANSFER PATTERNS AT C1:
+At advanced proficiency, Korean learners typically control
+basic English politeness lexis. Residual transfer patterns:
+1. Over-elaborated apology sequences in formal written English
+2. Under-use of positive politeness strategies in collaborative
+   academic contexts
+3. Formulaic over-deference with unfamiliar authority figures
+4. Occasional under-hedging in peer academic discussion
+
+PEDAGOGICAL NOTE:
+At C1, pragmatic instruction should focus on context-sensitivity
+and register flexibility rather than basic form learning. The goal
+is developing awareness of when and how to deploy different
+politeness strategies across varied English communicative contexts.

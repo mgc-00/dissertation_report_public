@@ -1,0 +1,52 @@
+ERROR PATTERN: Article Omission and Misuse
+LAYER: 1 — Korean L1 Error Pattern Documentation
+ERROR ID: L1-01
+LINGUISTIC LEVEL: Morphosyntactic
+
+DESCRIPTION:
+Korean L1 learners of English frequently omit or misuse English
+articles (a, an, the). This is one of the most persistent and
+high-frequency error types among Korean speakers of English.
+
+LINGUISTIC CAUSE:
+Korean has no article system. The Korean language does not use
+determiners equivalent to 'a', 'an', or 'the'. Definiteness and
+indefiniteness are communicated through context, word order, and
+discourse structure rather than through grammatical articles.
+When Korean learners acquire English, the article system represents
+a category that does not exist in their L1, making it highly
+susceptible to omission or random application.
+
+COMMON ERROR FORMS:
+- Omission of indefinite article: "I have cat" (for "I have a cat")
+- Omission of definite article: "She went to store" (for "She went to the store")
+- Misuse of indefinite for definite: "Give me a book" (when a specific book is meant)
+- Overuse of definite article by intermediate learners: "I like the music" (generic)
+- Confusion with zero article: "The life is beautiful" (should be zero article)
+
+PROFICIENCY PATTERN:
+A1/A2: Near-total omission of all articles
+B1/B2: Inconsistent use — omission in spontaneous speech, partial accuracy in writing
+C1: Residual errors with definite article in abstract or generic contexts
+
+TYPICAL LEARNER OUTPUT EXAMPLES:
+- "Yesterday I went to park with friend."
+- "Can you give me information about project?"
+- "I am student at university."
+- "She is best teacher I have ever had."
+
+CORRECTION PRIORITY:
+HIGH — Article errors are among the most noticeable errors for
+native English speakers and can cause communication confusion,
+particularly with the/a distinction in referential contexts.
+
+PEDAGOGICAL NOTE:
+When correcting article errors, always acknowledge that Korean
+has no equivalent system. Frame this as a feature of English
+grammar that must be learned as a new system, not as a simple
+mistake. Avoid framing as carelessness — this is a deep
+structural gap between the two languages.
+
+RELATED ERROR PATTERNS:
+- Subject omission (L1-04) — both involve missing obligatory elements
+- Tense errors (L1-03) — co-occur frequently in spontaneous speech

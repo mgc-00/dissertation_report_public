@@ -1,0 +1,65 @@
+ERROR PATTERN: Honorific System Transfer in Requests and Refusals
+LAYER: 1 — Korean L1 Error Pattern Documentation
+ERROR ID: L1-08
+LINGUISTIC LEVEL: Pragmatic
+
+DESCRIPTION:
+Korean L1 learners of English sometimes transfer the norms of
+the Korean honorific system into English speech acts, particularly
+in making requests, expressing refusals, or addressing authority
+figures. This can result in pragmatic errors that are culturally
+significant even when grammatically correct.
+
+LINGUISTIC CAUSE:
+Korean has a highly developed honorific system (경어법, gyeongeobop)
+that is grammatically obligatory. Register, verb endings, vocabulary
+choice, and even pronouns change systematically depending on the
+social relationship between speakers. This system encodes:
+- Age hierarchy
+- Social status (teacher/student, boss/employee)
+- Familiarity vs. formality
+- In-group vs. out-group relationships
+
+English has a politeness system but it is not grammatically
+obligatory in the same way. English politeness is primarily
+achieved through lexical choice, indirectness strategies,
+hedging, and modality — not through morphological inflection.
+
+Korean learners may:
+1. Use excessively formal or deferential language even in
+   casual English contexts (over-formality)
+2. Use unexpectedly informal language with authority figures
+   because they have not calibrated English politeness norms
+3. Omit hedges and indirect strategies that English expects
+   because Korean directness norms differ
+4. Produce hyper-polite formulaic phrases that sound unnatural
+
+COMMON ERROR FORMS:
+- "Please teacher, I am very sorry I cannot attend your class
+  tomorrow. I beg your forgiveness." (over-formal in English)
+- "Give me information about homework." (under-hedged request)
+- "I don't want to do that." (refusal without face-saving hedges)
+- "Is it possible to ask you something?" (acceptable) vs.
+  formulaic repetition of this structure in all contexts
+
+PROFICIENCY PATTERN:
+A1/A2: Limited politeness marking, often relying on "please" + imperative
+B1/B2: Mixed register; both over-formal and under-formal errors possible
+C1: Mostly accurate; occasional over-formality with unfamiliar authority
+
+CORRECTION PRIORITY:
+MEDIUM — Pragmatic errors rarely cause communication breakdown
+but can damage social relationships and create misunderstandings
+about the learner's attitude or intentions.
+
+PEDAGOGICAL NOTE:
+Always treat Korean honorific norms with respect. Frame the
+difference as a cross-cultural communication learning point —
+not as a mistake or as Korean being 'wrong'. Acknowledge that
+the Korean system is highly sophisticated and that learning
+English politeness norms is an additional skill, not a correction
+of something the learner is doing badly.
+
+RELATED ERROR PATTERNS:
+- Directness calibration (L1-09)
+- Formulaic expression overuse (L1-10)

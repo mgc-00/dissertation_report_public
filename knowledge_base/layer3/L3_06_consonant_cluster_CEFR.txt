@@ -1,0 +1,143 @@
+CEFR-CALIBRATED EXPLANATIONS: Consonant Cluster Simplification
+LAYER: 3 — CEFR-Calibrated Explanation Bank
+ERROR ID: L1-06
+LINKED LAYER 1 DOC: L1_06_consonant_cluster.txt
+
+IMPORTANT NOTE FOR ALL PROFICIENCY LEVELS:
+This is a phonological (pronunciation) error. It cannot be
+observed in written text. Only address this explanation when:
+- The learner has explicitly asked about pronunciation
+- The learner has mentioned difficulty with these sounds
+- The conversation topic is explicitly about spoken English
+
+════════════════════════════════════════
+A1 / A2 EXPLANATION
+════════════════════════════════════════
+
+In Korean, most syllables look like this:
+consonant + vowel (CV): 가, 나, 다, 바
+
+In English, many words have consonants together
+with no vowel between them.
+These are called consonant clusters.
+
+Examples of English consonant clusters:
+str- (street, strong, strange)
+sp- (speak, sport, space)
+pl- (play, plan, please)
+-nd (and, hand, friend)
+-st (test, last, best)
+
+Korean speakers sometimes add a vowel sound between consonants:
+"street" → "seu-teu-ri-teu" ❌
+"speak" → "seu-pi-keu" ❌
+"test" → "te-seu-teu" ❌
+
+Try to say the consonants together — no vowel in the middle.
+This takes practice. It is difficult because Korean doesn't
+have these combinations.
+
+Practise slowly first:
+str → str → str → strong
+sp → sp → sp → speak
+
+════════════════════════════════════════
+B1 / B2 EXPLANATION
+════════════════════════════════════════
+
+Korean has a very different syllable structure from English.
+Understanding this difference helps explain why clusters
+are difficult.
+
+KOREAN SYLLABLE STRUCTURE:
+Korean syllables are mostly (C)V or (C)VC.
+Maximum one consonant at the start of a syllable.
+Only a small set of consonants allowed at the end.
+No clusters — two consonants cannot appear together.
+
+ENGLISH SYLLABLE STRUCTURE:
+English allows complex clusters:
+Initial clusters (up to 3 consonants): str-, spl-, skr-
+  "string", "splash", "scream"
+Final clusters (up to 4 consonants): -mpts, -lpts, -ngths
+  "attempts", "sculpts", "strengths"
+
+THE EPENTHESIS STRATEGY:
+When Korean speakers encounter English clusters, their
+phonological system inserts a vowel to resolve the violation.
+This is called epenthesis.
+
+Common epenthesis patterns:
+"school" → [seu-kul]
+"stress" → [seu-teu-re-seu]
+"spring" → [seu-peu-ring]
+"Christmas" → [keu-ri-seu-ma-seu]
+
+THE DELETION STRATEGY:
+In final clusters, learners sometimes delete one consonant:
+"test" → [tes] (final /t/ deleted)
+"desks" → [desk] (final /s/ deleted)
+"facts" → [fak] (cluster simplified)
+"asked" → [ask] (past tense -ed deleted)
+
+PRACTICE APPROACH:
+1. Identify the cluster type (initial or final)
+2. Practise the cluster in isolation first
+3. Add the word gradually
+4. Record and listen back
+5. Focus on clusters most common in your vocabulary
+
+════════════════════════════════════════
+C1 EXPLANATION
+════════════════════════════════════════
+
+Consonant cluster simplification in Korean-accented English
+reflects a fundamental phonotactic mismatch between Korean
+and English syllable structure, processed through the
+learner's L1 phonological system.
+
+PHONOTACTIC ANALYSIS:
+
+KOREAN PHONOTACTICS:
+Korean syllable structure can be represented as (C)(G)V(C)
+where G = glide. The coda position is highly restricted —
+only a small set of consonants are permitted in syllable-final
+position, and no coda clusters are permitted.
+Korean orthography reflects this — each syllable block contains
+exactly one onset consonant, one vowel, and at most one coda.
+
+ENGLISH PHONOTACTICS:
+English syllable structure permits complex onset and coda clusters,
+governed by the sonority sequencing principle — sonority rises
+toward the nucleus and falls away from it.
+
+EPENTHESIS AS PHONOLOGICAL REPAIR:
+Epenthesis is not random — it is a systematic repair strategy.
+Korean learners insert a vowel similar to [u] or the Korean
+으 sound to create CV syllable structure licensed by Korean
+phonotactics. This resyllabifies consonants into onset positions.
+
+English: /stres/ (one syllable)
+Korean-accented: /su.tu.res/ (three syllables)
+
+FINAL CLUSTER DELETION AND MORPHOLOGICAL CONSEQUENCES:
+Final cluster simplification has important morphological
+consequences because English marks grammatical categories
+in final position:
+- Past tense: -ed → jumped — deletion of final /t/
+  removes past tense marking
+- Plural: -s → desks — deletion of final /s/
+  removes plural marking
+- Third person singular: -s → works
+
+At C1, this interaction between phonology and morphology
+should be made explicit. Cluster simplification can
+inadvertently produce grammatical errors, not just
+pronunciation differences.
+
+EVIDENCE-BASED REMEDIATION:
+Research suggests that explicit phonotactic awareness training —
+teaching learners about English syllable structure rules —
+produces better outcomes than pure imitation practice alone.
+Learners who understand WHY clusters are permitted in English
+show faster improvement than those who only imitate.

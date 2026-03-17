@@ -1,0 +1,56 @@
+ERROR PATTERN: Subject Omission (Pro-Drop Transfer)
+LAYER: 1 — Korean L1 Error Pattern Documentation
+ERROR ID: L1-04
+LINGUISTIC LEVEL: Morphosyntactic
+
+DESCRIPTION:
+Korean L1 learners frequently omit subject pronouns in English
+sentences, including both referential subjects ("she", "he", "I")
+and expletive subjects ("it", "there"). This is a direct transfer
+of the Korean pro-drop property.
+
+LINGUISTIC CAUSE:
+Korean is a pro-drop language. This means that subject pronouns
+can be — and frequently are — omitted when the referent is
+recoverable from context. In Korean, "Is raining" is grammatically
+well-formed because the null subject is licensed by the grammar.
+In English, expletive subjects (it, there) are obligatory and
+carry no semantic content — they exist only to satisfy the
+syntactic requirement that every English sentence must have
+an overt subject. Korean learners have no equivalent requirement
+in their L1 and therefore frequently omit these subjects.
+
+COMMON ERROR FORMS:
+- Expletive subject omission: "Is raining outside."
+- Referential pronoun omission: "Went to the store yesterday."
+- Omission in embedded clauses: "I think is very important."
+- Third person omission: "My teacher is kind. Helps students a lot."
+
+PROFICIENCY PATTERN:
+A1/A2: Frequent omission of both expletive and referential subjects
+B1/B2: Referential subjects mostly present; expletive subjects still
+       omitted, especially "it" in weather/time expressions
+C1: Occasional omission in fast or spontaneous speech
+
+TYPICAL LEARNER OUTPUT EXAMPLES:
+- "Is very cold today."
+- "Seems like a good idea."
+- "My friend is coming to visit. Is very excited."
+- "Don't know what to say."
+
+CORRECTION PRIORITY:
+MEDIUM-HIGH — Subject omission can cause ambiguity and
+sounds ungrammatical to English native speakers. Expletive
+subject omission ("it is raining") is particularly salient.
+
+PEDAGOGICAL NOTE:
+Contrast Korean and English subject requirements directly.
+Explain that English requires an overt subject in every
+main clause regardless of context. For expletive "it",
+explain that it is a grammatical placeholder — it means
+nothing semantically but is obligatory syntactically.
+Examples: "It is raining." "It is 3pm." "It seems strange."
+
+RELATED ERROR PATTERNS:
+- Word order errors (L1-02) — compound intelligibility issues
+- Tense errors (L1-03) — subjectless sentences obscure tense

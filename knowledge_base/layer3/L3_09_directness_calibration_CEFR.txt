@@ -1,0 +1,146 @@
+CEFR-CALIBRATED EXPLANATIONS: Directness Calibration Errors
+LAYER: 3 — CEFR-Calibrated Explanation Bank
+ERROR ID: L1-09
+LINKED LAYER 1 DOC: L1_09_directness_calibration.txt
+
+════════════════════════════════════════
+A1 / A2 EXPLANATION
+════════════════════════════════════════
+
+In English, we use special words to make our opinions softer.
+These are called hedging words. They are very important.
+
+When you disagree in English, say it softly:
+"I think maybe..." ✅
+"I'm not sure, but..." ✅
+"I disagree." (too direct in many situations) ⚠️
+
+When you share an opinion, use these words:
+"I think..."
+"I believe..."
+"In my opinion..."
+"I'm not sure, but I think..."
+
+When you say no to something:
+"I'm sorry, I don't think I can..."
+"I'm afraid that won't work for me..."
+"That's a great idea, but unfortunately..."
+
+These phrases are very important in English.
+Practise them and use them often.
+
+════════════════════════════════════════
+B1 / B2 EXPLANATION
+════════════════════════════════════════
+
+Different cultures communicate disagreement and opinion
+differently. In English academic and professional contexts,
+opinions are typically hedged — softened to acknowledge
+that the speaker may not have the complete picture and
+to respect the listener's perspective.
+
+Korean communication norms, shaped by Confucian values of
+group harmony (눈치, nunchi) and hierarchical respect, use
+different strategies that do not always map onto English norms.
+
+THE ENGLISH HEDGING SYSTEM:
+
+OPINION HEDGES:
+"I think that..." / "I believe that..." / "It seems to me that..."
+"In my view..." / "From my perspective..."
+"I would argue that..." / "It could be argued that..."
+
+DISAGREEMENT HEDGES:
+Direct (inappropriate in many contexts): "That is wrong."
+Hedged (appropriate in academic/professional contexts):
+"I see your point, but I wonder if..." ✅
+"That's an interesting view — I'm not entirely sure I agree
+because..." ✅
+"I think there might be another way to look at this..." ✅
+"I'm not certain that's always the case — what about...?" ✅
+
+SOFTENING REFUSALS:
+Too direct: "I can't do that."
+Better: "I'm afraid that's not going to be possible for me."
+Better: "I wish I could, but unfortunately I'm not able to."
+Better: "That sounds great — sadly I already have a commitment."
+
+BOTH DIRECTIONS MATTER:
+Korean learners can err in two directions:
+1. Under-hedged (too blunt): Not adding softeners when English
+   expects them
+2. Over-indirect: Burying the main point so deeply that English
+   listeners cannot identify what is being communicated
+
+In English academic contexts — be direct about your main point,
+but hedge your certainty and soften disagreements.
+
+USEFUL RULE:
+State your main point clearly → but soften how certain you are.
+"I think [main point], although [acknowledgement of other view]."
+
+════════════════════════════════════════
+C1 EXPLANATION
+════════════════════════════════════════
+
+Directness calibration errors at advanced proficiency reflect
+deep pragmatic transfer from Korean communicative norms and
+represent some of the most sophisticated and persistent
+cross-cultural communication challenges for Korean L1 learners.
+
+CROSS-CULTURAL PRAGMATICS — THEORETICAL CONTEXT:
+Directness is a multi-component pragmatic feature that varies
+across:
+1. Speech act type (requests, refusals, disagreements, complaints)
+2. Social relationship (peer, superior, subordinate, stranger)
+3. Register (spoken informal, spoken formal, written academic)
+4. Cultural norms of the communicative community
+
+KOREAN COMMUNICATIVE NORMS:
+Korean communication is characterised by:
+- High-context communication: meaning conveyed through
+  implication, shared knowledge, and contextual cues
+- Nunchi (눈치): ability to read unspoken expectations
+- Face preservation: maintaining kibun (기분) and avoiding
+  confrontation in hierarchical relationships
+- Indirect refusal strategies: rarely a direct "no" with
+  superiors; context signals decline without stating it
+
+ENGLISH ACADEMIC REGISTER NORMS:
+English academic communication values:
+- Explicit signposting of argument structure
+- Clear thesis statement (hedged but direct)
+- Explicit acknowledgement and refutation of counterarguments
+- Modalised but legible expression of position
+
+RESIDUAL C1 TRANSFER PATTERNS:
+
+1. OVER-CONTEXTUALISATION IN ACADEMIC WRITING:
+Korean-influenced essays may front-load extensive background
+before stating the thesis. English academic convention
+typically requires a clear, early thesis statement.
+
+2. IMPLICIT DISAGREEMENT IN DISCUSSION:
+In seminar contexts, Korean L1 C1 learners may signal
+disagreement implicitly rather than using explicit but
+hedged English disagreement markers. This can be misread
+as agreement by English L1 interlocutors.
+
+3. OVER-HEDGED THESIS STATEMENTS:
+"It might perhaps be possible that there could be some
+connection..." (excessive hedging reduces academic authority)
+English academic writing requires confident hedging:
+"The evidence suggests a significant connection between..."
+
+4. UNDER-HEDGED PEER CRITIQUE:
+In contexts where Korean in-group directness norms apply,
+learners may produce unhedged critique:
+"This argument is not logical."
+Better: "I wonder if this argument fully accounts for..."
+
+PEDAGOGICAL NOTE:
+At C1, provide learners with authentic examples from their
+target genre and analyse the pragmatic strategies used.
+Contrastive pragmatic analysis — comparing Korean and English
+examples in the same communicative situation — is particularly
+effective at this level.

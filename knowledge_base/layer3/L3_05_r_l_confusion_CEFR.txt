@@ -1,0 +1,126 @@
+CEFR-CALIBRATED EXPLANATIONS: /r/ and /l/ Phoneme Confusion
+LAYER: 3 — CEFR-Calibrated Explanation Bank
+ERROR ID: L1-05
+LINKED LAYER 1 DOC: L1_05_r_l_confusion.txt
+
+IMPORTANT NOTE FOR ALL PROFICIENCY LEVELS:
+This is a phonological (pronunciation) error. It cannot be
+observed in written text. Only address this explanation when:
+- The learner has explicitly asked about pronunciation
+- The learner has mentioned difficulty with these sounds
+- The conversation topic is explicitly about spoken English
+
+════════════════════════════════════════
+A1 / A2 EXPLANATION
+════════════════════════════════════════
+
+In English, 'r' and 'l' are two different sounds.
+In Korean, these are the same sound (ㄹ).
+This is why Korean speakers sometimes mix them up.
+
+The 'l' sound:
+Put the tip of your tongue on the roof of your mouth,
+just behind your top teeth. Say: "la la la"
+
+The 'r' sound:
+Do NOT touch the roof of your mouth.
+Curl your tongue back slightly. Say: "ra ra ra"
+
+These words sound different in English:
+right / light
+road / load
+rice / lice
+red / led
+wrong / long
+
+Practice tip: Say 'l' words and 'r' words separately every day.
+Listen to native speakers carefully.
+This takes time — it is completely normal to find it difficult.
+
+════════════════════════════════════════
+B1 / B2 EXPLANATION
+════════════════════════════════════════
+
+The /r/ and /l/ confusion is one of the most well-known
+features of Korean-accented English. It occurs because Korean
+has only one liquid phoneme (ㄹ) where English has two distinct
+phonemes: /r/ and /l/.
+
+ARTICULATION DIFFERENCES:
+
+/l/ — Lateral approximant:
+- Tongue tip touches the alveolar ridge (the bumpy area
+  just behind the upper front teeth)
+- Air flows around the sides of the tongue
+- Examples: light, love, language, below, feel
+
+/r/ — Approximant (American English):
+- Tongue tip does NOT touch the palate
+- Tongue body is raised and slightly retracted
+- Lips may round slightly
+- Examples: right, road, river, arrive, more
+
+MINIMAL PAIRS TO PRACTISE:
+right / light          river / liver
+road / load            arrive / alive
+rice / lice            correct / collect
+pray / play            crime / climb
+grass / glass          fry / fly
+
+STRATEGY FOR IMPROVEMENT:
+1. Listen: Use a dictionary app to hear both sounds in words
+2. Record yourself: Compare your speech to a native model
+3. Minimal pair drilling: Practise until you can hear AND
+   produce the difference consistently
+4. Context: Practise in full sentences, not just isolated words
+
+IMPORTANT: This is a very common feature of Korean-accented
+English. It does not prevent communication in most cases.
+Improvement comes with consistent practice over time.
+
+════════════════════════════════════════
+C1 EXPLANATION
+════════════════════════════════════════
+
+The /r/-/l/ distinction represents a classic case of L1
+phonological transfer where a single Korean phoneme (ㄹ)
+maps onto two distinct English phonemes that fall within
+the same perceptual category for Korean listeners.
+
+PHONOLOGICAL ANALYSIS:
+
+Korean ㄹ is an allophonic phoneme with the following realisations:
+- [r] — alveolar flap: appears between vowels
+  (similar to the American English 'tt' in "butter" or "ladder")
+- [l] — lateral approximant: appears in syllable-final position
+  or before consonants
+- Approximant: appears in some onset positions
+
+English /r/ and /l/ are separate phonemes — they contrast
+meaning (minimal pairs exist: right/light, road/load).
+Because Korean ㄹ covers the phonetic space of both English
+phonemes, Korean listeners have difficulty perceiving the
+distinction at the phonological level — not just producing it.
+
+THIS IS A PERCEPTION AND PRODUCTION PROBLEM:
+Research in L2 phonology (Best, 1995 — Perceptual Assimilation
+Model; Flege, 1995 — Speech Learning Model) shows that when
+two L2 phonemes map onto a single L1 phoneme category, learners
+both perceive and produce them as the same sound. Correction
+therefore requires explicit perceptual training alongside
+production practice.
+
+EFFECTIVE APPROACHES AT C1:
+1. High Variability Phonetic Training (HVPT) — exposure to
+   multiple speakers producing the contrast
+2. Minimal pair discrimination tasks before production practice
+3. Focus on phonological environments where confusion is most
+   likely: word-initial position and consonant clusters
+   (pray/play, crime/climb)
+
+RESIDUAL PATTERNS AT C1:
+Even at advanced proficiency, /r/-/l/ errors may persist in:
+- Fast, spontaneous speech
+- Unfamiliar vocabulary
+- Consonant clusters involving both phonemes
+- High cognitive load communication contexts

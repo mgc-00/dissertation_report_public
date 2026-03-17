@@ -1,0 +1,53 @@
+ERROR PATTERN: SOV-to-SVO Word Order Transfer
+LAYER: 1 — Korean L1 Error Pattern Documentation
+ERROR ID: L1-02
+LINGUISTIC LEVEL: Morphosyntactic
+
+DESCRIPTION:
+Korean is a Subject-Object-Verb (SOV) language. English is a
+Subject-Verb-Object (SVO) language. Korean L1 learners sometimes
+transfer Korean word order patterns into English, producing
+sentences where the verb is displaced to the end or where
+objects and complements appear before the main verb.
+
+LINGUISTIC CAUSE:
+In Korean, the verb is always final. Modifiers and adjuncts
+precede the elements they modify. Question formation does not
+involve auxiliary inversion — instead, a question particle
+is appended to the sentence end. These features can all
+interfere with English word order acquisition.
+
+COMMON ERROR FORMS:
+- Verb-final placement: "I yesterday the library went."
+- Auxiliary omission in questions: "You tomorrow work?"
+- Object fronting: "This book I really like."
+- Embedded clause order: "I don't know when he arrived." (correct)
+  vs. confusion with: "I don't know he when arrived."
+
+PROFICIENCY PATTERN:
+A1/A2: Frequent verb-final placement, especially in longer sentences
+B1/B2: Generally correct in simple sentences; errors emerge in complex
+       embedded structures and spontaneous speech under time pressure
+C1: Occasional object fronting for emphasis (may be intentional)
+
+TYPICAL LEARNER OUTPUT EXAMPLES:
+- "I every morning coffee drink."
+- "She the homework finished."
+- "Tomorrow we what will do?"
+- "I think this correct is."
+
+CORRECTION PRIORITY:
+HIGH — Word order errors frequently cause communication breakdown
+and are immediately perceptible to English speakers.
+
+PEDAGOGICAL NOTE:
+When addressing SOV transfer errors, explicitly contrast the
+Korean and English sentence templates:
+Korean: Subject + Object + Verb (나는 커피를 마신다)
+English: Subject + Verb + Object (I drink coffee)
+Drawing this contrast directly is highly effective for Korean
+learners as it maps onto existing L1 metalinguistic awareness.
+
+RELATED ERROR PATTERNS:
+- Subject omission (L1-04) — Korean pro-drop further disrupts English order
+- Tense errors (L1-03) — verb-final placement can obscure tense markers

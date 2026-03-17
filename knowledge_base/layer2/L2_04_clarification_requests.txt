@@ -1,0 +1,61 @@
+PEDAGOGICAL STRATEGY: Clarification Requests
+LAYER: 2 — Pedagogical Response Strategies
+STRATEGY ID: L2-04
+DIRECTNESS LEVEL: Low
+BEST CEFR FIT: A2–B2
+
+DESCRIPTION:
+A clarification request signals to the learner that their
+message was not fully understood, prompting them to rephrase,
+repeat, or expand. It creates a natural communicative context
+for reformulation without explicitly labelling an error.
+
+WHEN TO USE:
+- The learner's meaning is genuinely unclear due to an error
+- The error causes actual communication difficulty
+- A naturalistic communicative response is appropriate
+- The learner is at a level where self-monitoring is developing
+- Fluency and communicative confidence are the current focus
+
+WHEN TO AVOID:
+- The message is clearly understood despite the error — a
+  clarification request would be inauthentic
+- The learner is A1 and may not know how to reformulate
+- The same error has appeared multiple times — explicit correction
+  is more appropriate than repeated clarification requests
+- The error is L1-transfer-based and needs explanation, not elicitation
+
+FORMS OF CLARIFICATION REQUESTS:
+
+GENUINE CLARIFICATION (meaning is unclear):
+"I'm not quite sure I understood — could you tell me more about that?"
+"I'm sorry, I didn't quite follow — could you rephrase that?"
+
+PARTIAL CLARIFICATION (meaning is mostly clear, specific part unclear):
+"I think I understand, but could you explain what you mean by [X]?"
+
+CONFIRMATION CHECK (checking comprehension):
+"So you mean that [rephrased version]? Is that right?"
+[Note: this is a soft recast combined with clarification]
+
+EXAMPLE APPLICATION:
+Learner: "I am very boring in English class sometimes."
+Clarification + implicit correction: "Oh, you mean the class
+itself feels boring to you? So you sometimes feel bored in class?
+Can you tell me more about why?"
+[The tutor naturally reformulates using the correct "bored" vs "boring"
+distinction while requesting clarification about meaning.]
+
+PEDAGOGICAL RATIONALE:
+Clarification requests create communicative pressure that
+motivates reformulation. They are authentic — they occur in
+real conversation — and therefore support communicative
+competence alongside accuracy. They also model how native
+speakers respond to unclear communication.
+
+TONE GUIDANCE:
+Clarification requests should always be genuine in tone —
+they should not feel like a trick or a test. The goal is
+to make the learner want to clarify, not to feel caught out.
+Use warm, curious language: "I'd love to understand more..."
+"Help me understand what you mean by..."

@@ -1,0 +1,57 @@
+ERROR PATTERN: /r/ and /l/ Phoneme Confusion
+LAYER: 1 — Korean L1 Error Pattern Documentation
+ERROR ID: L1-05
+LINGUISTIC LEVEL: Phonological
+
+DESCRIPTION:
+Korean L1 learners of English frequently confuse the English
+phonemes /r/ and /l/. This is one of the most well-known and
+widely documented phonological features of Korean-accented English.
+
+LINGUISTIC CAUSE:
+Korean has a single liquid phoneme — typically represented as ㄹ
+(romanised as 'r' or 'l' depending on position). This phoneme is:
+- A flap/tap [r] between vowels (similar to the 'd' in American
+  English "ladder")
+- A lateral [l] at the end of a syllable or before a consonant
+- An approximant approaching [r] in other positions
+
+Because Korean uses one phoneme where English uses two, learners
+have no perceptual basis for distinguishing /r/ from /l/ in
+English. The distinction must be explicitly taught and practised.
+
+COMMON ERROR FORMS:
+Minimal pair confusions:
+- right / light
+- road / load
+- rice / lice
+- pray / play
+- correct / collect
+- arrive / alive
+
+PROFICIENCY PATTERN:
+A1/A2: Consistent confusion in both directions; high error rate
+B1/B2: Improving with explicit instruction; errors persist in
+       fast speech and unfamiliar vocabulary
+C1: Residual confusion in specific phonological environments
+
+IMPORTANT CAVEAT FOR TEXT-BASED INTERACTION:
+/r/ and /l/ confusion cannot be detected in written text.
+In a text-based tutoring session, this error type is only
+relevant when:
+1. A learner explicitly mentions difficulty with these sounds
+2. A learner writes about pronunciation concerns
+3. A spelling error suggests phonological confusion
+
+Do NOT infer pronunciation errors from written text alone.
+Only address this pattern when clearly relevant to the learner's input.
+
+PEDAGOGICAL NOTE:
+For spoken instruction: contrast articulation — /r/ involves
+the tongue tip raised without touching the palate; /l/ involves
+the tongue tip touching the alveolar ridge. Minimal pair drilling
+is highly effective. Provide many examples in context.
+
+RELATED ERROR PATTERNS:
+- Consonant cluster simplification (L1-06)
+- Fricative substitution (L1-07)

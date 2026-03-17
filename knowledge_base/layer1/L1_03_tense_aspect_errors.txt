@@ -1,0 +1,62 @@
+ERROR PATTERN: Tense and Aspect Errors
+LAYER: 1 — Korean L1 Error Pattern Documentation
+ERROR ID: L1-03
+LINGUISTIC LEVEL: Morphosyntactic
+
+DESCRIPTION:
+Korean L1 learners of English frequently produce errors in
+English tense and aspect marking. This includes incorrect
+use of progressive aspect with stative verbs, inconsistent
+past tense marking, and confusion between simple and
+progressive/perfect forms.
+
+LINGUISTIC CAUSE:
+Korean tense and aspect function differently from English.
+Korean aspect marking focuses on completion vs. ongoing action,
+and the verb morphology system differs substantially from
+English inflection. The English distinction between:
+- Simple vs. Progressive (I work / I am working)
+- Simple Past vs. Present Perfect (I worked / I have worked)
+...has no direct Korean equivalent in many contexts.
+
+Additionally, Korean does not have a grammatical restriction
+on using progressive aspect with stative verbs. Learners
+therefore transfer this unrestricted use into English,
+producing: "I am knowing", "I am wanting", "I am understanding."
+
+COMMON ERROR FORMS:
+- Progressive with stative verbs: "I am knowing the answer."
+- Simple present for past events: "Yesterday I go to school."
+- Present perfect for simple past: "I have gone there yesterday."
+- Omission of past tense -ed: "She walk to work this morning."
+- Confusion of simple and progressive: "I work right now."
+
+STATIVE VERBS COMMONLY MISUSED WITH PROGRESSIVE:
+know, want, understand, believe, like, love, hate, seem,
+appear, need, own, belong, mean, remember, forget
+
+PROFICIENCY PATTERN:
+A1/A2: Tense omission common; base form used for all tenses
+B1/B2: Past tense inconsistent; progressive-stative errors persist
+C1: Residual errors with perfect aspect and complex tense sequences
+
+TYPICAL LEARNER OUTPUT EXAMPLES:
+- "I am wanting to improve my English."
+- "Yesterday she is very tired."
+- "I have seen him last week."
+- "She don't came to class."
+
+CORRECTION PRIORITY:
+HIGH — Tense errors can cause significant ambiguity about
+when events occur and can affect meaning substantially.
+
+PEDAGOGICAL NOTE:
+For stative verb errors, provide a clear list of stative verbs
+and explain the cognitive/state distinction explicitly.
+For past tense omission, note that Korean marks tense with
+suffixes (었/았) which are obligatory — the parallel to -ed
+can be a useful bridge for learners.
+
+RELATED ERROR PATTERNS:
+- Article omission (L1-01) — co-occurs frequently
+- Subject omission (L1-04) — affects full sentence intelligibility

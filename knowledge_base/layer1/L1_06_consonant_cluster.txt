@@ -1,0 +1,59 @@
+ERROR PATTERN: Consonant Cluster Simplification
+LAYER: 1 — Korean L1 Error Pattern Documentation
+ERROR ID: L1-06
+LINGUISTIC LEVEL: Phonological
+
+DESCRIPTION:
+Korean L1 learners of English frequently simplify English consonant
+clusters by inserting vowels between consonants (epenthesis) or
+by deleting one of the consonants. This reflects the syllable
+structure of Korean, which is fundamentally different from English.
+
+LINGUISTIC CAUSE:
+Korean syllable structure is predominantly CV (consonant-vowel)
+or CVC, with very limited consonant clustering. Korean does not
+permit consonant clusters at the beginning of syllables and
+allows only restricted consonants in syllable-final position.
+English, by contrast, permits complex clusters:
+- Initial clusters: /str/, /spl/, /skr/, /bl/, /pr/
+- Final clusters: /nts/, /lps/, /kts/, /mpts/
+
+Korean learners process English consonant clusters through the
+Korean phonological system, which resolves violations by inserting
+vowels (epenthesis) or deleting consonants.
+
+COMMON ERROR FORMS:
+Epenthesis (vowel insertion):
+- "school" → "seu-kul"
+- "stress" → "seu-teu-re-seu"
+- "spring" → "seu-peu-ring"
+- "star" → "seu-ta"
+
+Final cluster deletion:
+- "test" → "tes"
+- "desks" → "desk"
+- "jumped" → "jump"
+- "strengths" → "strengs" or "strens"
+
+PROFICIENCY PATTERN:
+A1/A2: Systematic epenthesis, especially with /s/ + consonant clusters
+B1/B2: Improving in careful speech; persists in spontaneous speech
+C1: Residual errors in complex or unfamiliar cluster environments
+
+IMPORTANT CAVEAT FOR TEXT-BASED INTERACTION:
+Consonant cluster errors are primarily phonological and manifest
+in speech, not writing. In text-based tutoring, address this
+pattern only when the learner explicitly raises pronunciation
+questions or when spelling errors suggest phonological confusion
+(e.g. writing "stess" for "stress").
+
+PEDAGOGICAL NOTE:
+Awareness of Korean syllable structure constraints is highly
+useful for Korean learners. Explaining why English clusters
+are difficult — because Korean does not permit them —
+validates the learner's difficulty and provides a clear
+learning target.
+
+RELATED ERROR PATTERNS:
+- /r/ and /l/ confusion (L1-05) — both are phonological
+- Fricative substitution (L1-07)

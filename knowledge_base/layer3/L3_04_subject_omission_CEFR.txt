@@ -1,0 +1,115 @@
+CEFR-CALIBRATED EXPLANATIONS: Subject Omission (Pro-Drop Transfer)
+LAYER: 3 — CEFR-Calibrated Explanation Bank
+ERROR ID: L1-04
+LINKED LAYER 1 DOC: L1_04_subject_omission.txt
+
+════════════════════════════════════════
+A1 / A2 EXPLANATION
+════════════════════════════════════════
+
+Every English sentence needs a subject.
+The subject is the person or thing that does the action.
+
+RIGHT: It is raining. ✅
+WRONG: Is raining. ❌
+
+RIGHT: I don't know. ✅
+WRONG: Don't know. ❌
+
+RIGHT: She is my teacher. ✅
+WRONG: Is my teacher. ❌
+
+In Korean, you can sometimes skip the subject.
+In English, you cannot. Every sentence needs one.
+
+Special subjects: it, there
+These subjects don't mean anything — they are just needed
+by English grammar.
+
+"It is cold today." (it = nothing — just needed!)
+"It is 3 o'clock."
+"There is a problem."
+"There are two cats."
+
+Always include the subject. Never skip it.
+
+════════════════════════════════════════
+B1 / B2 EXPLANATION
+════════════════════════════════════════
+
+English is a non-pro-drop language. This means every sentence
+must have an overt (written or spoken) subject — even when the
+subject is obvious from context.
+
+Korean is a pro-drop language. Subject pronouns can be omitted
+in Korean when the referent is recoverable from context.
+This is grammatically correct in Korean but NOT in English.
+
+EXPLETIVE SUBJECTS — "it" and "there":
+These subjects carry no semantic content — they are purely
+grammatical. They are required in English because every
+sentence needs a subject.
+
+"it" as expletive subject:
+Weather: "It is snowing." / "It was very cold yesterday."
+Time: "It is 7 o'clock." / "It is Monday."
+Distance: "It is 5km from here."
+General situation: "It seems complicated." / "It is important to study."
+
+"there" as existential subject:
+Existence: "There is a book on the table."
+           "There are many students in the class."
+
+REFERENTIAL SUBJECT OMISSION:
+Even when context makes the subject obvious, include it:
+Learner: "My friend came to visit. Was very happy."
+Correct: "My friend came to visit. She was very happy." ✅
+
+CHAIN OF REFERENCE:
+After the first mention, use a pronoun — but always include it:
+"My teacher is very kind. He explains everything clearly.
+He always helps us when we have questions."
+(he must appear every time — cannot be dropped)
+
+════════════════════════════════════════
+C1 EXPLANATION
+════════════════════════════════════════
+
+Subject omission in Korean reflects a grammatical property
+called pro-drop, licensed by rich agreement morphology and
+discourse context. English requires overt subjects in
+virtually all finite clauses, with only highly restricted
+environments permitting subject omission.
+
+ENGLISH SUBJECT OMISSION — LICENSED ENVIRONMENTS:
+Contrary to the basic rule, English does permit subject
+omission in certain grammatically licensed environments:
+
+1. NON-FINITE CLAUSES (infinitival, participial, gerundive):
+   "She wants [PRO to study English]." (PRO = null subject, licenced)
+   "Studying every day, [PRO] she improved rapidly."
+
+2. COORDINATED CLAUSES with same subject:
+   "She opened the door and [O] walked in."
+   (O = omitted subject — grammatical because subject is
+   recoverable from coordination)
+
+3. DIARY STYLE / INFORMAL REGISTER:
+   "Went to the shop. Bought some food. Came home tired."
+   (subject omission is stylistic — acceptable in informal writing)
+
+4. IMPERATIVE SENTENCES:
+   "Come here." / "Open the book."
+   (null subject = 'you' — grammatically licenced)
+
+RESIDUAL C1 ERRORS:
+- Omission of expletive 'it' in complex sentences under pressure
+- Omission of subject pronoun in spoken discourse chains
+- Confusion of licenced pro-drop environments (coordination)
+  vs. unlicenced environments (independent finite clauses)
+
+PEDAGOGICAL NOTE:
+At C1, explain the distinction between licenced null subjects
+in non-finite clauses (grammatical in all varieties of English)
+and unlicenced null subjects in finite independent clauses
+(non-standard in Standard English).

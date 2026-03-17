@@ -1,0 +1,56 @@
+ERROR PATTERN: Fricative Substitution (/f/, /v/, /th/, /dh/)
+LAYER: 1 — Korean L1 Error Pattern Documentation
+ERROR ID: L1-07
+LINGUISTIC LEVEL: Phonological
+
+DESCRIPTION:
+Korean does not have the English fricative phonemes /f/, /v/,
+/th/ (as in "think"), or /dh/ (as in "this"). Korean learners
+substitute these with the nearest available Korean phonemes,
+producing systematic substitution errors.
+
+LINGUISTIC CAUSE:
+Korean phoneme inventory does not include labiodental fricatives
+(/f/, /v/) or dental fricatives (/th/, /dh/). These are sounds
+that require articulatory positions unfamiliar to Korean speakers.
+Korean learners map these sounds onto the closest available
+Korean phonemes:
+
+SUBSTITUTION PATTERNS:
+/f/ → /p/ (bilabial stop): "file" → "pile", "coffee" → "koppi"
+/v/ → /b/ (bilabial stop): "very" → "bery", "video" → "bideo"
+/th/ → /s/ or /t/: "think" → "sink" or "tink", "three" → "sree"
+/dh/ → /d/ or /z/: "this" → "dis", "the" → "de"
+
+COMMON ERROR FORMS:
+- "I think" → "I sink" / "I tink"
+- "three" → "sree" / "tree"
+- "father" → "fader"
+- "coffee" → "kopee"
+- "very" → "bery"
+- "the" → "de"
+
+PROFICIENCY PATTERN:
+A1/A2: Consistent substitution across all four phonemes
+B1/B2: /f/ and /v/ may improve with instruction; /th/ and /dh/
+       typically persist longer
+C1: Residual /th/ and /dh/ errors; /f/ and /v/ mostly correct
+
+IMPORTANT CAVEAT FOR TEXT-BASED INTERACTION:
+These are speech-level errors and cannot be observed directly
+in written text. Address this pattern only when:
+1. The learner raises pronunciation concerns explicitly
+2. Spelling errors suggest phonological substitution
+3. Discussion of spoken English is the explicit topic
+
+PEDAGOGICAL NOTE:
+Explicit articulation instruction is effective:
+/f/ and /v/: upper teeth touch lower lip
+/th/ and /dh/: tongue tip between or behind upper teeth
+These articulatory positions do not exist in Korean — learners
+must consciously learn and practise them. Visual demonstration
+or diagrams of mouth position are highly effective.
+
+RELATED ERROR PATTERNS:
+- /r/ and /l/ confusion (L1-05)
+- Consonant cluster simplification (L1-06)
