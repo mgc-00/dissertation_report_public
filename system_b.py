@@ -9,12 +9,11 @@
 # Features: TTS English + TTS Korean + STT English
 # ============================================================
 
-import os
-os.environ["PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION"] = "python"
 import streamlit as st
 from openai import OpenAI
 from dotenv import load_dotenv
 import chromadb
+import os
 import io
 
 load_dotenv()
