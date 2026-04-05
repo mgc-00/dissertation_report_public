@@ -1,4 +1,6 @@
 # system_b.py
+# Author: Michael Currie 
+# Updated: 22/03/2026
 # ============================================================
 # SYSTEM B — RAG-Based Domain-Specific Adaptive System
 # GPT-4 + ChromaDB Knowledge Base (RAG Pipeline)
