@@ -204,83 +204,53 @@ establish their proficiency level before
 proceeding.
 """
 
-
 # ============================================================
-# FAISS INDEX — built once at module load time
+# FAISS INDEX — loaded from pre-computed files at startup
 # ============================================================
 
-def build_faiss_index():
+def load_faiss_index():
     """
-    Builds the FAISS vector index from knowledge_base/ documents
-    at startup. Runs synchronously at module load — before any
-    Chainlit handlers fire — so the index is ready immediately
-    when the first user connects.
+    Loads pre-computed embeddings from disk and rebuilds the
+    FAISS index. No API calls are made during this process.
 
-    Uses the synchronous OpenAI client here specifically because
-    this runs outside of any async context. All other API calls
-    in this file use the async client.
+    Requires these three files to exist in the project folder
+    (generated once by running precompute_embeddings.py):
+        → kb_embeddings.npy
+        → kb_documents.npy
+        → kb_metadatas.npy
 
     Returns:
         dict: 'index', 'documents', 'metadatas' — parallel lists.
     """
-    from openai import OpenAI
-    sync_client = OpenAI(api_key=get_api_key())
 
-    print("Building FAISS index from knowledge base...")
+    print("Loading pre-computed embeddings from disk...")
 
-    kb_documents = []
-    kb_metadatas = []
-    kb_embeddings = []
+    # ── Load the three saved files ─────────────────────────
+    # allow_pickle=True is required for object arrays (strings and dicts)
+    embedding_matrix = np.load("kb_embeddings.npy")
+    documents = list(np.load("kb_documents.npy", allow_pickle=True))
+    metadatas = list(np.load("kb_metadatas.npy", allow_pickle=True))
 
-    base_path = "knowledge_base"
-    layers = {
-        "layer1": os.path.join(base_path, "layer1"),
-        "layer2": os.path.join(base_path, "layer2"),
-        "layer3": os.path.join(base_path, "layer3")
-    }
+    print(f"  ✅ Loaded {len(documents)} documents from disk")
 
-    for layer_name, layer_path in layers.items():
-        files = sorted([f for f in os.listdir(layer_path) if f.endswith(".txt")])
-
-        for filename in files:
-            file_path = os.path.join(layer_path, filename)
-
-            with open(file_path, "r", encoding="utf-8") as f:
-                content = f.read()
-
-            embedding_response = sync_client.embeddings.create(
-                model="text-embedding-3-small",
-                input=content
-            )
-            embedding = embedding_response.data[0].embedding
-
-            kb_documents.append(content)
-            kb_metadatas.append({
-                "layer": layer_name,
-                "filename": filename,
-                "source": file_path
-            })
-            kb_embeddings.append(embedding)
-            print(f"  Loaded: {filename} ({layer_name})")
-
-    embedding_matrix = np.array(kb_embeddings, dtype=np.float32)
+    # ── Rebuild FAISS index from loaded embeddings ─────────
+    # This is just maths — no API calls involved
     dimension = embedding_matrix.shape[1]
-
     index = faiss.IndexFlatL2(dimension)
     index.add(embedding_matrix)
 
-    print(f"FAISS index ready — {len(kb_documents)} documents indexed.")
+    print(f"  ✅ FAISS index rebuilt — {len(documents)} documents ready")
+    print("  ✅ Zero API calls used on startup")
 
     return {
         "index": index,
-        "documents": kb_documents,
-        "metadatas": kb_metadatas
+        "documents": documents,
+        "metadatas": metadatas
     }
 
 
-# Build index once at startup
-knowledge_base = build_faiss_index()
-
+# Load index from disk at startup — no API calls
+knowledge_base = load_faiss_index()
 
 # ============================================================
 # RAG RETRIEVAL (async)
