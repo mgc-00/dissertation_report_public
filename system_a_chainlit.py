@@ -1,27 +1,27 @@
 # system_a_chainlit.py
 # Author: M Currie
-# Version: 1.1 (Chainlit - Windows async fix)
+# Version: 1.3 (CSV Logging Added)
 # ============================================================
 # SYSTEM A — Prompt-Engineered General-Purpose LLM
 # GPT-4 + System Prompt only (no knowledge base)
 # Interface: Chainlit chat window
 # Features: TTS English + TTS Korean + STT English
+# UI: Tutor 1 — Soft blue theme
 # ============================================================
 
 import asyncio
 import sys
 
-# ── Windows async fix ──────────────────────────────────────
-# Chainlit uses anyio which conflicts with the default Windows
-# event loop policy. This must be set before anything else runs.
 if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
 import chainlit as cl
-from openai import AsyncOpenAI   # ← AsyncOpenAI not OpenAI
+from openai import AsyncOpenAI
 from dotenv import load_dotenv
 import os
 import io
+import csv                                                    # ← NEW
+import datetime                                               # ← NEW
 
 load_dotenv()
 
@@ -31,10 +31,6 @@ load_dotenv()
 # ============================================================
 
 def get_api_key():
-    """
-    Pulls the OpenAI API key from environment.
-    Tries Chainlit/system environment first, then .env file.
-    """
     return os.getenv("OPENAI_API_KEY")
 
 
@@ -42,9 +38,81 @@ def get_api_key():
 # OPENAI ASYNC CLIENT
 # ============================================================
 
-# AsyncOpenAI allows us to use await on all API calls,
-# which is required inside Chainlit's async handler functions
 client = AsyncOpenAI(api_key=get_api_key())
+
+
+# ============================================================
+# TUTOR IDENTITY — System A
+# ============================================================
+
+TUTOR_NAME = "Tutor 1"
+TUTOR_AVATAR = "public/avatar_tutor1.png"
+
+# Latin filler welcome message — replace with real content later
+WELCOME_MESSAGE = """
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+
+**Tutor 1** is ready to help you with your English.
+
+*Type your message below to begin.*
+"""
+
+
+# ============================================================
+# PARTICIPANT LOGGING SETUP                                   # ← NEW SECTION
+# ── Change PARTICIPANT_ID before each new participant session
+# ============================================================
+
+PARTICIPANT_ID = "P001"   # ← CHANGE THIS before each new participant session  # ← NEW
+SYSTEM_NAME    = "System_A"                                   # ← NEW
+
+# ── Create the logs/ folder automatically if it does not exist
+LOG_DIR = "logs"                                              # ← NEW
+os.makedirs(LOG_DIR, exist_ok=True)                           # ← NEW
+
+# ── Build the log filename: e.g. logs/P001_System_A_2026-04-09.csv
+today    = datetime.datetime.now().strftime("%Y-%m-%d")       # ← NEW
+LOG_FILE = os.path.join(                                      # ← NEW
+    LOG_DIR,                                                  # ← NEW
+    f"{PARTICIPANT_ID}_{SYSTEM_NAME}_{today}.csv"             # ← NEW
+)                                                             # ← NEW
+
+# ── Write the header row — only if the file does not already exist
+if not os.path.exists(LOG_FILE):                              # ← NEW
+    with open(LOG_FILE, mode="w", newline="",                 # ← NEW
+              encoding="utf-8") as f:                         # ← NEW
+        writer = csv.writer(f)                                # ← NEW
+        writer.writerow([                                     # ← NEW
+            "participant_id",                                 # ← NEW
+            "system",                                         # ← NEW
+            "role",                                           # ← NEW
+            "timestamp",                                      # ← NEW
+            "message"                                         # ← NEW
+        ])                                                    # ← NEW
+
+
+# ============================================================
+# LOGGING FUNCTION                                            # ← NEW SECTION
+# ============================================================
+
+def log_message(role: str, message: str):                     # ← NEW
+    """Write one message row to the participant's CSV file.""" # ← NEW
+    timestamp = datetime.datetime.now().strftime(             # ← NEW
+        "%Y-%m-%d %H:%M:%S"                                   # ← NEW
+    )                                                         # ← NEW
+    with open(LOG_FILE, mode="a", newline="",                 # ← NEW
+              encoding="utf-8") as f:                         # ← NEW
+        writer = csv.writer(f)                                # ← NEW
+        writer.writerow([                                     # ← NEW
+            PARTICIPANT_ID,                                   # ← NEW
+            SYSTEM_NAME,                                      # ← NEW
+            role,                                             # ← NEW
+            timestamp,                                        # ← NEW
+            message                                           # ← NEW
+        ])                                                    # ← NEW
 
 
 # ============================================================
@@ -202,11 +270,6 @@ proceeding.
 # ============================================================
 
 async def text_to_speech_english(text):
-    """
-    Converts English text to speech using OpenAI TTS (nova voice).
-    Async because it runs inside Chainlit's async handlers.
-    Returns a BytesIO MP3 buffer.
-    """
     response = await client.audio.speech.create(
         model="tts-1",
         voice="nova",
@@ -220,11 +283,6 @@ async def text_to_speech_english(text):
 # ============================================================
 
 async def text_to_speech_korean(text):
-    """
-    Converts Korean text to speech using OpenAI TTS (shimmer voice).
-    Async because it runs inside Chainlit's async handlers.
-    Returns a BytesIO MP3 buffer.
-    """
     response = await client.audio.speech.create(
         model="tts-1",
         voice="shimmer",
@@ -238,14 +296,8 @@ async def text_to_speech_korean(text):
 # ============================================================
 
 async def speech_to_text(audio_bytes):
-    """
-    Transcribes English audio using OpenAI Whisper.
-    Async because it runs inside Chainlit's async handlers.
-    Returns the transcribed string.
-    """
     audio_file = io.BytesIO(audio_bytes)
     audio_file.name = "audio.wav"
-
     transcript = await client.audio.transcriptions.create(
         model="whisper-1",
         file=audio_file,
@@ -259,11 +311,6 @@ async def speech_to_text(audio_bytes):
 # ============================================================
 
 async def translate_to_korean(english_text):
-    """
-    Translates the tutor's English response to Korean using GPT-4.
-    English example sentences are preserved untranslated.
-    Async because it runs inside Chainlit's async handlers.
-    """
     response = await client.chat.completions.create(
         model="gpt-4",
         messages=[
@@ -288,51 +335,63 @@ async def translate_to_korean(english_text):
 
 
 # ============================================================
-# ON CHAT START — fires once when a user opens the app
+# ON CHAT START
 # ============================================================
 
 @cl.on_chat_start
 async def on_chat_start():
     """
     Runs once when a new chat session begins.
-    Initialises conversation history and sends the opening greeting.
+    Sends welcome message then opening greeting.
     """
 
-    # Initialise conversation history in Chainlit session storage
+    # ── Set custom avatar — disabled until Photoshop files are ready
+    # await cl.Avatar(
+    #     name=TUTOR_NAME,
+    #     path=TUTOR_AVATAR
+    # ).send()
+
+    # ── Send welcome message
+    await cl.Message(
+        content=WELCOME_MESSAGE,
+        author=TUTOR_NAME
+    ).send()
+
+    # ── Initialise conversation history
     cl.user_session.set("messages", [
         {"role": "system", "content": SYSTEM_PROMPT}
     ])
 
-    # ── Generate opening greeting ──────────────────────────
-    async with cl.Step(name="Generating opening greeting..."):
-        greeting_response = await client.chat.completions.create(
-            model="gpt-4",
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": "Please begin the session with your opening greeting."}
-            ]
-        )
+    # ── Generate opening greeting — processing is silent
+    greeting_response = await client.chat.completions.create(
+        model="gpt-4",
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": "Please begin the session with your opening greeting."}
+        ]
+    )
     greeting = greeting_response.choices[0].message.content
 
-    # ── Translate to Korean ────────────────────────────────
-    async with cl.Step(name="Translating to Korean..."):
-        korean_greeting = await translate_to_korean(greeting)
+    # ── Log the opening greeting                             # ← NEW
+    log_message("assistant", greeting)                        # ← NEW
 
-    # ── Generate audio ─────────────────────────────────────
-    async with cl.Step(name="Generating audio..."):
-        audio_en = await text_to_speech_english(greeting)
-        audio_ko = await text_to_speech_korean(korean_greeting)
+    # ── Translate to Korean
+    korean_greeting = await translate_to_korean(greeting)
 
-    # ── Build and send the message ─────────────────────────
+    # ── Generate audio
+    audio_en = await text_to_speech_english(greeting)
+    audio_ko = await text_to_speech_korean(korean_greeting)
+
+    # ── Build and send the message
     elements = [
         cl.Audio(
-            name="🔊 Listen to tutor (English)",
+            name="Listen to tutor (English)",
             content=audio_en.read(),
             mime="audio/mp3",
             display="inline"
         ),
         cl.Audio(
-            name="🔊 한국어 듣기 (Korean)",
+            name="Korean translation audio",
             content=audio_ko.read(),
             mime="audio/mp3",
             display="inline"
@@ -342,23 +401,23 @@ async def on_chat_start():
     full_content = (
         f"{greeting}\n\n"
         f"---\n"
-        f"🇰🇷 **한국어 번역:**\n\n{korean_greeting}"
+        f"**Korean translation:**\n\n{korean_greeting}"
     )
 
     await cl.Message(
         content=full_content,
         elements=elements,
-        author="👩‍🏫 ESL Tutor"
+        author=TUTOR_NAME
     ).send()
 
-    # Store the greeting in conversation history
+    # ── Store greeting in history
     messages = cl.user_session.get("messages")
     messages.append({"role": "assistant", "content": greeting})
     cl.user_session.set("messages", messages)
 
 
 # ============================================================
-# ON MESSAGE — fires every time the user sends a message
+# ON MESSAGE
 # ============================================================
 
 @cl.on_message
@@ -370,14 +429,13 @@ async def on_message(message: cl.Message):
 
     user_text = message.content
 
-    # ── Check for audio attachment (STT) ───────────────────
+    # ── Check for audio attachment (STT)
     if message.elements:
         for element in message.elements:
             if "audio" in element.mime:
-                async with cl.Step(name="Transcribing speech..."):
-                    user_text = await speech_to_text(element.content)
+                user_text = await speech_to_text(element.content)
                 await cl.Message(
-                    content=f'🎤 Transcribed: *"{user_text}"*',
+                    content=f'Transcribed: "{user_text}"',
                     author="System"
                 ).send()
                 break
@@ -385,38 +443,41 @@ async def on_message(message: cl.Message):
     if not user_text:
         return
 
-    # ── Update conversation history ────────────────────────
+    # ── Log the participant's message                        # ← NEW
+    log_message("user", user_text)                            # ← NEW
+
+    # ── Update conversation history
     messages = cl.user_session.get("messages")
     messages.append({"role": "user", "content": user_text})
     cl.user_session.set("messages", messages)
 
-    # ── Call GPT-4 ─────────────────────────────────────────
-    async with cl.Step(name="Tutor is thinking..."):
-        response = await client.chat.completions.create(
-            model="gpt-4",
-            messages=messages
-        )
+    # ── Call GPT-4 — processing is silent
+    response = await client.chat.completions.create(
+        model="gpt-4",
+        messages=messages
+    )
     reply = response.choices[0].message.content
 
-    # ── Translate to Korean ────────────────────────────────
-    async with cl.Step(name="Translating to Korean..."):
-        korean_reply = await translate_to_korean(reply)
+    # ── Log the tutor's reply                                # ← NEW
+    log_message("assistant", reply)                           # ← NEW
 
-    # ── Generate audio ─────────────────────────────────────
-    async with cl.Step(name="Generating audio..."):
-        audio_en = await text_to_speech_english(reply)
-        audio_ko = await text_to_speech_korean(korean_reply)
+    # ── Translate to Korean
+    korean_reply = await translate_to_korean(reply)
 
-    # ── Build and send the response ────────────────────────
+    # ── Generate audio
+    audio_en = await text_to_speech_english(reply)
+    audio_ko = await text_to_speech_korean(korean_reply)
+
+    # ── Build and send the response
     elements = [
         cl.Audio(
-            name="🔊 Listen to tutor (English)",
+            name="Listen to tutor (English)",
             content=audio_en.read(),
             mime="audio/mp3",
             display="inline"
         ),
         cl.Audio(
-            name="🔊 한국어 듣기 (Korean)",
+            name="Korean translation audio",
             content=audio_ko.read(),
             mime="audio/mp3",
             display="inline"
@@ -426,16 +487,16 @@ async def on_message(message: cl.Message):
     full_content = (
         f"{reply}\n\n"
         f"---\n"
-        f"🇰🇷 **한국어 번역:**\n\n{korean_reply}"
+        f"**Korean translation:**\n\n{korean_reply}"
     )
 
     await cl.Message(
         content=full_content,
         elements=elements,
-        author="👩‍🏫 ESL Tutor"
+        author=TUTOR_NAME
     ).send()
 
-    # ── Store assistant reply in history ───────────────────
+    # ── Store assistant reply in history
     messages = cl.user_session.get("messages")
     messages.append({"role": "assistant", "content": reply})
     cl.user_session.set("messages", messages)

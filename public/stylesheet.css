@@ -1,0 +1,90 @@
+/* ============================================================
+   ESL Tutor — System B Custom Stylesheet
+   Warm amber theme — Chainlit avatar hidden
+   ============================================================ */
+
+
+/* ── Hide the Chainlit diamond avatar icon next to messages ── */
+.cl-avatar {
+    display: none !important;
+}
+
+.message-avatar {
+    display: none !important;
+}
+
+/* Removes the left indent that was reserved for the avatar */
+.message-content {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
+
+
+/* ── Send button — replace pink with amber ── */
+button[data-testid="send-button"],
+button[type="submit"] {
+    background-color: #e8a020 !important;
+    color: #1a1a1a !important;
+}
+
+button[data-testid="send-button"]:hover,
+button[type="submit"]:hover {
+    background-color: #f0b030 !important;
+}
+
+
+/* ── General accent colour — replaces Chainlit pink/red ── */
+:root {
+    --primary: #e8a020 !important;
+    --primary-foreground: #1a1a1a !important;
+    --ring: #e8a020 !important;
+}
+
+/* Covers any elements using the Chainlit default accent */
+a,
+a:visited {
+    color: #e8a020 !important;
+}
+
+a:hover {
+    color: #f0b030 !important;
+}
+
+
+/* ── Table headers and dividing line — amber ── */
+table thead th {
+    color: #e8a020 !important;
+    border-bottom-color: #e8a020 !important;
+    border-right-color: #e8a020 !important;
+}
+
+table tbody td {
+    border-right-color: #e8a020 !important;
+}
+
+
+/* ── Scrollbar accent ── */
+::-webkit-scrollbar-thumb {
+    background-color: #e8a020 !important;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #2a2a2a;
+}
+
+
+/* ── Input box focus ring ── */
+textarea:focus,
+input:focus {
+    outline-color: #e8a020 !important;
+    border-color: #e8a020 !important;
+    box-shadow: 0 0 0 2px rgba(232, 160, 32, 0.3) !important;
+}
+
+
+/* ── Any remaining pink/red Chainlit highlights ── */
+[style*="color: rgb(239, 68, 68)"],
+[style*="color: #ef4444"] {
+    color: #e8a020 !important;
+}
