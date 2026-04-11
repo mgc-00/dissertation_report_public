@@ -24,3 +24,5 @@ kb_embeddings.npy
 kb_documents.npy
 kb_metadatas.npy
 logs/
+*.docx
+*.doc
