@@ -1,6 +1,6 @@
 # system_a_chainlit.py
 # Author: M Currie
-# Version: 2.3
+# Version: 2.4
 # ============================================================
 # SYSTEM A — Prompt-Engineered General-Purpose LLM
 # GPT-4 + System Prompt only (no knowledge base)
@@ -9,7 +9,8 @@
 # STT: on_audio_start + on_audio_chunk + on_audio_end
 # Audio: WAV files saved to logs/ — MP3 TTS saved to public/audio/
 # CSV: logs user_stt role for spoken input
-# FAULT SHEET: hidden background error analysis — separate CSV  ← NEW v2.3
+# FAULT SHEET: hidden background error analysis — separate CSV
+# USER PLAYBACK: recorded audio played back after STT  ← NEW v2.4
 # UI: Tutor 1 — Side-by-side layout
 # ============================================================
 
@@ -29,7 +30,8 @@ import datetime
 import random
 import base64
 import time
-import json        # ← NEW v2.3 — needed to parse GPT fault analysis JSON
+import json
+import wave
 
 load_dotenv()
 
@@ -84,9 +86,6 @@ UK_FLAG = (
 
 # ============================================================
 # PARTICIPANT LOGGING SETUP
-# ── A new unique ID is generated every time a session starts
-# ── One CSV file is created per session automatically
-# ── No manual changes needed between participants
 # ============================================================
 
 SYSTEM_NAME = "System_A"
@@ -152,11 +151,7 @@ def log_message(role: str, message: str,
 
 
 # ============================================================
-# FAULT SHEET SETUP                                  ← NEW v2.3
-# ── Completely separate from the main session log
-# ── One row per error found per user message
-# ── Hidden from the user — runs silently in background
-# ── File named:  SESSIONID_System_A_DATE_faults.csv
+# FAULT SHEET SETUP
 # ============================================================
 
 def create_fault_file(session_id):
@@ -213,11 +208,7 @@ def log_fault(fault_file, session_id, user_input, error_obj):
 
 
 # ============================================================
-# SILENT ERROR ANALYSER                              ← NEW v2.3
-# ── Sends user input to gpt-4o-mini for error classification
-# ── Returns structured JSON — parsed and written to fault sheet
-# ── Uses asyncio.create_task() so it never delays the tutor reply
-# ── User sees nothing — completely hidden
+# SILENT ERROR ANALYSER
 # ============================================================
 
 async def analyse_errors(user_input, fault_file, session_id):
@@ -256,33 +247,27 @@ Return the JSON array only. No other text whatsoever."""
 
     try:
         response = await client.chat.completions.create(
-            model="gpt-4o-mini",   # cheaper model — classification only
+            model="gpt-4o-mini",
             messages=[
                 {"role": "system", "content": analysis_prompt},
                 {"role": "user",   "content": f"Learner input: {user_input}"}
             ],
-            temperature=0          # deterministic — consistent JSON structure
+            temperature=0
         )
 
         raw_output = response.choices[0].message.content.strip()
-
-        # ── Parse the JSON array returned by GPT
         error_list = json.loads(raw_output)
 
-        # ── Safety check — ensure it is a list even if GPT returns a dict
         if not isinstance(error_list, list):
             error_list = [error_list]
 
-        # ── Write one row to the fault sheet per error found
         for error_obj in error_list:
             log_fault(fault_file, session_id, user_input, error_obj)
 
-        # ── Terminal confirmation — visible only to you, not the user
         print(f"  [FAULT] {len(error_list)} error(s) logged "
               f"for: '{user_input[:60]}'")
 
     except json.JSONDecodeError as e:
-        # ── If JSON parsing fails, log the raw output so nothing is lost
         print(f"  [FAULT] JSON parse error: {e}")
         log_fault(fault_file, session_id, user_input, {
             "error_type":     "PARSE_ERROR",
@@ -295,7 +280,6 @@ Return the JSON array only. No other text whatsoever."""
         })
 
     except Exception as e:
-        # ── Catch-all — fault logging must never crash the main chat
         print(f"  [FAULT] Unexpected error in analyse_errors: {e}")
 
 
@@ -451,7 +435,6 @@ proceeding.
 
 # ============================================================
 # TTS — ENGLISH (async)
-# ── Returns raw bytes directly — no BytesIO wrapper
 # ============================================================
 
 async def text_to_speech_english(text):
@@ -465,7 +448,6 @@ async def text_to_speech_english(text):
 
 # ============================================================
 # TTS — KOREAN (async)
-# ── Returns raw bytes directly — no BytesIO wrapper
 # ============================================================
 
 async def text_to_speech_korean(text):
@@ -479,41 +461,62 @@ async def text_to_speech_korean(text):
 
 # ============================================================
 # STT — ENGLISH (async)
+# ── Wraps raw PCM in a WAV container
+# ── Saves WAV to logs/ for research records
+# ── Also saves a copy to public/audio/ for in-chat playback
+# ── Returns (transcript_text, public_wav_url)        ← NEW v2.4
 # ============================================================
 
 async def speech_to_text(audio_bytes, session_id):
-    import wave
+    """
+    Converts raw PCM audio to WAV, sends to Whisper.
+    Saves WAV to logs/ for research records.
+    Also copies WAV to public/audio/ for in-chat playback.
+    Returns a tuple: (transcribed_text, public_wav_url)
+    """
 
     print(f"  STT audio received — raw bytes: {len(audio_bytes)}")
 
+    # ── Build WAV in memory
     wav_buffer = io.BytesIO()
     with wave.open(wav_buffer, "wb") as wav_file:
-        wav_file.setnchannels(1)       # mono — confirmed by byte count
+        wav_file.setnchannels(1)       # mono
         wav_file.setsampwidth(2)       # 16-bit
-        wav_file.setframerate(24000)   # 24000 Hz — confirmed by byte count
+        wav_file.setframerate(24000)   # 24000 Hz
         wav_file.writeframes(audio_bytes)
     wav_buffer.seek(0)
 
-    # Save WAV file to logs/
     timestamp    = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     wav_filename = f"{session_id}_{SYSTEM_NAME}_{timestamp}_user.wav"
-    wav_path     = os.path.join(LOG_DIR, wav_filename)
+
+    # ── Save to logs/ for research records (existing behaviour)
+    wav_path = os.path.join(LOG_DIR, wav_filename)
     with open(wav_path, "wb") as f:
         f.write(wav_buffer.getvalue())
-    print(f"  WAV saved: {wav_path}")
+    print(f"  WAV saved to logs/: {wav_path}")
 
-    # Rewind and send to Whisper
+    # ── Also save to public/audio/ for in-chat playback  ← NEW v2.4
+    # ── Chainlit only serves static files from public/
+    os.makedirs(os.path.join("public", "audio"), exist_ok=True)
+    public_wav_path = os.path.join("public", "audio", wav_filename)
+    with open(public_wav_path, "wb") as f:
+        f.write(wav_buffer.getvalue())
+    print(f"  WAV copied to public/audio/: {public_wav_path}")
+
+    # ── Build the URL Chainlit will serve it from
+    public_wav_url = f"/public/audio/{wav_filename}"
+
+    # ── Send to Whisper
     wav_buffer.seek(0)
     wav_buffer.name = "audio.wav"
     transcript = await client.audio.transcriptions.create(
         model="whisper-1", file=wav_buffer, language="en")
-    return transcript.text
+
+    return transcript.text, public_wav_url   # ← NOW RETURNS TUPLE
 
 
 # ============================================================
-# AUDIO CHUNK HANDLER — collects microphone stream pieces
-# ── Fires repeatedly while user is speaking
-# ── Each chunk is a small piece of the audio stream
+# AUDIO CHUNK HANDLER
 # ============================================================
 
 @cl.on_audio_start
@@ -537,10 +540,9 @@ async def on_audio_chunk(chunk: cl.InputAudioChunk):
 
 
 # ============================================================
-# AUDIO END HANDLER — assembles recording and sends to Whisper
-# ── Fires once when the user stops recording
-# ── Passes assembled audio to speech_to_text()
-# ── Then triggers the same pipeline as a typed message
+# AUDIO END HANDLER
+# ── Now receives (text, url) tuple from speech_to_text()
+# ── Shows transcription + playback player in chat
 # ============================================================
 
 @cl.on_audio_end
@@ -552,56 +554,98 @@ async def on_audio_end(elements=None):
 
     session_id = cl.user_session.get("session_id")
     log_file   = cl.user_session.get("log_file")
-    fault_file = cl.user_session.get("fault_file")    # ← NEW v2.3
+    fault_file = cl.user_session.get("fault_file")
 
     if not session_id or not log_file:
         return
 
     audio_bytes = bytes(audio_buffer)
 
-    user_text = await speech_to_text(audio_bytes, session_id)
+    # ── speech_to_text now returns a tuple     ← NEW v2.4
+    user_text, public_wav_url = await speech_to_text(
+        audio_bytes, session_id
+    )
+
     if not user_text:
         return
 
-    # Show transcription in chat
+    # ── Show transcription + audio playback in chat  ← NEW v2.4
+    # ── Both are shown in one clean HTML block
+    playback_html = f"""
+<div style="
+    background: #ffffff;
+    border: 2px solid #e8a020;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 4px 0;
+    display: inline-block;
+    min-width: 320px;
+    max-width: 100%;
+">
+    <div style="
+        font-size: 0.85rem;
+        color: #888888;
+        margin-bottom: 6px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+    ">
+        🎤 YOUR RECORDING
+    </div>
+    <div style="
+        font-size: 1rem;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+        line-height: 1.5;
+    ">
+        &ldquo;{user_text}&rdquo;
+    </div>
+    <audio controls style="
+        width: 100%;
+        height: 36px;
+        margin-top: 4px;
+    ">
+        <source src="{public_wav_url}" type="audio/wav">
+    </audio>
+</div>"""
+
     await cl.Message(
-        content=f'🎤 Transcribed: "{user_text}"',
+        content=playback_html,
         author="System"
     ).send()
 
-    # Log the user STT input to main session CSV
+    # ── Log the spoken input
     log_message("user_stt", user_text, session_id, log_file)
 
-    # ── Silent background error analysis                 ← NEW v2.3
-    # ── asyncio.create_task() runs this without delaying
-    # ── the tutor's reply — user sees nothing
+    # ── Silent background error analysis
     asyncio.create_task(
         analyse_errors(user_text, fault_file, session_id)
     )
 
-    # Add to conversation history
+    # ── Add to conversation history
     messages = cl.user_session.get("messages")
     messages.append({"role": "user", "content": user_text})
     cl.user_session.set("messages", messages)
 
-    # Get tutor response
+    # ── Get tutor response
     response = await client.chat.completions.create(
         model="gpt-4", messages=messages)
     reply = response.choices[0].message.content
 
-    # Log assistant reply
+    # ── Log assistant reply
     log_message("assistant", reply, session_id, log_file)
 
-    # Build and send response
+    # ── Build and send side-by-side response
     korean_reply   = await translate_to_korean(reply)
     audio_en_bytes = await text_to_speech_english(reply)
     audio_ko_bytes = await text_to_speech_korean(korean_reply)
     full_content   = build_side_by_side(
-        reply, korean_reply, audio_ko_bytes, audio_en_bytes, session_id)
+        reply, korean_reply,
+        audio_ko_bytes, audio_en_bytes, session_id
+    )
 
     await cl.Message(content=full_content, author=TUTOR_NAME).send()
 
-    # Append assistant reply to history
+    # ── Append assistant reply to history
     messages = cl.user_session.get("messages")
     messages.append({"role": "assistant", "content": reply})
     cl.user_session.set("messages", messages)
@@ -637,8 +681,6 @@ async def translate_to_korean(english_text):
 
 # ============================================================
 # LAYOUT HELPER — side-by-side with file-based audio
-# ── Audio saved to public/audio/ — served as static files
-# ── Chainlit reliably serves everything in public/ folder
 # ============================================================
 
 def build_side_by_side(english_text, korean_text,
@@ -648,8 +690,6 @@ def build_side_by_side(english_text, korean_text,
     Builds an HTML table with:
     - Korean text + Korean audio player on the left
     - English text + English audio player on the right
-    Audio is saved to public/audio/ and served as static files.
-    Unique filenames prevent collisions between messages.
     """
 
     os.makedirs(os.path.join("public", "audio"), exist_ok=True)
@@ -695,7 +735,9 @@ def build_side_by_side(english_text, korean_text,
           background-color:#fdf3e0;
           vertical-align:middle;
       ">
-        {KO_FLAG}<span style="vertical-align:middle; font-size:1rem; color:#e8a020;"> 한글</span>
+        {KO_FLAG}<span style="vertical-align:middle;
+                              font-size:1rem;
+                              color:#e8a020;"> 한글</span>
       </th>
       <th style="
           width:50%;
@@ -707,7 +749,9 @@ def build_side_by_side(english_text, korean_text,
           background-color:#f5f2ee;
           vertical-align:middle;
       ">
-        {UK_FLAG}<span style="vertical-align:middle; font-size:1rem; color:#e8a020;"> English</span>
+        {UK_FLAG}<span style="vertical-align:middle;
+                              font-size:1rem;
+                              color:#e8a020;"> English</span>
       </th>
     </tr>
   </thead>
@@ -751,8 +795,7 @@ def build_side_by_side(english_text, korean_text,
     </tr>
   </tbody>
 </table>
-</div>
-"""
+</div>"""
     return html
 
 
@@ -764,22 +807,21 @@ def build_side_by_side(english_text, korean_text,
 async def on_chat_start():
     """
     Runs once when a new chat session begins.
-    Generates a fresh unique ID and creates both log files
-    for every session — no shared state between participants.
+    Generates a fresh unique ID and creates both log files.
     """
 
     session_id = generate_session_id()
     log_file   = create_log_file(session_id)
-    fault_file = create_fault_file(session_id)         # ← NEW v2.3
+    fault_file = create_fault_file(session_id)
 
     cl.user_session.set("session_id",   session_id)
     cl.user_session.set("log_file",     log_file)
-    cl.user_session.set("fault_file",   fault_file)    # ← NEW v2.3
+    cl.user_session.set("fault_file",   fault_file)
     cl.user_session.set("audio_buffer", None)
 
     print(f"  NEW session — ID: {session_id}")
     print(f"  Log file:   {log_file}")
-    print(f"  Fault file: {fault_file}")               # ← NEW v2.3
+    print(f"  Fault file: {fault_file}")
 
     await cl.Message(
         content=WELCOME_MESSAGE,
@@ -836,46 +878,35 @@ async def on_message(message: cl.Message):
 
     session_id = cl.user_session.get("session_id")
     log_file   = cl.user_session.get("log_file")
-    fault_file = cl.user_session.get("fault_file")    # ← NEW v2.3
+    fault_file = cl.user_session.get("fault_file")
 
     user_text = message.content
 
     if not user_text:
         return
 
-    # Log the participant's message to main session CSV
     log_message("user", user_text, session_id, log_file)
 
-    # ── Silent background error analysis                 ← NEW v2.3
-    # ── Runs as a background task — does not delay the tutor reply
-    # ── User sees nothing
     asyncio.create_task(
         analyse_errors(user_text, fault_file, session_id)
     )
 
-    # Update conversation history
     messages = cl.user_session.get("messages")
     messages.append({"role": "user", "content": user_text})
     cl.user_session.set("messages", messages)
 
-    # Call GPT-4
     response = await client.chat.completions.create(
         model="gpt-4",
         messages=messages
     )
     reply = response.choices[0].message.content
 
-    # Log the tutor's reply
     log_message("assistant", reply, session_id, log_file)
 
-    # Translate to Korean
-    korean_reply = await translate_to_korean(reply)
-
-    # Generate audio
+    korean_reply   = await translate_to_korean(reply)
     audio_en_bytes = await text_to_speech_english(reply)
     audio_ko_bytes = await text_to_speech_korean(korean_reply)
 
-    # Build and send side-by-side layout
     full_content = build_side_by_side(
         reply,
         korean_reply,
@@ -889,7 +920,6 @@ async def on_message(message: cl.Message):
         author=TUTOR_NAME
     ).send()
 
-    # Store assistant reply in history
     messages = cl.user_session.get("messages")
     messages.append({"role": "assistant", "content": reply})
     cl.user_session.set("messages", messages)
