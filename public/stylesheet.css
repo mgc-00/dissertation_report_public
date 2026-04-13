@@ -1,46 +1,276 @@
 /* ============================================================
-   ESL Tutor — System B Custom Stylesheet
-   Warm amber theme — Chainlit avatar hidden
+   ESL Tutor Stylesheet
+   Version: Session 22 — revision 1
+   Added: empty processing box hidden — user message repositioned
    ============================================================ */
 
+/* ── Base font size ── */
+html {
+    font-size: 11px !important;
+}
 
-/* ── Hide the Chainlit diamond avatar icon next to messages ── */
-.cl-avatar {
+/* ── Kill Chainlit Radix image wrapper — grey boxes around flag images ── */
+div[data-radix-aspect-ratio-wrapper] {
+    position: static !important;
+    width: auto !important;
+    padding-bottom: 0 !important;
+    display: inline !important;
+}
+
+div[data-radix-aspect-ratio-wrapper] > div {
+    position: static !important;
+    inset: unset !important;
+    background-color: transparent !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    display: inline !important;
+}
+
+div[data-radix-aspect-ratio-wrapper] img {
+    height: auto !important;
+    width: 28px !important;
+    max-width: 28px !important;
+    object-fit: unset !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+
+/* ── Kill additional Radix outer wrapper div ── */
+div.sm\:max-w-sm,
+div.md\:max-w-md {
+    max-width: unset !important;
+    width: auto !important;
+    display: inline !important;
+}
+
+/* ── Restore page scroll ── */
+body {
+    overflow-y: auto !important;
+    min-height: 100vh !important;
+}
+
+/* ── Nuke ALL background colours Chainlit sets on wrappers ── */
+*:not(table):not(thead):not(tbody):not(tr):not(th):not(td):not(audio):not(button):not(input):not(textarea):not(img) {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+}
+
+/* ── Page background — warm cream ── */
+body,
+html {
+    background-color: #fdf3e0 !important;
+    background: #fdf3e0 !important;
+}
+
+/* ── Scroll container wrappers — set to cream ── */
+div.flex.flex-row.flex-grow.overflow-auto,
+div.flex.w-full.h-full.flex-col.relative,
+div.relative.flex.flex-col.flex-grow.overflow-y-auto,
+div.flex.flex-col.flex-grow.overflow-y-auto {
+    background-color: #fdf3e0 !important;
+    background: #fdf3e0 !important;
+}
+
+/* ── Vertical amber borders on centre content column ── */
+.flex.flex-col.mx-auto.w-full.flex-grow.p-4 {
+    box-shadow: -2px 0 0 0 #e8a020, 2px 0 0 0 #e8a020 !important;
+}
+
+/* ── Hide empty processing message box — Session 22 rev 1 ── */
+.step:empty,
+[data-step-type]:empty {
     display: none !important;
 }
 
-.message-avatar {
+/* ── User message — pull inside content boundary — Session 22 rev 1 ── */
+[data-step-type="user_message"] {
+    max-width: 75vw !important;
+    width: 75vw !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* ── Restore correct table cell colours after nuclear rule ── */
+table thead th,
+table tbody td {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+}
+
+table thead th:first-child,
+table tbody td:first-child {
+    background-color: #fdf3e0 !important;
+    background: #fdf3e0 !important;
+}
+
+/* ── Override inline max-width on Chainlit message containers ── */
+div[style*="max-width: min(48rem"] {
+    max-width: 75vw !important;
+    width: 75vw !important;
+}
+
+/* ── Message area — centred with comfortable reading width ── */
+.flex.flex-col.mx-auto.w-full.flex-grow.p-4 {
+    max-width: 75vw !important;
+    width: 75vw !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 1.5vw !important;
+    padding-right: 1.5vw !important;
+}
+
+/* ── Each message step — full width ── */
+.step > .flex.flex-col,
+[data-step-type] > .flex.flex-col {
+    max-width: 75vw !important;
+    width: 100% !important;
+}
+
+/* ── Prose container — full width ── */
+.prose,
+.prose.lg\:prose-xl {
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+/* ── Step containers — expand to content — no clipping ── */
+.step,
+.step > div,
+.step > div > div,
+.step > div > div > div,
+[data-step-type],
+[data-step-type] > div,
+[data-step-type] > div > div,
+[data-step-type] > div > div > div {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+/* ── Only target table scroll wrapper — not page scroll ── */
+div.relative.w-full.overflow-auto {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+}
+
+/* ── Hide down-arrow scroll button — exact position confirmed ── */
+div.absolute.bottom-4 {
     display: none !important;
 }
 
-/* Removes the left indent that was reserved for the avatar */
-.message-content {
-    margin-left: 0 !important;
-    padding-left: 0 !important;
+/* ── Message avatar — show and resize ── */
+span.relative.flex.shrink-0.overflow-hidden.rounded-full {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    overflow: visible !important;
 }
 
+span.relative.flex.shrink-0.overflow-hidden.rounded-full img {
+    display: block !important;
+    width: 36px !important;
+    height: 36px !important;
+    object-fit: cover !important;
+    object-position: center 20% !important;
+    border-radius: 50% !important;
+}
 
-/* ── Send button — replace pink with amber ── */
+/* ── Restore sidebar avatar ── */
+header img[src*="logo.png"],
+nav img[src*="logo.png"],
+[class*="header"] img[src*="logo.png"],
+[class*="sidebar"] img[src*="logo.png"] {
+    display: block !important;
+    width: 40px !important;
+    height: auto !important;
+    border-radius: 50% !important;
+    object-fit: contain !important;
+}
+
+/* ── Table styling ── */
+table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    border: 2px solid #e8a020 !important;
+    border-radius: 6px !important;
+    overflow: visible !important;
+}
+
+table thead tr {
+    border-bottom: none !important;
+}
+
+table thead th {
+    color: #e8a020 !important;
+    border-bottom: 2px solid #e8a020 !important;
+    border-right: none !important;
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    padding: 8px 16px !important;
+    vertical-align: middle !important;
+}
+
+table thead th:first-child {
+    border-right: 2px solid #e8a020 !important;
+    background-color: #fdf3e0 !important;
+    background: #fdf3e0 !important;
+}
+
+table tbody tr {
+    border-bottom: none !important;
+}
+
+table tbody td {
+    border-right: none !important;
+    border-bottom: none !important;
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    height: auto !important;
+}
+
+table tbody td:first-child {
+    border-right: 2px solid #e8a020 !important;
+    background-color: #fdf3e0 !important;
+    background: #fdf3e0 !important;
+}
+
+/* ── Flag images — controlled size ── */
+img[src*="flagcdn.com"] {
+    width: 28px !important;
+    height: auto !important;
+    max-width: 28px !important;
+    min-width: unset !important;
+    vertical-align: middle !important;
+    display: inline-block !important;
+}
+
+/* ── Amber accent colours ── */
+:root {
+    --primary:            #e8a020 !important;
+    --primary-foreground: #1a1a1a !important;
+    --ring:               #e8a020 !important;
+    --background:         #fdf3e0 !important;
+}
+
+/* ── Send button — amber ── */
 button[data-testid="send-button"],
-button[type="submit"] {
+button[type="submit"],
+#chat-submit {
     background-color: #e8a020 !important;
     color: #1a1a1a !important;
+    font-size: 1rem !important;
 }
 
 button[data-testid="send-button"]:hover,
-button[type="submit"]:hover {
+button[type="submit"]:hover,
+#chat-submit:hover {
     background-color: #f0b030 !important;
 }
 
-
-/* ── General accent colour — replaces Chainlit pink/red ── */
-:root {
-    --primary: #e8a020 !important;
-    --primary-foreground: #1a1a1a !important;
-    --ring: #e8a020 !important;
-}
-
-/* Covers any elements using the Chainlit default accent */
+/* ── Links ── */
 a,
 a:visited {
     color: #e8a020 !important;
@@ -50,41 +280,157 @@ a:hover {
     color: #f0b030 !important;
 }
 
-
-/* ── Table headers and dividing line — amber ── */
-table thead th {
-    color: #e8a020 !important;
-    border-bottom-color: #e8a020 !important;
-    border-right-color: #e8a020 !important;
+/* ── Body text — dark on light ── */
+p, span, div, li, td, th {
+    color: #1a1a1a !important;
+    font-size: 1rem !important;
+    line-height: 1.8 !important;
 }
 
-table tbody td {
-    border-right-color: #e8a020 !important;
+/* ── Input box wrapper — stretches to bottom of screen ── */
+#message-composer {
+    min-height: calc(100vh - 460px) !important;
+    height: auto !important;
+    padding: 8px 16px !important;
+    max-width: calc(100% + 52px) !important;
+    width: calc(100% + 52px) !important;
+    margin-left: -22px !important;
+    margin-right: 0 !important;
+    border: 2px solid #e8a020 !important;
+    border-radius: 6px !important;
+    background-color: #ffffff !important;
+    background: #ffffff !important;
 }
 
-
-/* ── Scrollbar accent ── */
-::-webkit-scrollbar-thumb {
-    background-color: #e8a020 !important;
-    border-radius: 4px;
+/* ── Input area outer container — no bottom padding ── */
+.flex.flex-col.mx-auto.w-full.p-4.pt-0 {
+    max-width: 75vw !important;
+    width: 75vw !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-bottom: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
 }
 
-::-webkit-scrollbar-track {
-    background-color: #2a2a2a;
+/* ── Clear :has rule ── */
+div:has(> #message-composer) {
+    padding-left: 0 !important;
 }
 
+/* ── Textarea — compact single line ── */
+#chat-input {
+    min-height: 36px !important;
+    height: 36px !important;
+    max-height: 36px !important;
+    font-size: 0.85rem !important;
+    line-height: 1.4 !important;
+    padding: 0 !important;
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+}
 
-/* ── Input box focus ring ── */
+/* ── Textarea wrapper — force white on all children of input box ── */
+#message-composer *:not(button):not(svg):not(img) {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+}
+
+/* ── Input focus ring — amber ── */
 textarea:focus,
-input:focus {
+input:focus,
+#chat-input:focus {
     outline-color: #e8a020 !important;
-    border-color: #e8a020 !important;
+    border-color:  #e8a020 !important;
     box-shadow: 0 0 0 2px rgba(232, 160, 32, 0.3) !important;
 }
 
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+    width: 8px !important;
+    height: 8px !important;
+    display: block !important;
+}
 
-/* ── Any remaining pink/red Chainlit highlights ── */
+::-webkit-scrollbar-thumb {
+    background-color: #e8a020 !important;
+    border-radius: 4px !important;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #ede9e3 !important;
+}
+
+/* ── Replace any remaining pink Chainlit colours ── */
 [style*="color: rgb(239, 68, 68)"],
 [style*="color: #ef4444"] {
     color: #e8a020 !important;
+}
+
+/* ── Greeting / welcome screen ── */
+[class*="welcome"],
+[class*="Welcome"],
+[class*="starter"],
+[class*="Starter"],
+[class*="EmptyState"],
+[class*="empty-state"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* ── Hide Readme button — confirmed ID from HTML inspection ── */
+#readme-button {
+    display: none !important;
+}
+
+/* ── Hide theme toggle — confirmed ID from HTML inspection ── */
+#theme-toggle {
+    display: none !important;
+}
+
+/* ── Hide watermark — exact class confirmed from HTML ── */
+.watermark {
+    display: none !important;
+}
+
+/* ── Header bar — amber border all sides ── */
+#header {
+    border: 2px solid #e8a020 !important;
+}
+
+/* ── Header banner — inject into Chainlit's reserved centre div ── */
+#header > div.absolute {
+    display: block !important;
+    min-width: 200px !important;
+    border: 2px solid #e8a020 !important;
+    border-radius: 6px !important;
+    padding: 4px 20px !important;
+}
+
+#header > div.absolute::after {
+    content: "Hello and 안녕하세요!" !important;
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    color: #1a1a1a !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* ── Responsive — smaller screens ── */
+@media (max-width: 768px) {
+    html {
+        font-size: 17px !important;
+    }
+
+    .flex.flex-col.mx-auto.w-full.flex-grow.p-4 {
+        max-width: 100vw !important;
+        padding-left: 2vw !important;
+        padding-right: 2vw !important;
+    }
 }
