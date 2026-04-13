@@ -1,6 +1,6 @@
 # system_b_chainlit.py
 # Author: M Currie
-# Version: 2.1
+# Version: 2.2
 # ============================================================
 # SYSTEM B — RAG-Based Domain-Specific Adaptive System
 # GPT-4 + FAISS Knowledge Base (RAG Pipeline)
@@ -9,6 +9,7 @@
 # STT: on_audio_start + on_audio_chunk + on_audio_end
 # Audio: WAV files saved to logs/ — MP3 TTS saved to public/audio/
 # CSV: logs user_stt role for spoken input
+# FAULT SHEET: hidden background error analysis — separate CSV  ← NEW v2.2
 # UI: Tutor 2 — Side-by-side layout matching System A
 # ============================================================
 
@@ -30,6 +31,7 @@ import datetime
 import random
 import time
 import wave
+import json        # ← NEW v2.2 — needed to parse GPT fault analysis JSON
 
 load_dotenv()
 
@@ -129,6 +131,156 @@ def log_message(role: str, message: str,
             timestamp,
             message
         ])
+
+
+# ============================================================
+# FAULT SHEET SETUP                                  ← NEW v2.2
+# ── Completely separate from the main session log
+# ── One row per error found per user message
+# ── Hidden from the user — runs silently in background
+# ── File named:  SESSIONID_System_B_DATE_faults.csv
+# ============================================================
+
+def create_fault_file(session_id):
+    """
+    Creates a separate fault sheet CSV for this session.
+    One row per error detected in each user message.
+    Completely invisible to the user.
+    Returns the file path.
+    """
+    today      = datetime.datetime.now().strftime("%Y-%m-%d")
+    fault_file = os.path.join(
+        LOG_DIR,
+        f"{session_id}_{SYSTEM_NAME}_{today}_faults.csv"
+    )
+    with open(fault_file, mode="w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "session_id",
+            "system",
+            "timestamp",
+            "user_input",
+            "error_type",
+            "error_category",
+            "erroneous_form",
+            "correct_form",
+            "l1_transfer",
+            "cefr_estimate",
+            "notes"
+        ])
+    return fault_file
+
+
+def log_fault(fault_file, session_id, user_input, error_obj):
+    """
+    Writes a single error object (dict) as one row in the fault sheet.
+    Called once per error found — so three errors = three rows.
+    """
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(fault_file, mode="a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            session_id,
+            SYSTEM_NAME,
+            timestamp,
+            user_input,
+            error_obj.get("error_type",     ""),
+            error_obj.get("error_category", ""),
+            error_obj.get("erroneous_form", ""),
+            error_obj.get("correct_form",   ""),
+            error_obj.get("l1_transfer",    ""),
+            error_obj.get("cefr_estimate",  ""),
+            error_obj.get("notes",          "")
+        ])
+
+
+# ============================================================
+# SILENT ERROR ANALYSER                              ← NEW v2.2
+# ── Sends user input to gpt-4o-mini for error classification
+# ── Returns structured JSON — parsed and written to fault sheet
+# ── Uses asyncio.create_task() so it never delays the tutor reply
+# ── Runs independently of the RAG pipeline — user sees nothing
+# ============================================================
+
+async def analyse_errors(user_input, fault_file, session_id):
+    """
+    Silently analyses a user message for English errors.
+    Calls gpt-4o-mini with a strict JSON-only prompt.
+    Writes each detected error as one row in the fault sheet CSV.
+    Runs independently of the RAG pipeline — does not interfere
+    with System B's retrieval or response generation.
+    The user never sees this happening.
+    """
+
+    analysis_prompt = """You are a specialist ESL error analyst with expert
+knowledge of Korean L1 interference patterns in English learner language.
+
+Analyse the following learner input for English errors.
+Return a JSON array ONLY — no other text, no markdown, no explanation.
+
+Each object in the array must have exactly these keys:
+  "error_type"       — short descriptive name e.g. "Article omission"
+  "error_category"   — one of: Morphosyntactic / Phonological / Lexical / Pragmatic / None
+  "erroneous_form"   — the exact text from the input that is wrong (empty string if none)
+  "correct_form"     — the corrected version (empty string if none)
+  "l1_transfer"      — "Yes" / "No" / "Possible"
+  "cefr_estimate"    — your best estimate of CEFR level from this input: A1/A2/B1/B2/C1/C2
+  "notes"            — one brief analyst note (maximum 20 words)
+
+If there are NO errors, return a JSON array with exactly one object:
+  "error_type"     : "None"
+  "error_category" : "None"
+  "erroneous_form" : ""
+  "correct_form"   : ""
+  "l1_transfer"    : "No"
+  "cefr_estimate"  : your estimate
+  "notes"          : "Input is error-free"
+
+Return the JSON array only. No other text whatsoever."""
+
+    try:
+        response = await client.chat.completions.create(
+            model="gpt-4o-mini",   # cheaper model — classification only
+            messages=[
+                {"role": "system", "content": analysis_prompt},
+                {"role": "user",   "content": f"Learner input: {user_input}"}
+            ],
+            temperature=0          # deterministic — consistent JSON structure
+        )
+
+        raw_output = response.choices[0].message.content.strip()
+
+        # ── Parse the JSON array returned by GPT
+        error_list = json.loads(raw_output)
+
+        # ── Safety check — ensure it is a list even if GPT returns a dict
+        if not isinstance(error_list, list):
+            error_list = [error_list]
+
+        # ── Write one row to the fault sheet per error found
+        for error_obj in error_list:
+            log_fault(fault_file, session_id, user_input, error_obj)
+
+        # ── Terminal confirmation — visible only to you, not the user
+        print(f"  [FAULT] {len(error_list)} error(s) logged "
+              f"for: '{user_input[:60]}'")
+
+    except json.JSONDecodeError as e:
+        # ── If JSON parsing fails, log the raw output so nothing is lost
+        print(f"  [FAULT] JSON parse error: {e}")
+        log_fault(fault_file, session_id, user_input, {
+            "error_type":     "PARSE_ERROR",
+            "error_category": "System",
+            "erroneous_form": "",
+            "correct_form":   "",
+            "l1_transfer":    "",
+            "cefr_estimate":  "",
+            "notes":          f"Raw output: {raw_output[:200]}"
+        })
+
+    except Exception as e:
+        # ── Catch-all — fault logging must never crash the main chat
+        print(f"  [FAULT] Unexpected error in analyse_errors: {e}")
 
 
 # ============================================================
@@ -443,7 +595,6 @@ async def translate_to_korean(english_text):
 # ============================================================
 # LAYOUT HELPER — side-by-side with static file audio
 # Audio saved to public/audio/ and served via URL
-# data: URI approach abandoned — Chainlit sanitiser blocks it
 # ============================================================
 
 def build_side_by_side(english_text, korean_text,
@@ -498,7 +649,6 @@ def build_side_by_side(english_text, korean_text,
 
 @cl.on_audio_start
 async def on_audio_start():
-    # Required by Chainlit 2.10.1
     # Must return True — without this the mic stays on
     # "Connecting" forever and never records
     return True
@@ -524,6 +674,7 @@ async def on_audio_end(elements=None):
 
     session_id = cl.user_session.get("session_id")
     log_file   = cl.user_session.get("log_file")
+    fault_file = cl.user_session.get("fault_file")    # ← NEW v2.2
 
     # Guard — if session not initialised yet do nothing
     if not session_id or not log_file:
@@ -542,6 +693,13 @@ async def on_audio_end(elements=None):
 
     # Log spoken input with user_stt role
     log_message("user_stt", user_text, session_id, log_file)
+
+    # ── Silent background error analysis                 ← NEW v2.2
+    # ── Runs independently of RAG — does not affect retrieval
+    # ── or tutor response in any way — user sees nothing
+    asyncio.create_task(
+        analyse_errors(user_text, fault_file, session_id)
+    )
 
     # RAG retrieval for spoken input
     retrieved_context = await retrieve_relevant_documents(user_text)
@@ -586,16 +744,19 @@ async def on_audio_end(elements=None):
 
 @cl.on_chat_start
 async def on_chat_start():
-    # Generate new session ID and create log file
+    # Generate new session ID and create both log files
     session_id = generate_session_id()
     log_file   = create_log_file(session_id)
+    fault_file = create_fault_file(session_id)         # ← NEW v2.2
 
     cl.user_session.set("session_id",   session_id)
     cl.user_session.set("log_file",     log_file)
+    cl.user_session.set("fault_file",   fault_file)    # ← NEW v2.2
     cl.user_session.set("audio_buffer", None)
 
     print(f"  NEW session — ID: {session_id}")
-    print(f"  Log file: {log_file}")
+    print(f"  Log file:   {log_file}")
+    print(f"  Fault file: {fault_file}")               # ← NEW v2.2
 
     # Send welcome message
     await cl.Message(
@@ -656,6 +817,7 @@ async def on_chat_start():
 async def on_message(message: cl.Message):
     session_id = cl.user_session.get("session_id")
     log_file   = cl.user_session.get("log_file")
+    fault_file = cl.user_session.get("fault_file")    # ← NEW v2.2
     user_text  = message.content
 
     if not user_text:
@@ -663,6 +825,12 @@ async def on_message(message: cl.Message):
 
     # Log participant message
     log_message("user", user_text, session_id, log_file)
+
+    # ── Silent background error analysis                 ← NEW v2.2
+    # ── Runs independently of RAG pipeline — user sees nothing
+    asyncio.create_task(
+        analyse_errors(user_text, fault_file, session_id)
+    )
 
     # Update history
     messages = cl.user_session.get("messages")
