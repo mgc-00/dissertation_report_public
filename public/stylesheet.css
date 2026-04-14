@@ -1,15 +1,15 @@
-/* ============================================================
-   ESL Tutor Stylesheet
-   Version: Session 24 — revision 1
-   Added: avatar overrides — Tutor 1 / Tutor 2 / User / System
-   ============================================================ */
+/* =========================================================== */
+/* Author: M Currie
+   Version: 24.5
+   ESL Tutor apps Stylesheet
+/*============================================================ */
 
-/* ── Base font size ── */
+/* - Base font size - */
 html {
     font-size: 11px !important;
 }
 
-/* ── Kill Chainlit Radix image wrapper — grey boxes around flag images ── */
+/* - Remove grey boxes around flags - */
 div[data-radix-aspect-ratio-wrapper] {
     position: static !important;
     width: auto !important;
@@ -36,7 +36,7 @@ div[data-radix-aspect-ratio-wrapper] img {
     vertical-align: middle !important;
 }
 
-/* ── Kill additional Radix outer wrapper div ── */
+/* - Remove Radix outer wrapper div - */
 div.sm\:max-w-sm,
 div.md\:max-w-md {
     max-width: unset !important;
@@ -44,26 +44,26 @@ div.md\:max-w-md {
     display: inline !important;
 }
 
-/* ── Restore page scroll ── */
+/* - Restore page scroll - */
 body {
     overflow-y: auto !important;
     min-height: 100vh !important;
 }
 
-/* ── Nuke ALL background colours Chainlit sets on wrappers ── */
+/* - Remove background colours sets on wrappers - */
 *:not(table):not(thead):not(tbody):not(tr):not(th):not(td):not(audio):not(button):not(input):not(textarea):not(img) {
     background-color: #ffffff !important;
     background: #ffffff !important;
 }
 
-/* ── Page background — warm cream ── */
+/* - Page background — warm cream - */
 body,
 html {
     background-color: #fdf3e0 !important;
     background: #fdf3e0 !important;
 }
 
-/* ── Scroll container wrappers — set to cream ── */
+/* - Scroll container wrappers - */
 div.flex.flex-row.flex-grow.overflow-auto,
 div.flex.w-full.h-full.flex-col.relative,
 div.relative.flex.flex-col.flex-grow.overflow-y-auto,
@@ -72,18 +72,18 @@ div.flex.flex-col.flex-grow.overflow-y-auto {
     background: #fdf3e0 !important;
 }
 
-/* ── Vertical amber borders on centre content column ── */
+/* - Vertical amber borders for centre content column - */
 .flex.flex-col.mx-auto.w-full.flex-grow.p-4 {
     box-shadow: -2px 0 0 0 #e8a020, 2px 0 0 0 #e8a020 !important;
 }
 
-/* ── Hide empty processing message box — Session 22 rev 1 ── */
+/* - Hide empty processing message box - */
 .step:empty,
 [data-step-type]:empty {
     display: none !important;
 }
 
-/* ── User message — pull inside content boundary — Session 22 rev 1 ── */
+/* - User message — pull inside content boundary - */
 [data-step-type="user_message"] {
     max-width: 75vw !important;
     width: 75vw !important;
@@ -91,7 +91,7 @@ div.flex.flex-col.flex-grow.overflow-y-auto {
     margin-right: auto !important;
 }
 
-/* ── Restore correct table cell colours after nuclear rule ── */
+/* - Restore correct table cell colours after rule - */
 table thead th,
 table tbody td {
     background-color: #ffffff !important;
@@ -104,13 +104,13 @@ table tbody td:first-child {
     background: #fdf3e0 !important;
 }
 
-/* ── Override inline max-width on Chainlit message containers ── */
+/* - Override inline max-width on message containers - */
 div[style*="max-width: min(48rem"] {
     max-width: 75vw !important;
     width: 75vw !important;
 }
 
-/* ── Message area — centred with comfortable reading width ── */
+/* - Message area — centred for comfortable reading width - */
 .flex.flex-col.mx-auto.w-full.flex-grow.p-4 {
     max-width: 75vw !important;
     width: 75vw !important;
@@ -120,21 +120,21 @@ div[style*="max-width: min(48rem"] {
     padding-right: 1.5vw !important;
 }
 
-/* ── Each message step — full width ── */
+/* - Message step — full width - */
 .step > .flex.flex-col,
 [data-step-type] > .flex.flex-col {
     max-width: 75vw !important;
     width: 100% !important;
 }
 
-/* ── Prose container — full width ── */
+/* - Prose container — full width - */
 .prose,
 .prose.lg\:prose-xl {
     max-width: 100% !important;
     width: 100% !important;
 }
 
-/* ── Step containers — expand to content — no clipping ── */
+/* - Step containers — expand to content — no clipping - */
 .step,
 .step > div,
 .step > div > div,
@@ -148,19 +148,19 @@ div[style*="max-width: min(48rem"] {
     overflow: visible !important;
 }
 
-/* ── Only target table scroll wrapper — not page scroll ── */
+/* - Only target table scroll wrapper — not page scroll - */
 div.relative.w-full.overflow-auto {
     overflow: visible !important;
     height: auto !important;
     max-height: none !important;
 }
 
-/* ── Hide down-arrow scroll button — exact position confirmed ── */
+/* - Hide down-arrow scroll button — exact position confirmed - */
 div.absolute.bottom-4 {
     display: none !important;
 }
 
-/* ── Message avatar — show and resize ── */
+/* - Message avatar — show / resize - */
 span.relative.flex.shrink-0.overflow-hidden.rounded-full {
     width: 36px !important;
     height: 36px !important;
@@ -177,7 +177,7 @@ span.relative.flex.shrink-0.overflow-hidden.rounded-full img {
     border-radius: 50% !important;
 }
 
-/* ── Restore sidebar avatar ── */
+/* - Restore sidebar avatar - */
 header img[src*="logo.png"],
 nav img[src*="logo.png"],
 [class*="header"] img[src*="logo.png"],
@@ -189,7 +189,7 @@ nav img[src*="logo.png"],
     object-fit: contain !important;
 }
 
-/* ── Table styling ── */
+/* - Table styling - */
 table {
     border-collapse: collapse !important;
     width: 100% !important;
@@ -237,7 +237,7 @@ table tbody td:first-child {
     background: #fdf3e0 !important;
 }
 
-/* ── Flag images — controlled size ── */
+/* - Flag images — controlled size - */
 img[src*="flagcdn.com"] {
     width: 28px !important;
     height: auto !important;
@@ -247,7 +247,7 @@ img[src*="flagcdn.com"] {
     display: inline-block !important;
 }
 
-/* ── Amber accent colours ── */
+/* - Amber accent colours - */
 :root {
     --primary:            #e8a020 !important;
     --primary-foreground: #1a1a1a !important;
@@ -255,7 +255,7 @@ img[src*="flagcdn.com"] {
     --background:         #fdf3e0 !important;
 }
 
-/* ── Send button — amber ── */
+/* - Send button — amber - */
 button[data-testid="send-button"],
 button[type="submit"],
 #chat-submit {
@@ -270,7 +270,7 @@ button[type="submit"]:hover,
     background-color: #f0b030 !important;
 }
 
-/* ── Links ── */
+/* - Links - */
 a,
 a:visited {
     color: #e8a020 !important;
@@ -280,14 +280,14 @@ a:hover {
     color: #f0b030 !important;
 }
 
-/* ── Body text — dark on light ── */
+/* - Body text — dark on light - */
 p, span, div, li, td, th {
     color: #1a1a1a !important;
     font-size: 1rem !important;
     line-height: 1.8 !important;
 }
 
-/* ── Input box wrapper — stretches to bottom of screen ── */
+/* - Input box wrapper — stretches to bottom of screen - */
 #message-composer {
     min-height: calc(100vh - 460px) !important;
     height: auto !important;
@@ -302,7 +302,7 @@ p, span, div, li, td, th {
     background: #ffffff !important;
 }
 
-/* ── Input area outer container — no bottom padding ── */
+/* - Input area outer container — no bottom padding - */
 .flex.flex-col.mx-auto.w-full.p-4.pt-0 {
     max-width: 75vw !important;
     width: 75vw !important;
@@ -313,12 +313,12 @@ p, span, div, li, td, th {
     box-sizing: border-box !important;
 }
 
-/* ── Clear :has rule ── */
+/* - Clear :has rule - */
 div:has(> #message-composer) {
     padding-left: 0 !important;
 }
 
-/* ── Textarea — compact single line ── */
+/* - Textarea — compact single line - */
 #chat-input {
     min-height: 36px !important;
     height: 36px !important;
@@ -330,13 +330,13 @@ div:has(> #message-composer) {
     background: #ffffff !important;
 }
 
-/* ── Textarea wrapper — force white on all children of input box ── */
+/* - Textarea wrapper — force white on all children of input box - */
 #message-composer *:not(button):not(svg):not(img) {
     background-color: #ffffff !important;
     background: #ffffff !important;
 }
 
-/* ── Input focus ring — amber ── */
+/* - Input focus ring — amber - */
 textarea:focus,
 input:focus,
 #chat-input:focus {
@@ -345,7 +345,7 @@ input:focus,
     box-shadow: 0 0 0 2px rgba(232, 160, 32, 0.3) !important;
 }
 
-/* ── Scrollbar ── */
+/* - Scrollbar - */
 ::-webkit-scrollbar {
     width: 8px !important;
     height: 8px !important;
@@ -361,13 +361,13 @@ input:focus,
     background-color: #ede9e3 !important;
 }
 
-/* ── Replace any remaining pink Chainlit colours ── */
+/* - Replace colours - */
 [style*="color: rgb(239, 68, 68)"],
 [style*="color: #ef4444"] {
     color: #e8a020 !important;
 }
 
-/* ── Greeting / welcome screen ── */
+/* - Greeting / welcome screen - */
 [class*="welcome"],
 [class*="Welcome"],
 [class*="starter"],
@@ -379,27 +379,27 @@ input:focus,
     opacity: 1 !important;
 }
 
-/* ── Hide Readme button — confirmed ID from HTML inspection ── */
+/* - Hide Readme button - */
 #readme-button {
     display: none !important;
 }
 
-/* ── Hide theme toggle — confirmed ID from HTML inspection ── */
+/* - Hide theme toggle - */
 #theme-toggle {
     display: none !important;
 }
 
-/* ── Hide watermark — exact class confirmed from HTML ── */
+/* - Hide watermark - */
 .watermark {
     display: none !important;
 }
 
-/* ── Header bar — amber border all sides ── */
+/* - Header bar — amber border all sides - */
 #header {
     border: 2px solid #e8a020 !important;
 }
 
-/* ── Header banner — inject into Chainlit's reserved centre div ── */
+/* - Header banner - */
 #header > div.absolute {
     display: block !important;
     min-width: unset !important;
@@ -408,6 +408,7 @@ input:focus,
     padding: 4px 12px !important;
 }
 
+/* - Header banner, title and colours - */
 #header > div.absolute::after {
     content: "안녕하세요, let's go!" !important;
     font-size: 1.1rem !important;
@@ -423,7 +424,7 @@ input:focus,
     text-align: center !important;
 }
 
-/* ── Responsive — smaller screens ── */
+/* - Responsive — for smaller screens - */
 @media (max-width: 768px) {
     html {
         font-size: 17px !important;
@@ -440,13 +441,13 @@ input:focus,
    INPUT COMPOSER — Centre all three buttons
    ============================================================ */
 
-/* ── Change the button row from space-between to centred ── */
+/* - Change  button row from space-between to centred - */
 #message-composer .flex.items-center.justify-between {
     justify-content: center !important;
     gap: 24px !important;
 }
 
-/* ── Remove the negative left margin that pushes mic left ── */
+/* - Remove the negative left margin that pushes mic left - */
 #message-composer .flex.items-center.-ml-1\.5 {
     margin-left: 0 !important;
 }
@@ -455,7 +456,7 @@ input:focus,
    HEADER — Move new chat button to top right
    ============================================================ */
 
-/* ── Hide the original left-side container ── */
+/* - Hide left-side container - */
 #header > div.flex.items-center:first-child {
     visibility: hidden !important;
     width: 0 !important;
@@ -464,7 +465,7 @@ input:focus,
     margin: 0 !important;
 }
 
-/* ── Reposition the button itself to top right ── */
+/* - Button top right - */
 #new-chat-button {
     position: absolute !important;
     top: 50% !important;
@@ -481,13 +482,12 @@ input:focus,
     border-radius: 6px !important;
 }
 
-/* ── The icon stays its original size ── */
+/* - Icon stays original size - */
 #new-chat-button svg {
     width: 22px !important;
     height: 22px !important;
 }
 
-/* ── "New Chat" label injected below the icon ── */
 #new-chat-button::after {
     content: "New Chat" !important;
     font-size: 0.65rem !important;
@@ -504,7 +504,7 @@ input:focus,
    AUDIO BUTTON — "Talk" label below microphone button
    ============================================================ */
 
-/* ── Make the button a flex column so label sits below icon ── */
+/* - Make button a flex column, label sits below icon - */
 #message-composer .flex.items-center.-ml-1\.5 .flex.items-center.gap-1 > button {
     display: flex !important;
     flex-direction: column !important;
@@ -517,14 +517,13 @@ input:focus,
     padding: 4px 8px !important;
 }
 
-/* ── Keep the SVG icon its original size ── */
 #message-composer .flex.items-center.-ml-1\.5 .flex.items-center.gap-1 > button svg {
     width: 22px !important;
     height: 22px !important;
     flex-shrink: 0 !important;
 }
 
-/* ── Inject "Talk" label below the icon ── */
+/* -"Talk" label below recording icon - */
 #message-composer .flex.items-center.-ml-1\.5 .flex.items-center.gap-1 > button::after {
     content: "Talk" !important;
     font-size: 0.65rem !important;
@@ -540,27 +539,25 @@ input:focus,
 }
 
 /* ============================================================
-   AVATAR OVERRIDES — Session 24 revision 1
-   Chainlit serves /avatars/Name without .png extension
-   CSS content property forces correct image per author
+   AVATAR OVERRIDES 
    ============================================================ */
 
-/* ── Tutor 1 avatar ── */
+/* - Tutor 1 avatar - */
 img[alt="Avatar for Tutor 1"] {
     content: url("/public/avatars/Tutor 1.png") !important;
 }
 
-/* ── Tutor 2 avatar ── */
+/* - Tutor 2 avatar - */
 img[alt="Avatar for Tutor 2"] {
     content: url("/public/avatars/Tutor 2.png") !important;
 }
 
-/* ── User avatar ── */
+/* - User avatar - */
 img[alt="Avatar for User"] {
     content: url("/public/avatars/User.png") !important;
 }
 
-/* ── System avatar — YOUR RECORDING messages ── */
+/* - System avatar — RECORDING - */
 img[alt="Avatar for System"] {
     content: url("/public/avatars/System.png") !important;
 }

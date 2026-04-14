@@ -1,6 +1,6 @@
 # system_b_chainlit.py
 # Author: M Currie
-# Version: 2.3
+# Version: 24.5
 # ============================================================
 # SYSTEM B — RAG-Based Domain-Specific Adaptive System
 # GPT-4 + FAISS Knowledge Base (RAG Pipeline)

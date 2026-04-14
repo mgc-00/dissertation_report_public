@@ -1,8 +1,8 @@
 # system_a_mock.py
 # Author: M Currie
-# Version: 1.7
+# Version: 24.5
 # ============================================================
-# SYSTEM A — Mock Version for UI Testing
+# SYSTEM A — Mock Version for UI and general Testing
 # No OpenAI API calls — no tokens used
 # Run with: chainlit run system_a_mock.py
 # ============================================================
