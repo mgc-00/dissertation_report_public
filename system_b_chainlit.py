@@ -183,6 +183,9 @@ def log_fault(fault_file, session_id, user_input, error_obj):
 
 # ============================================================
 # SILENT ERROR ANALYSER
+# ── FIX 3: raw_output initialised to "" before API call
+# ──        prevents NameError if API call fails before
+# ──        raw_output is assigned
 # ============================================================
 
 async def analyse_errors(user_input, fault_file, session_id):
@@ -213,6 +216,7 @@ If there are NO errors, return a JSON array with exactly one object:
 Return the JSON array only. No other text whatsoever."""
 
     try:
+        raw_output = ""    # ← FIX 3: initialise before API call
         response = await client.chat.completions.create(
             model="gpt-4o-mini",
             messages=[
@@ -518,7 +522,7 @@ async def speech_to_text(audio_bytes, session_id):
     timestamp    = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     wav_filename = f"{session_id}_{SYSTEM_NAME}_{timestamp}_user.wav"
 
-    # ── Save to logs/ for research records (existing behaviour)
+    # ── Save to logs/ for research records
     wav_path = os.path.join(LOG_DIR, wav_filename)
     with open(wav_path, "wb") as f:
         f.write(wav_buffer.getvalue())
@@ -543,7 +547,7 @@ async def speech_to_text(audio_bytes, session_id):
         language="en"
     )
 
-    return transcript.text, public_wav_url   # ← NOW RETURNS TUPLE
+    return transcript.text, public_wav_url
 
 
 # ============================================================
@@ -662,8 +666,9 @@ async def on_audio_chunk(chunk: cl.InputAudioChunk):
 
 # ============================================================
 # AUDIO END HANDLER
-# ── Now receives (text, url) tuple from speech_to_text()
+# ── Receives (text, url) tuple from speech_to_text()
 # ── Shows transcription + playback player in chat
+# ── FIX 2: fault_file guard added before analyse_errors
 # ============================================================
 
 @cl.on_audio_end
@@ -682,7 +687,6 @@ async def on_audio_end(elements=None):
 
     audio_bytes = bytes(audio_buffer)
 
-    # ── speech_to_text now returns a tuple         ← NEW v2.3
     user_text, public_wav_url = await speech_to_text(
         audio_bytes, session_id
     )
@@ -690,7 +694,7 @@ async def on_audio_end(elements=None):
     if not user_text:
         return
 
-    # ── Show transcription + audio playback in chat  ← NEW v2.3
+    # ── Show transcription + audio playback in chat
     playback_html = f"""
 <div style="
     background: #ffffff;
@@ -736,10 +740,11 @@ async def on_audio_end(elements=None):
     # ── Log spoken input
     log_message("user_stt", user_text, session_id, log_file)
 
-    # ── Silent background error analysis
-    asyncio.create_task(
-        analyse_errors(user_text, fault_file, session_id)
-    )
+    # ── FIX 2: guard before analyse_errors
+    if fault_file:
+        asyncio.create_task(
+            analyse_errors(user_text, fault_file, session_id)
+        )
 
     # ── RAG retrieval for spoken input
     retrieved_context = await retrieve_relevant_documents(user_text)
@@ -782,27 +787,23 @@ async def on_audio_end(elements=None):
 
 # ============================================================
 # ON CHAT START
+# ── FIX 1: fault_file created here and stored in session
 # ============================================================
 
 @cl.on_chat_start
 async def on_chat_start():
     session_id = generate_session_id()
     log_file   = create_log_file(session_id)
-    fault_file = create_fault_file(session_id)
-
+    fault_file = create_fault_file(session_id)        # ← FIX 1a
     cl.user_session.set("session_id",   session_id)
     cl.user_session.set("log_file",     log_file)
-    cl.user_session.set("fault_file",   fault_file)
+    cl.user_session.set("fault_file",   fault_file)   # ← FIX 1b
     cl.user_session.set("audio_buffer", None)
-
     print(f"  NEW session — ID: {session_id}")
     print(f"  Log file:   {log_file}")
     print(f"  Fault file: {fault_file}")
 
-    await cl.Message(
-        content=WELCOME_MESSAGE,
-        author=TUTOR_NAME
-    ).send()
+    await cl.Message(content=WELCOME_MESSAGE, author=TUTOR_NAME).send()
 
     cl.user_session.set("messages", [
         {"role": "system", "content": SYSTEM_PROMPT}
@@ -849,6 +850,7 @@ async def on_chat_start():
 
 # ============================================================
 # ON MESSAGE
+# ── FIX 2: fault_file guard added before analyse_errors
 # ============================================================
 
 @cl.on_message
@@ -863,9 +865,11 @@ async def on_message(message: cl.Message):
 
     log_message("user", user_text, session_id, log_file)
 
-    asyncio.create_task(
-        analyse_errors(user_text, fault_file, session_id)
-    )
+    # ── FIX 2: guard before analyse_errors
+    if fault_file:
+        asyncio.create_task(
+            analyse_errors(user_text, fault_file, session_id)
+        )
 
     messages = cl.user_session.get("messages")
     messages.append({"role": "user", "content": user_text})

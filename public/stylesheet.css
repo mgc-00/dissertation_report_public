@@ -1,7 +1,7 @@
 /* ============================================================
    ESL Tutor Stylesheet
-   Version: Session 22 — revision 1
-   Added: empty processing box hidden — user message repositioned
+   Version: Session 24 — revision 1
+   Added: avatar overrides — Tutor 1 / Tutor 2 / User / System
    ============================================================ */
 
 /* ── Base font size ── */
@@ -402,14 +402,14 @@ input:focus,
 /* ── Header banner — inject into Chainlit's reserved centre div ── */
 #header > div.absolute {
     display: block !important;
-    min-width: 200px !important;
+    min-width: unset !important;
     border: 2px solid #e8a020 !important;
     border-radius: 6px !important;
-    padding: 4px 20px !important;
+    padding: 4px 12px !important;
 }
 
 #header > div.absolute::after {
-    content: "Hello and 안녕하세요!" !important;
+    content: "안녕하세요, let's go!" !important;
     font-size: 1.1rem !important;
     font-weight: 600 !important;
     color: #1a1a1a !important;
@@ -420,6 +420,7 @@ input:focus,
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
+    text-align: center !important;
 }
 
 /* ── Responsive — smaller screens ── */
@@ -433,4 +434,133 @@ input:focus,
         padding-left: 2vw !important;
         padding-right: 2vw !important;
     }
+}
+
+/* ============================================================
+   INPUT COMPOSER — Centre all three buttons
+   ============================================================ */
+
+/* ── Change the button row from space-between to centred ── */
+#message-composer .flex.items-center.justify-between {
+    justify-content: center !important;
+    gap: 24px !important;
+}
+
+/* ── Remove the negative left margin that pushes mic left ── */
+#message-composer .flex.items-center.-ml-1\.5 {
+    margin-left: 0 !important;
+}
+
+/* ============================================================
+   HEADER — Move new chat button to top right
+   ============================================================ */
+
+/* ── Hide the original left-side container ── */
+#header > div.flex.items-center:first-child {
+    visibility: hidden !important;
+    width: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* ── Reposition the button itself to top right ── */
+#new-chat-button {
+    position: absolute !important;
+    top: 50% !important;
+    right: 16px !important;
+    transform: translateY(-50%) !important;
+    visibility: visible !important;
+    width: auto !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 2px !important;
+    padding: 4px 6px !important;
+    border-radius: 6px !important;
+}
+
+/* ── The icon stays its original size ── */
+#new-chat-button svg {
+    width: 22px !important;
+    height: 22px !important;
+}
+
+/* ── "New Chat" label injected below the icon ── */
+#new-chat-button::after {
+    content: "New Chat" !important;
+    font-size: 0.65rem !important;
+    font-weight: 600 !important;
+    color: #1a1a1a !important;
+    letter-spacing: 0.03em !important;
+    white-space: nowrap !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* ============================================================
+   AUDIO BUTTON — "Talk" label below microphone button
+   ============================================================ */
+
+/* ── Make the button a flex column so label sits below icon ── */
+#message-composer .flex.items-center.-ml-1\.5 .flex.items-center.gap-1 > button {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    height: auto !important;
+    min-height: unset !important;
+    width: auto !important;
+    padding: 4px 8px !important;
+}
+
+/* ── Keep the SVG icon its original size ── */
+#message-composer .flex.items-center.-ml-1\.5 .flex.items-center.gap-1 > button svg {
+    width: 22px !important;
+    height: 22px !important;
+    flex-shrink: 0 !important;
+}
+
+/* ── Inject "Talk" label below the icon ── */
+#message-composer .flex.items-center.-ml-1\.5 .flex.items-center.gap-1 > button::after {
+    content: "Talk" !important;
+    font-size: 0.65rem !important;
+    font-weight: 600 !important;
+    color: #1a1a1a !important;
+    letter-spacing: 0.03em !important;
+    white-space: nowrap !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* ============================================================
+   AVATAR OVERRIDES — Session 24 revision 1
+   Chainlit serves /avatars/Name without .png extension
+   CSS content property forces correct image per author
+   ============================================================ */
+
+/* ── Tutor 1 avatar ── */
+img[alt="Avatar for Tutor 1"] {
+    content: url("/public/avatars/Tutor 1.png") !important;
+}
+
+/* ── Tutor 2 avatar ── */
+img[alt="Avatar for Tutor 2"] {
+    content: url("/public/avatars/Tutor 2.png") !important;
+}
+
+/* ── User avatar ── */
+img[alt="Avatar for User"] {
+    content: url("/public/avatars/User.png") !important;
+}
+
+/* ── System avatar — YOUR RECORDING messages ── */
+img[alt="Avatar for System"] {
+    content: url("/public/avatars/System.png") !important;
 }

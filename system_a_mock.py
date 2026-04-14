@@ -18,11 +18,15 @@ import base64
 
 
 # ============================================================
-# TUTOR IDENTITY
+# TUTOR IDENTITY — System A
 # ============================================================
 
-TUTOR_NAME = "Tutor 1"
+TUTOR_NAME   = "Tutor 1"
+TUTOR_AVATAR = "public/avatars/Tutor 1.png"
 
+WELCOME_MESSAGE = """<div style="text-align: center; padding: 8px 0;">
+<p><strong>Tutor 1</strong> is ready to help you with your English.</p>
+</div>"""
 
 # ============================================================
 # HEADER ELEMENTS — flags
