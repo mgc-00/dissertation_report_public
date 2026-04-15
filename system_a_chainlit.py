@@ -1,6 +1,6 @@
 # system_a_chainlit.py
 # Author: M Currie
-# Version: 24.5
+# Version: 2.4
 # ============================================================
 # SYSTEM A — Prompt-Engineered General-Purpose LLM
 # GPT-4 + System Prompt only (no knowledge base)
@@ -12,6 +12,9 @@
 # FAULT SHEET: hidden background error analysis — separate CSV
 # USER PLAYBACK: recorded audio played back after STT
 # UI: Tutor 1 — Side-by-side layout
+# ID: 3-character participant ID — 1 letter + 2 digits e.g. A42
+# CHANGED v2.4: AskUserMessage replaced with waiting_for_id flag
+#               AskUserMessage returns None in Chainlit 2.10.1
 # ============================================================
 
 import asyncio
@@ -27,7 +30,6 @@ import os
 import io
 import csv
 import datetime
-import random
 import time
 import wave
 import json
@@ -61,6 +63,18 @@ WELCOME_MESSAGE = """<div style="text-align: center; padding: 8px 0;">
 <p><strong>Tutor 1</strong> is ready to help you with your English.</p>
 </div>"""
 
+# ── ID prompt shown after welcome message
+# ── Korean translation: "3자리 ID 코드를 입력해 주세요"
+ID_PROMPT_MESSAGE = """<div style="text-align: center; padding: 8px 0;">
+<p>Please enter your 3-character ID code into the message box.<br>
+<span style="color:#888888; font-size:0.95rem;">
+메시지 박스에 3자리 ID 코드를 입력해 주세요
+</span></p>
+<p style="font-size:0.9rem; color:#666666;">
+Example / 예시: &nbsp;<strong>A42</strong>
+</p>
+</div>"""
+
 KO_FLAG = (
     '<img src="https://flagcdn.com/w20/kr.png" '
     'style="width:28px !important; height:auto !important; '
@@ -88,19 +102,50 @@ LOG_DIR     = "logs"
 os.makedirs(LOG_DIR, exist_ok=True)
 
 
-def generate_session_id():
-    while True:
-        new_id   = str(random.randint(10000, 99999))
-        existing = [f for f in os.listdir(LOG_DIR) if f.startswith(new_id)]
-        if not existing:
-            return new_id
+# ── validate_participant_id replaces generate_session_id
+# ── Rules:
+# ──   - Exactly 3 characters
+# ──   - First character must be a letter (A-Z)
+# ──   - Second and third characters must be digits (0-9)
+# ──   - Stored as uppercase — e.g. "a42" becomes "A42"
+def validate_participant_id(raw_input):
+    """
+    Checks whether the string the user typed is a valid participant ID.
+
+    Valid format: 1 letter + 2 digits — e.g. A42, B03, K91
+    Leading/trailing spaces are stripped automatically.
+    The letter is converted to uppercase automatically.
+
+    Returns the cleaned uppercase ID if valid.
+    Returns None if invalid.
+    """
+    cleaned = raw_input.strip().upper()
+
+    # Must be exactly 3 characters
+    if len(cleaned) != 3:
+        return None
+
+    # First character must be a letter
+    if not cleaned[0].isalpha():
+        return None
+
+    # Second and third characters must be digits
+    if not cleaned[1].isdigit() or not cleaned[2].isdigit():
+        return None
+
+    return cleaned
 
 
+# ── Filename uses participant ID + timestamp
+# ── Example: A42_System_A_2026-04-14_143022.csv
+# ── The timestamp makes each session file unique
+# ── even if the same participant uses the system twice
 def create_log_file(session_id):
-    today    = datetime.datetime.now().strftime("%Y-%m-%d")
-    log_file = os.path.join(
+    today     = datetime.datetime.now().strftime("%Y-%m-%d")
+    timestamp = datetime.datetime.now().strftime("%H%M%S")
+    log_file  = os.path.join(
         LOG_DIR,
-        f"{session_id}_{SYSTEM_NAME}_{today}.csv"
+        f"{session_id}_{SYSTEM_NAME}_{today}_{timestamp}.csv"
     )
     with open(log_file, mode="w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
@@ -112,6 +157,33 @@ def create_log_file(session_id):
             "message"
         ])
     return log_file
+
+
+# ── Fault file also uses participant ID + timestamp
+# ── Example: A42_System_A_2026-04-14_143022_faults.csv
+def create_fault_file(session_id):
+    today      = datetime.datetime.now().strftime("%Y-%m-%d")
+    timestamp  = datetime.datetime.now().strftime("%H%M%S")
+    fault_file = os.path.join(
+        LOG_DIR,
+        f"{session_id}_{SYSTEM_NAME}_{today}_{timestamp}_faults.csv"
+    )
+    with open(fault_file, mode="w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "session_id",
+            "system",
+            "timestamp",
+            "user_input",
+            "error_type",
+            "error_category",
+            "erroneous_form",
+            "correct_form",
+            "l1_transfer",
+            "cefr_estimate",
+            "notes"
+        ])
+    return fault_file
 
 
 # ============================================================
@@ -133,34 +205,8 @@ def log_message(role: str, message: str,
 
 
 # ============================================================
-# FAULT SHEET SETUP
-# ── Creates a separate CSV for error analysis data
-# ── This feeds directly into analyse_results.py
+# FAULT LOGGING FUNCTION
 # ============================================================
-
-def create_fault_file(session_id):
-    today      = datetime.datetime.now().strftime("%Y-%m-%d")
-    fault_file = os.path.join(
-        LOG_DIR,
-        f"{session_id}_{SYSTEM_NAME}_{today}_faults.csv"
-    )
-    with open(fault_file, mode="w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        writer.writerow([
-            "session_id",
-            "system",
-            "timestamp",
-            "user_input",
-            "error_type",
-            "error_category",
-            "erroneous_form",
-            "correct_form",
-            "l1_transfer",
-            "cefr_estimate",
-            "notes"
-        ])
-    return fault_file
-
 
 def log_fault(fault_file, session_id, user_input, error_obj):
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -603,6 +649,8 @@ async def on_audio_chunk(chunk: cl.InputAudioChunk):
 # ── Receives (text, url) tuple from speech_to_text()
 # ── Shows transcription + playback player in chat
 # ── Runs fault analysis silently in background
+# ── CHANGED v2.4: guard checks waiting_for_id flag
+# ──               ignores audio if ID not yet entered
 # ============================================================
 
 @cl.on_audio_end
@@ -611,6 +659,19 @@ async def on_audio_end(elements=None):
     if not audio_buffer:
         return
     cl.user_session.set("audio_buffer", None)
+
+    # ── If ID has not been collected yet, ignore audio
+    # ── and remind the user to enter their ID first
+    waiting = cl.user_session.get("waiting_for_id")
+    if waiting:
+        await cl.Message(
+            content=(
+                "⚠️ Please enter your ID code first. / "
+                "먼저 ID 코드를 입력해 주세요."
+            ),
+            author="System"
+        ).send()
+        return
 
     session_id = cl.user_session.get("session_id")
     log_file   = cl.user_session.get("log_file")
@@ -711,72 +772,167 @@ async def on_audio_end(elements=None):
 
 # ============================================================
 # ON CHAT START
-# ── Creates both log file and fault file
-# ── Stores both in session
+# ── CHANGED v2.4: AskUserMessage removed
+# ──               AskUserMessage returns None in Chainlit 2.10.1
+# ──
+# ── New approach — waiting_for_id flag:
+# ── Step 1 — Show welcome message
+# ── Step 2 — Show ID prompt
+# ── Step 3 — Set waiting_for_id = True in session
+# ── Step 4 — on_message detects the flag and handles ID input
+# ── Step 5 — Once valid ID received, session begins normally
 # ============================================================
 
 @cl.on_chat_start
 async def on_chat_start():
-    session_id = generate_session_id()
-    log_file   = create_log_file(session_id)
-    fault_file = create_fault_file(session_id)
-    cl.user_session.set("session_id",   session_id)
-    cl.user_session.set("log_file",     log_file)
-    cl.user_session.set("fault_file",   fault_file)
-    cl.user_session.set("audio_buffer", None)
-    print(f"  NEW session — ID: {session_id}")
-    print(f"  Log file:   {log_file}")
-    print(f"  Fault file: {fault_file}")
 
+    # ── Step 1 — Welcome message — unchanged
     await cl.Message(
-        content=WELCOME_MESSAGE, author=TUTOR_NAME).send()
+        content=WELCOME_MESSAGE,
+        author=TUTOR_NAME
+    ).send()
 
-    cl.user_session.set("messages", [
-        {"role": "system", "content": SYSTEM_PROMPT}
-    ])
-
-    greeting_response = await client.chat.completions.create(
-        model="gpt-4",
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user",
-             "content": "Please begin the session with "
-                        "your opening greeting."}
-        ])
-    greeting = greeting_response.choices[0].message.content
-
-    log_message("assistant", greeting, session_id, log_file)
-
-    korean_greeting = await translate_to_korean(greeting)
-    audio_en_bytes  = await text_to_speech_english(greeting)
-    audio_ko_bytes  = await text_to_speech_korean(korean_greeting)
-    full_content    = build_side_by_side(
-        greeting, korean_greeting,
-        audio_ko_bytes, audio_en_bytes, session_id)
-
+    # ── Step 2 — Show the ID prompt
     await cl.Message(
-        content=full_content, author=TUTOR_NAME).send()
+        content=ID_PROMPT_MESSAGE,
+        author="System"
+    ).send()
 
-    messages = cl.user_session.get("messages")
-    messages.append({"role": "assistant", "content": greeting})
-    cl.user_session.set("messages", messages)
+    # ── Step 3 — Set the waiting_for_id flag
+    # ── on_message will check this flag before doing anything else
+    # ── All other session values are None until ID is confirmed
+    cl.user_session.set("waiting_for_id", True)
+    cl.user_session.set("session_id",     None)
+    cl.user_session.set("log_file",       None)
+    cl.user_session.set("fault_file",     None)
+    cl.user_session.set("audio_buffer",   None)
+    cl.user_session.set("messages",       None)
 
 
 # ============================================================
 # ON MESSAGE
-# ── Handles typed input
-# ── Runs fault analysis silently in background
-# ── System A — no RAG — system prompt only
+# ── CHANGED v2.4: checks waiting_for_id flag first
+# ──
+# ── If waiting_for_id is True:
+# ──   Treat the message as the participant ID attempt
+# ──   Validate it
+# ──   If invalid — show error message, keep waiting
+# ──   If valid  — confirm ID, create files, start session
+# ──
+# ── If waiting_for_id is False:
+# ──   Normal tutor conversation as before
 # ============================================================
 
 @cl.on_message
 async def on_message(message: cl.Message):
+    user_text = message.content
+
+    if not user_text:
+        return
+
+    # ── Check whether we are still waiting for the ID
+    waiting = cl.user_session.get("waiting_for_id")
+
+    if waiting:
+        # ── This message is the participant's ID attempt
+        validated = validate_participant_id(user_text)
+
+        if validated is None:
+            # ── Invalid format — show error and keep waiting
+            # ── The flag stays True so the next message
+            # ── is also treated as an ID attempt
+            await cl.Message(
+                content=(
+                    "<div style='text-align:center; padding:8px 0;'>"
+                    "<p style='color:#cc0000;'>⚠️ Invalid ID format. / "
+                    "잘못된 형식입니다.</p>"
+                    "<p>Your ID must be "
+                    "<strong>1 letter + 2 numbers</strong>.<br>"
+                    "올바른 형식: 영문자 1개 + 숫자 2개</p>"
+                    "<p style='font-size:0.9rem; color:#666666;'>"
+                    "Examples / 예시: &nbsp;"
+                    "<strong>A42</strong> &nbsp; "
+                    "<strong>B03</strong> &nbsp; "
+                    "<strong>K91</strong>"
+                    "</p></div>"
+                ),
+                author="System"
+            ).send()
+            return
+
+        # ── Valid ID — store it and clear the flag
+        session_id = validated
+        cl.user_session.set("waiting_for_id", False)
+
+        # ── Confirm the ID back to the user
+        await cl.Message(
+            content=(
+                f"<div style='text-align:center; padding:8px 0;'>"
+                f"<p>✅ ID accepted: <strong>{session_id}</strong></p>"
+                f"<p style='color:#888888; font-size:0.9rem;'>"
+                f"ID가 확인되었습니다: <strong>{session_id}</strong>"
+                f"</p></div>"
+            ),
+            author="System"
+        ).send()
+
+        # ── Create log file and fault file
+        # ── Filenames: A42_System_A_2026-04-14_143022.csv
+        log_file   = create_log_file(session_id)
+        fault_file = create_fault_file(session_id)
+
+        # ── Store everything in the session
+        cl.user_session.set("session_id",   session_id)
+        cl.user_session.set("log_file",     log_file)
+        cl.user_session.set("fault_file",   fault_file)
+
+        print(f"  NEW session — ID: {session_id}")
+        print(f"  Log file:   {log_file}")
+        print(f"  Fault file: {fault_file}")
+
+        # ── Initialise message history with system prompt
+        cl.user_session.set("messages", [
+            {"role": "system", "content": SYSTEM_PROMPT}
+        ])
+
+        # ── Generate and send the tutor opening greeting
+        greeting_response = await client.chat.completions.create(
+            model="gpt-4",
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user",
+                 "content": "Please begin the session with "
+                            "your opening greeting."}
+            ])
+        greeting = greeting_response.choices[0].message.content
+
+        log_message("assistant", greeting, session_id, log_file)
+
+        korean_greeting = await translate_to_korean(greeting)
+        audio_en_bytes  = await text_to_speech_english(greeting)
+        audio_ko_bytes  = await text_to_speech_korean(korean_greeting)
+        full_content    = build_side_by_side(
+            greeting, korean_greeting,
+            audio_ko_bytes, audio_en_bytes, session_id)
+
+        await cl.Message(
+            content=full_content, author=TUTOR_NAME).send()
+
+        messages = cl.user_session.get("messages")
+        messages.append({"role": "assistant", "content": greeting})
+        cl.user_session.set("messages", messages)
+
+        # ── ID phase complete
+        # ── Next message will follow the normal tutor path below
+        return
+
+    # ── Normal tutor conversation
+    # ── Only reached after a valid ID has been accepted
     session_id = cl.user_session.get("session_id")
     log_file   = cl.user_session.get("log_file")
     fault_file = cl.user_session.get("fault_file")
-    user_text  = message.content
 
-    if not user_text:
+    if not session_id or not log_file:
         return
 
     log_message("user", user_text, session_id, log_file)
