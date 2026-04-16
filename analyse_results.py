@@ -1,6 +1,6 @@
 # analyse_results.py
 # Author: M Currie
-# Version: 1.5
+# Version: 2.5
 # ============================================================
 # Dissertation Data Analysis Script
 # Loads all fault sheet CSVs from logs/ automatically
@@ -591,145 +591,227 @@ def chart_per_participant(breakdown_df):
     print(f"  Chart saved: {out_path}")
 
 
-# ============================================================
-# CHART 6 — Proportional Category Comparison
-# ============================================================
-
 def chart_proportional_categories(df_a, df_b):
-    categories = ["Morphosyntactic", "Phonological",
-                  "Pragmatic", "Lexical", "Unknown"]
+    import numpy as np
 
-    def get_pct(df):
-        total = len(df[df["error_type"] != "None"])
-        if total == 0:
-            return [0.0] * len(categories)
-        counts = df[df["error_type"] != "None"][
-            "error_category"].value_counts()
-        return [
-            round(counts.get(cat, 0) / total * 100, 1)
-            for cat in categories
-        ]
+    # Combine both dataframes and add a system label column
+    df_a_copy = df_a.copy()
+    df_b_copy = df_b.copy()
+    df_a_copy['system'] = 'System_A'
+    df_b_copy['system'] = 'System_B'
+    combined = pd.concat([df_a_copy, df_b_copy], ignore_index=True)
 
-    pct_a = get_pct(df_a)
-    pct_b = get_pct(df_b)
+    # Filter out None/error-free rows
+    errors_only = combined[
+        combined['error_type'].notna() &
+        (combined['error_type'] != 'None')
+    ].copy()
 
-    x      = range(len(categories))
-    width  = 0.35
-    fig, ax = plt.subplots(figsize=(11, 6))
+    # Group by CEFR and system — count errors
+    grouped = (
+        errors_only
+        .groupby(['cefr_estimate', 'system'])
+        .size()
+        .reset_index(name='count')
+    )
+
+    # Pivot so CEFR levels are rows and systems are columns
+    pivot = grouped.pivot(
+        index='cefr_estimate',
+        columns='system',
+        values='count'
+    ).fillna(0)
+
+    # Sort CEFR levels in correct order
+    cefr_order = ['A1', 'A2', 'B1', 'B2', 'C1']
+    pivot = pivot.reindex([c for c in cefr_order if c in pivot.index])
+
+    # Ensure both system columns are present
+    for col in ['System_A', 'System_B']:
+        if col not in pivot.columns:
+            pivot[col] = 0
+
+    # Plot
+    fig, ax = plt.subplots(figsize=(10, 6))
+
+    x     = np.arange(len(pivot.index))
+    width = 0.35
 
     bars_a = ax.bar(
-        [i - width/2 for i in x], pct_a, width,
-        label="System A (Prompt-Engineered)",
-        color=COLOUR_A, edgecolor="white"
+        x - width / 2,
+        pivot['System_A'],
+        width,
+        label='System A (Prompt-Engineered)',
+        color=COLOUR_A,
+        edgecolor='white',
+        linewidth=0.8
     )
     bars_b = ax.bar(
-        [i + width/2 for i in x], pct_b, width,
-        label="System B (RAG-Based)",
-        color=COLOUR_B, edgecolor="white"
+        x + width / 2,
+        pivot['System_B'],
+        width,
+        label='System B (RAG-Based)',
+        color=COLOUR_B,
+        edgecolor='white',
+        linewidth=0.8
     )
 
+    # Value labels on top of each bar
     for bar in list(bars_a) + list(bars_b):
-        if bar.get_height() > 0:
+        height = bar.get_height()
+        if height > 0:
             ax.text(
                 bar.get_x() + bar.get_width() / 2,
-                bar.get_height() + 0.5,
-                f"{bar.get_height():.1f}%",
-                ha="center", va="bottom", fontsize=8
+                height + 0.5,
+                f'{int(height)}',
+                ha='center',
+                va='bottom',
+                fontsize=10
             )
 
-    ax.set_xticks(list(x))
-    ax.set_xticklabels(categories, rotation=15, ha="right")
-    ax.set_ylabel("Percentage of Total Errors (%)")
-    ax.set_ylim(0, 100)
+    ax.set_xlabel('CEFR Level', fontsize=12)
+    ax.set_ylabel('Total Errors Detected', fontsize=12)
     ax.set_title(
-        "Error Category Distribution — Proportional Comparison\n"
-        "(RQ1: Normalised for Unequal Session Counts)",
-        fontsize=12, fontweight="bold"
+        'Errors Detected by CEFR Level — System A vs System B\n'
+        '(RQ2: Adaptive Performance Across Proficiency Levels)',
+        fontsize=12, fontweight='bold'
     )
-    ax.legend()
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
+    ax.set_xticks(x)
+    ax.set_xticklabels(pivot.index, fontsize=11)
+    ax.legend(fontsize=11)
+    ax.set_ylim(0, pivot.max().max() * 1.25)
+    ax.yaxis.grid(True, linestyle='--', alpha=0.7)
+    ax.set_axisbelow(True)
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+
     plt.tight_layout()
-    out_path = os.path.join(OUTPUT_DIR, "chart_06_proportional.png")
+    out_path = os.path.join(OUTPUT_DIR, 'chart_06_proportional.png')
     plt.savefig(out_path, dpi=150)
     plt.close()
-    print(f"  Chart saved: {out_path}")
-
+    print(f'  Chart saved: {out_path}')
 
 # ============================================================
-# CHART 7 — Error Rate Over Time
+# CHART 7 — Error Category Heatmap
 # ============================================================
 
 def chart_error_rate_over_time(df):
-    errors_only = df[df["error_type"] != "None"].copy()
+    import numpy as np
 
-    df["timestamp"] = pd.to_datetime(
-        df["timestamp"], errors="coerce"
+    # Filter out None/error-free rows
+    errors_only = df[
+        df['error_type'].notna() &
+        (df['error_type'] != 'None')
+    ].copy()
+
+    # Define category order
+    cat_order = [
+        'Morphosyntactic', 'Morphosyntax',
+        'Lexicogrammar', 'Lexical',
+        'Syntax', 'Phonological',
+        'Phonology-Morphology', 'Pragmatic', 'Unknown'
+    ]
+
+    # Get sorted participant list
+    participants = sorted(errors_only['session_id'].unique())
+
+    # Build one heatmap per system
+    fig, axes = plt.subplots(
+        1, 2,
+        figsize=(16, 7),
+        sharey=True
     )
-    session_dates = (
-        df.groupby("session_id")["timestamp"]
-        .min()
-        .reset_index()
-        .rename(columns={"timestamp": "session_date"})
+
+    system_configs = [
+        ('System_A', 'System A\n(Prompt-Engineered)', axes[0], COLOUR_A),
+        ('System_B', 'System B\n(RAG-Based)',          axes[1], COLOUR_B),
+    ]
+
+    for system, title, ax, base_colour in system_configs:
+
+        subset = errors_only[errors_only['system'] == system]
+
+        # Count errors per participant per category
+        counts = (
+            subset.groupby(['session_id', 'error_category'])
+            .size()
+            .reset_index(name='count')
+        )
+
+        # Pivot to matrix — participants as rows, categories as columns
+        matrix = counts.pivot(
+            index='session_id',
+            columns='error_category',
+            values='count'
+        ).fillna(0)
+
+        # Reindex to consistent order
+        matrix = matrix.reindex(
+            index=participants,
+            columns=[c for c in cat_order if c in matrix.columns],
+            fill_value=0
+        )
+
+        # Choose colourmap based on system
+        cmap = 'YlOrBr' if system == 'System_A' else 'YlGnBu'
+
+        im = ax.imshow(
+            matrix.values,
+            aspect='auto',
+            cmap=cmap,
+            interpolation='nearest'
+        )
+
+        # Axis labels
+        ax.set_xticks(range(len(matrix.columns)))
+        ax.set_xticklabels(
+            matrix.columns,
+            rotation=40,
+            ha='right',
+            fontsize=9
+        )
+        ax.set_yticks(range(len(matrix.index)))
+        ax.set_yticklabels(matrix.index, fontsize=9)
+
+        ax.set_title(title, fontsize=12, fontweight='bold', pad=12)
+        ax.set_xlabel('Error Category', fontsize=10)
+        if system == 'System_A':
+            ax.set_ylabel('Participant', fontsize=10)
+
+        # Annotate each cell with its count
+        for row_i in range(matrix.shape[0]):
+            for col_i in range(matrix.shape[1]):
+                val = int(matrix.values[row_i, col_i])
+                if val > 0:
+                    ax.text(
+                        col_i, row_i,
+                        str(val),
+                        ha='center',
+                        va='center',
+                        fontsize=8,
+                        color='white' if val > matrix.values.max() * 0.6
+                               else '#333333',
+                        fontweight='bold'
+                    )
+
+        # Colourbar
+        cbar = plt.colorbar(im, ax=ax, shrink=0.8, pad=0.02)
+        cbar.set_label('Error Count', fontsize=9)
+
+    fig.suptitle(
+        'Error Category Heatmap — System A vs System B\n'
+        '(RQ1: Which Error Categories Does Each System Detect?)',
+        fontsize=13,
+        fontweight='bold',
+        y=1.01
     )
 
-    session_counts = (
-        errors_only.groupby(["session_id", "system"])
-        .size()
-        .reset_index(name="error_count")
-    )
-
-    session_counts = session_counts.merge(
-        session_dates, on="session_id"
-    )
-    session_counts = session_counts.sort_values("session_date")
-
-    fig, ax = plt.subplots(figsize=(12, 6))
-
-    for system, colour, label in [
-        ("System_A", COLOUR_A, "System A (Prompt-Engineered)"),
-        ("System_B", COLOUR_B, "System B (RAG-Based)")
-    ]:
-        subset = session_counts[
-            session_counts["system"] == system
-        ].sort_values("session_date").reset_index(drop=True)
-
-        if len(subset) > 0:
-            ax.plot(
-                range(len(subset)),
-                subset["error_count"].values,
-                marker="o", linewidth=2,
-                color=colour, label=label
-            )
-            for i, row in subset.iterrows():
-                if pd.isnull(row["session_date"]):
-                    continue
-                ax.annotate(
-                    row["session_date"].strftime("%d %b"),
-                    (i, row["error_count"]),
-                    textcoords="offset points",
-                    xytext=(0, 8),
-                    ha="center", fontsize=7,
-                    color=colour
-                )
-
-    ax.set_xlabel("Sessions in Chronological Order")
-    ax.set_ylabel("Errors Logged")
-    ax.set_title(
-        "Error Rate Over Time — System A vs System B\n"
-        "(RQ2: Does Error Rate Change as Sessions Progress?)",
-        fontsize=12, fontweight="bold"
-    )
-    ax.legend()
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
     plt.tight_layout()
-    out_path = os.path.join(OUTPUT_DIR, "chart_07_error_over_time.png")
-    plt.savefig(out_path, dpi=150)
+    out_path = os.path.join(OUTPUT_DIR, 'chart_07_error_over_time.png')
+    plt.savefig(out_path, dpi=150, bbox_inches='tight')
     plt.close()
-    print(f"  Chart saved: {out_path}")
-
-
+    print(f'  Chart saved: {out_path}')
+    
 # ============================================================
 # CHART 8 — CEFR Box Plot
 # ============================================================
