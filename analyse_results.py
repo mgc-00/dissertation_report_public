@@ -211,6 +211,10 @@ def load_all_fault_sheets(log_dir):
 # STEP 2 — CLEAN AND PREPARE THE DATA
 # ============================================================
 
+# ============================================================
+# STEP 2 — CLEAN AND PREPARE THE DATA
+# ============================================================
+
 def clean_data(df):
     df = df.fillna("Unknown")
 
@@ -221,14 +225,6 @@ def clean_data(df):
     df["l1_transfer"]    = df["l1_transfer"].astype(str).str.strip().str.title()
     df["cefr_estimate"]  = df["cefr_estimate"].astype(str).str.strip().str.upper()
 
-    # ── TEMPORARY DEBUG — paste output to chat
-    print("  DEBUG all session_id values found:")
-    for val in sorted(df["session_id"].unique().tolist()):
-        print(f"    repr: {repr(val)}")
-    print("  DEBUG all system values found:")
-    for val in sorted(df["system"].unique().tolist()):
-        print(f"    repr: {repr(val)}")
-
     df = df[df["error_category"] != "System"]
     df = df[df["error_category"] != "Error_Category"]
     df = df[~df["session_id"].isin(["Unknown", "nan", ""])]
@@ -236,8 +232,6 @@ def clean_data(df):
 
     df_a = df[df["system"] == "System_A"].copy()
     df_b = df[df["system"] == "System_B"].copy()
-    print(f"  System A rows: {len(df_a)}")
-    print(f"  System B rows: {len(df_b)}")
     return df, df_a, df_b
 
 # ============================================================

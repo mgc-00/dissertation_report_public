@@ -26,3 +26,4 @@ kb_metadatas.npy
 logs/
 *.docx
 *.doc
+public/audio/
