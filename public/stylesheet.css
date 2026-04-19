@@ -561,3 +561,61 @@ img[alt="Avatar for User"] {
 img[alt="Avatar for System"] {
     content: url("/public/avatars/System.png") !important;
 }
+
+/* ============================================================
+   FIX — Hide white avatar placeholder boxes
+   These appear during the ID phase on left and right sides
+   ============================================================ */
+
+/* - Hide empty avatar span placeholders - */
+span.relative.flex.shrink-0.overflow-hidden.rounded-full:not(:has(img)) {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+/* - Hide empty step wrapper divs more aggressively - */
+.step:not(:has(*)),
+[data-step-type]:not(:has(*)) {
+    display: none !important;
+}
+
+/* - Hide white right-side placeholder boxes - */
+.step > .flex.flex-col:empty,
+[data-step-type] > .flex.flex-col:empty {
+    display: none !important;
+}
+
+/* - Prevent white flash on step load - */
+.step,
+[data-step-type] {
+    background-color: transparent !important;
+    background: transparent !important;
+}
+
+/* - Avatar span — transparent background until image loads - */
+span.relative.flex.shrink-0.overflow-hidden.rounded-full {
+    background-color: transparent !important;
+    background: transparent !important;
+}
+
+/* ============================================================
+   FIX v4 — Exact selectors from DOM inspection
+   ============================================================ */
+
+/* - User message bubble — bg-accent is being forced white
+     by the global background rule — override it to cream    - */
+.bg-accent,
+div.bg-accent {
+    background-color: #fdf3e0 !important;
+    background:       #fdf3e0 !important;
+}
+
+/* - flex-shrink-0 spacer div — renders as visible white box
+     when it has an inline height — force it invisible       - */
+div.flex-shrink-0 {
+    background-color: transparent !important;
+    background:       transparent !important;
+}

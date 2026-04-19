@@ -1,0 +1,14 @@
+scenario,category,sys_a_l,sys_a_a,sys_a_p,sys_a_s,sys_a_total,sys_b_l,sys_b_a,sys_b_p,sys_b_s,sys_b_total
+1,Morphosyntactic,4,4,4,4,16,4,3,4,2,13
+2,Morphosyntactic,4,4,4,2,14,3,3,4,2,12
+3,Morphosyntactic,3,3,4,2,12,4,4,4,2,14
+4,Phonological,3,2,3,1,9,4,3,4,2,13
+5,Phonological,4,3,4,1,12,4,4,4,4,16
+6,Phonological,4,3,4,1,12,4,4,4,4,16
+7,Pragmatic,4,4,4,4,16,4,3,4,2,13
+8,Pragmatic,4,4,4,2,14,2,2,3,1,8
+9,Pragmatic,4,4,4,2,14,4,4,4,3,15
+10,Mixed/Cultural,3,3,3,2,11,4,4,4,3,15
+11,Mixed/Cultural,4,4,4,2,14,4,4,4,4,16
+12,Mixed/Cultural,3,3,4,2,12,4,4,4,4,16
+Mean,,3.67,3.42,3.83,2.08,,3.75,3.5,3.92,2.75,

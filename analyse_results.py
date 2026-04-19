@@ -216,12 +216,32 @@ def load_all_fault_sheets(log_dir):
 # ============================================================
 
 def clean_data(df):
-    df = df.fillna("Unknown")
+        # --------------------------------------------------------
+    # Fill NaN values column by column
+    # error_type is treated separately because pandas reads
+    # the string "None" from CSV as NaN automatically
+    # We must fill it back to "None" not "Unknown"
+    # so that error-free row counting works correctly
+    # --------------------------------------------------------
+    cols_to_fill = [c for c in df.columns if c != "error_type"]
+    df[cols_to_fill] = df[cols_to_fill].fillna("Unknown")
+    df["error_type"] = df["error_type"].fillna("None")
 
     df["session_id"]     = df["session_id"].astype(str).str.strip().str.replace("\ufeff", "", regex=False)
     df["system"]         = df["system"].astype(str).str.strip()
     df["error_type"]     = df["error_type"].astype(str).str.strip()
     df["error_category"] = df["error_category"].astype(str).str.strip().str.title()
+
+    # ── Normalise inconsistent category labels ──────────────
+    # Morphosyntax and Morphosyntactic are the same category
+    # entered inconsistently across CSV files — merge to one
+    category_map = {
+        "Morphosyntax": "Morphosyntactic",  
+        "Phonology-Morphology": "Phonological",
+    }
+    df["error_category"] = df["error_category"].replace(category_map)
+    # ────────────────────────────────────────────────────────
+
     df["l1_transfer"]    = df["l1_transfer"].astype(str).str.strip().str.title()
     df["cefr_estimate"]  = df["cefr_estimate"].astype(str).str.strip().str.upper()
 
@@ -813,75 +833,352 @@ def chart_error_rate_over_time(df):
     print(f'  Chart saved: {out_path}')
     
 # ============================================================
-# CHART 8 — CEFR Box Plot
+# CHART 8 — System B Advantage — Diverging Bar Chart
 # ============================================================
 
 def chart_cefr_boxplot(df_a, df_b):
-    cefr_order = ["A1", "A2", "B1", "B2", "C1", "C2"]
-    cefr_map   = {c: i for i, c in enumerate(cefr_order)}
+    # --------------------------------------------------------
+    # Step 1 — Count errors per participant for each system
+    # We only count rows where error_type is NOT "None"
+    # --------------------------------------------------------
 
-    def cefr_to_num(df):
-        return [
-            cefr_map[c]
-            for c in df["cefr_estimate"].values
-            if c in cefr_map
-        ]
+    # Get error counts grouped by participant ID for System A
+    a_counts = (
+        df_a[df_a["error_type"] != "None"]
+        .groupby("session_id")
+        .size()
+    )
 
-    vals_a = cefr_to_num(df_a)
-    vals_b = cefr_to_num(df_b)
+    # Get error counts grouped by participant ID for System B
+    b_counts = (
+        df_b[df_b["error_type"] != "None"]
+        .groupby("session_id")
+        .size()
+    )
 
-    if not vals_a and not vals_b:
-        print("  Chart 8 skipped — no valid CEFR data")
+    # --------------------------------------------------------
+    # Step 2 — Build a combined dataframe of all participants
+    # Some participants may have data in one system but not
+    # the other — fill missing values with 0
+    # --------------------------------------------------------
+
+    # Get the full list of participant IDs across both systems
+    all_ids = sorted(set(a_counts.index) | set(b_counts.index))
+
+    if not all_ids:
+        print("  Chart 8 skipped — no valid error data found")
         return
 
-    fig, ax      = plt.subplots(figsize=(8, 6))
-    data_to_plot = []
-    labels_plot  = []
-    colours_plot = []
+    # For each participant, calculate difference: B minus A
+    # Positive = System B caught more
+    # Negative = System A caught more or equal
+    differences = []
+    for pid in all_ids:
+        a_val = a_counts.get(pid, 0)
+        b_val = b_counts.get(pid, 0)
+        differences.append(b_val - a_val)
 
-    if vals_a:
-        data_to_plot.append(vals_a)
-        labels_plot.append("System A\n(Prompt-Engineered)")
-        colours_plot.append(COLOUR_A)
-    if vals_b:
-        data_to_plot.append(vals_b)
-        labels_plot.append("System B\n(RAG-Based)")
-        colours_plot.append(COLOUR_B)
+    # --------------------------------------------------------
+    # Step 3 — Sort participants by difference magnitude
+    # Largest positive difference at top
+    # Largest negative difference at bottom
+    # --------------------------------------------------------
 
-    bp = ax.boxplot(
-        data_to_plot,
-        patch_artist=True,
-        widths=0.4,
-        medianprops=dict(color="#1a1a1a", linewidth=2)
+    # Pair each ID with its difference value then sort
+    paired = sorted(
+        zip(all_ids, differences),
+        key=lambda x: x[1],
+        reverse=True
     )
 
-    for patch, colour in zip(bp["boxes"], colours_plot):
-        patch.set_facecolor(colour)
-        patch.set_alpha(0.7)
+    sorted_ids   = [p[0] for p in paired]
+    sorted_diffs = [p[1] for p in paired]
 
-    for whisker in bp["whiskers"]:
-        whisker.set(color="#888888", linewidth=1.5)
-    for cap in bp["caps"]:
-        cap.set(color="#888888", linewidth=1.5)
-    for flier in bp["fliers"]:
-        flier.set(marker="o", color="#888888",
-                  markerfacecolor="#888888", alpha=0.5)
+    # --------------------------------------------------------
+    # Step 4 — Assign bar colours
+    # Positive bars (System B caught more) = COLOUR_B
+    # Negative or zero bars (System A equal or more) = COLOUR_A
+    # --------------------------------------------------------
 
-    ax.set_xticks(range(1, len(labels_plot) + 1))
-    ax.set_xticklabels(labels_plot)
-    ax.set_yticks(range(len(cefr_order)))
-    ax.set_yticklabels(cefr_order)
-    ax.set_ylabel("CEFR Estimate")
+    bar_colours = [
+        COLOUR_B if d > 0 else COLOUR_A
+        for d in sorted_diffs
+    ]
+
+    # --------------------------------------------------------
+    # Step 5 — Draw the chart
+    # Horizontal diverging bar chart
+    # Y axis = participants
+    # X axis = difference in errors detected (B minus A)
+    # --------------------------------------------------------
+
+    fig, ax = plt.subplots(figsize=(10, 8))
+
+    # Draw the horizontal bars
+    bars = ax.barh(
+        sorted_ids,
+        sorted_diffs,
+        color=bar_colours,
+        edgecolor="white",
+        linewidth=0.8,
+        height=0.6
+    )
+
+    # Draw the zero reference line
+    ax.axvline(
+        x=0,
+        color="#333333",
+        linewidth=1.2,
+        linestyle="--"
+    )
+
+    # --------------------------------------------------------
+    # Step 6 — Annotate each bar with its value
+    # Place the number just outside the end of each bar
+    # --------------------------------------------------------
+
+    for bar, val in zip(bars, sorted_diffs):
+        if val == 0:
+            ax.text(
+                0.2, bar.get_y() + bar.get_height() / 2,
+                "0",
+                va="center", ha="left",
+                fontsize=8, color="#666666"
+            )
+        elif val > 0:
+            ax.text(
+                val + 0.2,
+                bar.get_y() + bar.get_height() / 2,
+                f"+{val}",
+                va="center", ha="left",
+                fontsize=8, fontweight="bold",
+                color=COLOUR_B
+            )
+        else:
+            ax.text(
+                val - 0.2,
+                bar.get_y() + bar.get_height() / 2,
+                str(val),
+                va="center", ha="right",
+                fontsize=8, fontweight="bold",
+                color=COLOUR_A
+            )
+
+    # --------------------------------------------------------
+    # Step 7 — Labels, title, legend, formatting
+    # --------------------------------------------------------
+
+    ax.set_xlabel(
+        "Difference in Errors Detected  (System B minus System A)",
+        fontsize=10
+    )
+    ax.set_ylabel("Participant ID", fontsize=10)
     ax.set_title(
-        "CEFR Proficiency Distribution — Box Plot\n"
-        "(RQ2 / RQ3: Range and Median Across All Sessions)",
+        "System B Advantage Per Participant — Diverging Bar Chart\n"
+        "(RQ3: Does the RAG-Based System Detect More Errors?)",
         fontsize=12, fontweight="bold"
     )
+
+    from matplotlib.patches import Patch
+    legend_elements = [
+        Patch(facecolor=COLOUR_B, label="System B detected more"),
+        Patch(facecolor=COLOUR_A, label="System A detected equal or more"),
+    ]
+    ax.legend(
+        handles=legend_elements,
+        loc="lower right",
+        fontsize=9,
+        framealpha=0.9
+    )
+
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
+
     plt.tight_layout()
+
     out_path = os.path.join(OUTPUT_DIR, "chart_08_cefr_boxplot.png")
-    plt.savefig(out_path, dpi=150)
+    plt.savefig(out_path, dpi=150, bbox_inches="tight")
+    plt.close()
+    print(f"  Chart saved: {out_path}")
+
+
+# ============================================================
+# CHART 11 — Error Detection Gap by CEFR Level
+# ============================================================
+
+def chart_cefr_gap(df_a, df_b):
+    # --------------------------------------------------------
+    # Step 1 — Define CEFR levels we care about
+    # --------------------------------------------------------
+    cefr_levels = ["A1", "A2", "B1", "B2", "C1"]
+
+    # --------------------------------------------------------
+    # Step 2 — Filter to error rows only for each system
+    # We only count rows where error_type is NOT "None"
+    # --------------------------------------------------------
+
+    errors_a = df_a[df_a["error_type"] != "None"].copy()
+    errors_b = df_b[df_b["error_type"] != "None"].copy()
+
+    # --------------------------------------------------------
+    # Step 3 — Count errors per CEFR level for each system
+    # If a level has no errors at all, the count is 0
+    # --------------------------------------------------------
+
+    counts_a = errors_a["cefr_estimate"].value_counts()
+    counts_b = errors_b["cefr_estimate"].value_counts()
+
+    vals_a = [counts_a.get(level, 0) for level in cefr_levels]
+    vals_b = [counts_b.get(level, 0) for level in cefr_levels]
+
+    # --------------------------------------------------------
+    # Step 4 — Calculate the gap at each CEFR level
+    # Gap = System B count minus System A count
+    # Positive = System B detected more at this level
+    # Negative = System A detected more or equal
+    # --------------------------------------------------------
+
+    gaps = [b - a for a, b in zip(vals_a, vals_b)]
+
+    # --------------------------------------------------------
+    # Step 5 — Check we have something to plot
+    # --------------------------------------------------------
+
+    if all(g == 0 for g in gaps):
+        print("  Chart 11 skipped — no gap data to display")
+        return
+
+    # --------------------------------------------------------
+    # Step 6 — Assign bar colours
+    # Positive gap = System B ahead = COLOUR_B
+    # Negative or zero gap = System A equal or ahead = COLOUR_A
+    # --------------------------------------------------------
+
+    bar_colours = [
+        COLOUR_B if g > 0 else COLOUR_A
+        for g in gaps
+    ]
+
+    # --------------------------------------------------------
+    # Step 7 — Draw the chart
+    # Vertical diverging bar chart
+    # X axis = CEFR level
+    # Y axis = gap (System B minus System A)
+    # --------------------------------------------------------
+
+    fig, ax = plt.subplots(figsize=(9, 6))
+
+    x_positions = range(len(cefr_levels))
+
+    bars = ax.bar(
+        x_positions,
+        gaps,
+        color=bar_colours,
+        edgecolor="white",
+        linewidth=0.8,
+        width=0.5
+    )
+
+    # Draw the zero reference line
+    ax.axhline(
+        y=0,
+        color="#333333",
+        linewidth=1.2,
+        linestyle="--"
+    )
+
+    # --------------------------------------------------------
+    # Step 8 — Annotate each bar with its gap value
+    # Positive bars — number appears above the bar
+    # Negative bars — number appears below the bar
+    # Zero bars — number appears just above zero line
+    # --------------------------------------------------------
+
+    for bar, val in zip(bars, gaps):
+        if val == 0:
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                0.3,
+                "0",
+                ha="center", va="bottom",
+                fontsize=9, color="#666666"
+            )
+        elif val > 0:
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                val + 0.3,
+                f"+{val}",
+                ha="center", va="bottom",
+                fontsize=9, fontweight="bold",
+                color=COLOUR_B
+            )
+        else:
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                val - 0.3,
+                str(val),
+                ha="center", va="top",
+                fontsize=9, fontweight="bold",
+                color=COLOUR_A
+            )
+
+    # --------------------------------------------------------
+    # Step 9 — Add A/B raw counts inside tall bars
+    # Only shown when the bar is tall enough to fit the text
+    # --------------------------------------------------------
+
+    for i, (bar, val, va, vb) in enumerate(
+        zip(bars, gaps, vals_a, vals_b)
+    ):
+        bar_centre = bar.get_x() + bar.get_width() / 2
+        if abs(val) >= 3:
+            ax.text(
+                bar_centre,
+                val / 2,
+                f"A:{va}  B:{vb}",
+                ha="center", va="center",
+                fontsize=7.5, color="white",
+                fontweight="bold"
+            )
+
+    # --------------------------------------------------------
+    # Step 10 — Labels, title, legend, formatting
+    # --------------------------------------------------------
+
+    ax.set_xticks(list(x_positions))
+    ax.set_xticklabels(cefr_levels, fontsize=11, fontweight="bold")
+    ax.set_xlabel("CEFR Level", fontsize=10)
+    ax.set_ylabel(
+        "Difference in Errors Detected  (System B minus System A)",
+        fontsize=10
+    )
+    ax.set_title(
+        "Error Detection Gap by CEFR Level — System B minus System A\n"
+        "(RQ3: At Which Proficiency Level Does System B's Advantage Emerge?)",
+        fontsize=12, fontweight="bold"
+    )
+
+    from matplotlib.patches import Patch
+    legend_elements = [
+        Patch(facecolor=COLOUR_B,
+              label="System B detected more at this level"),
+        Patch(facecolor=COLOUR_A,
+              label="System A detected equal or more at this level"),
+    ]
+    ax.legend(
+        handles=legend_elements,
+        loc="upper right",
+        fontsize=9,
+        framealpha=0.9
+    )
+
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    plt.tight_layout()
+
+    out_path = os.path.join(OUTPUT_DIR, "chart_11_cefr_gap.png")
+    plt.savefig(out_path, dpi=150, bbox_inches="tight")
     plt.close()
     print(f"  Chart saved: {out_path}")
 
@@ -970,96 +1267,104 @@ def chart_top_error_types(df):
 
 
 # ============================================================
-# CHART 10 — Comparative Pie Charts
+# CHART 10 — Errors vs Error-Free and Category Proportions
 # ============================================================
 
 def chart_comparative_pies(df_a, df_b):
+    # --------------------------------------------------------
+    # Step 1 — Count errors and error-free rows for each system
+    # --------------------------------------------------------
+
     a_errors = len(df_a[df_a["error_type"] != "None"])
     a_clean  = len(df_a[df_a["error_type"] == "None"])
     b_errors = len(df_b[df_b["error_type"] != "None"])
     b_clean  = len(df_b[df_b["error_type"] == "None"])
 
-    categories  = ["Morphosyntactic", "Phonological",
-                   "Pragmatic", "Lexical", "Unknown"]
-    cat_colours = ["#e8a020", "#4a90a4", "#e05c2a",
-                   "#7cb87c", "#aaaaaa"]
+    # --------------------------------------------------------
+    # Step 2 — Count error category proportions for each system
+    # We calculate each category as a percentage of total errors
+    # --------------------------------------------------------
 
-    def get_cat_counts(df):
+    categories = [
+        "Morphosyntactic",
+        "Phonological",
+        "Pragmatic",
+        "Lexical",
+        "Unknown"
+    ]
+
+    cat_colours = [
+        "#e8a020",  # Morphosyntactic — amber
+        "#4a90a4",  # Phonological — teal
+        "#e05c2a",  # Pragmatic — orange-red
+        "#7cb87c",  # Lexical — green
+        "#aaaaaa"   # Unknown — grey
+    ]
+
+    def get_percentages(df):
+        # Filter to errors only
         errors_only = df[df["error_type"] != "None"]
-        counts      = errors_only["error_category"].value_counts()
-        labels  = []
-        values  = []
-        colours = []
-        for cat, col in zip(categories, cat_colours):
-            val = counts.get(cat, 0)
-            if val > 0:
-                labels.append(cat)
-                values.append(val)
-                colours.append(col)
-        return labels, values, colours
+        total = len(errors_only)
+        if total == 0:
+            return [0.0] * len(categories)
+        counts = errors_only["error_category"].value_counts()
+        return [
+            round((counts.get(cat, 0) / total) * 100, 1)
+            for cat in categories
+        ]
 
-    cat_labels_a, cat_vals_a, cat_cols_a = get_cat_counts(df_a)
-    cat_labels_b, cat_vals_b, cat_cols_b = get_cat_counts(df_b)
+    pct_a = get_percentages(df_a)
+    pct_b = get_percentages(df_b)
 
-    fig, axes = plt.subplots(2, 2, figsize=(13, 11))
-    fig.suptitle(
-        "Comparative Pie Charts — System A vs System B\n"
-        "(RQ1 / RQ3: Error Proportions and Category Breakdown)",
-        fontsize=13, fontweight="bold", y=1.01
+    # --------------------------------------------------------
+    # Step 3 — Build the figure — two panels side by side
+    # Left panel  — errors vs error-free grouped bar
+    # Right panel — category proportions grouped bar
+    # --------------------------------------------------------
+
+    fig, (ax_left, ax_right) = plt.subplots(
+        1, 2,
+        figsize=(14, 6)
     )
 
-    def draw_pie(ax, values, labels, colours, title):
-        if not values or sum(values) == 0:
-            ax.text(
-                0.5, 0.5, "No data yet",
-                ha="center", va="center",
-                fontsize=12, color="#999999",
-                transform=ax.transAxes
-            )
-            ax.axis("off")
-        else:
-            wedges, texts, autotexts = ax.pie(
-                values, labels=labels, colors=colours,
-                autopct="%1.1f%%", startangle=140,
-                wedgeprops={"edgecolor": "white", "linewidth": 2},
-                textprops={"fontsize": 9}
-            )
-            for at in autotexts:
-                at.set_fontweight("bold")
-                at.set_fontsize(9)
-        ax.set_title(title, fontsize=11, fontweight="bold", pad=14)
+    fig.suptitle(
+        "Error Counts and Category Proportions — System A vs System B\n"
+        "(RQ1 / RQ3: Errors Logged, Error-Free Turns and Category Breakdown)",
+        fontsize=13, fontweight="bold", y=1.02
+    )
 
-    draw_pie(axes[0][0],
-             values=[a_errors, a_clean],
-             labels=["Errors logged", "Error-free"],
-             colours=[COLOUR_A, "#d0d0d0"],
-             title="System A — Errors vs Error-Free")
+    # --------------------------------------------------------
+    # LEFT PANEL — Errors vs Error-Free
+    # Grouped bars — System A and System B
+    # --------------------------------------------------------
 
-    draw_pie(axes[0][1],
-             values=[b_errors, b_clean],
-             labels=["Errors logged", "Error-free"],
-             colours=[COLOUR_B, "#d0d0d0"],
-             title="System B — Errors vs Error-Free")
+    group_labels  = ["Errors Logged", "Error-Free Turns"]
+    a_vals        = [a_errors, a_clean]
+    b_vals        = [b_errors, b_clean]
 
-    draw_pie(axes[1][0],
-             values=cat_vals_a,
-             labels=cat_labels_a,
-             colours=cat_cols_a,
-             title="System A — Error Category Breakdown")
+    x      = range(len(group_labels))
+    width  = 0.35
 
-    draw_pie(axes[1][1],
-             values=cat_vals_b,
-             labels=cat_labels_b,
-             colours=cat_cols_b,
-             title="System B — Error Category Breakdown")
+    bars_a = ax_left.bar(
+        [i - width / 2 for i in x],
+        a_vals,
+        width=width,
+        color=COLOUR_A,
+        edgecolor="white",
+        linewidth=0.8,
+        label="System A (Prompt-Engineered)"
+    )
+    bars_b = ax_left.bar(
+        [i + width / 2 for i in x],
+        b_vals,
+        width=width,
+        color=COLOUR_B,
+        edgecolor="white",
+        linewidth=0.8,
+        label="System B (RAG-Based)"
+    )
 
-    plt.tight_layout()
-    out_path = os.path.join(OUTPUT_DIR, "chart_10_comparative_pies.png")
-    plt.savefig(out_path, dpi=150, bbox_inches="tight")
-    plt.close()
-    print(f"  Chart saved: {out_path}")
-
-
+# ============================================================
 # ============================================================
 # STEP 10 — STATISTICAL TEST — CHI-SQUARE
 # ============================================================
@@ -1070,7 +1375,6 @@ def run_chi_square_test(df):
     print("=" * 60)
 
     # ── FIX v1.5: filter out None rows before crosstab
-    # ── previously included clean rows — skewed statistics
     errors_only = df[df["error_type"] != "None"]
 
     contingency = pd.crosstab(
@@ -1098,12 +1402,6 @@ def run_chi_square_test(df):
     contingency.to_csv(out_path)
     print(f"\n  Contingency table saved: {out_path}")
     return chi2, p, dof
-
-
-# ============================================================
-# STEP 11 — EXCEL EXPORT
-# ============================================================
-
 def export_to_excel(df, df_a, df_b, breakdown_df):
     out_path = os.path.join(OUTPUT_DIR, "full_analysis_data.xlsx")
     with pd.ExcelWriter(out_path, engine="openpyxl") as writer:
@@ -1116,13 +1414,240 @@ def export_to_excel(df, df_a, df_b, breakdown_df):
 
 # ============================================================
 # STEP 12 — MASTER HTML REPORT
-# ── v1.5: all bug fixes applied
+# ── v1.8: Option 1 (Interpretation Notes) and
+#          Option 2 (Data Coverage Table) added
+# ============================================================
+# ============================================================
+# LAPS PHASE 1 — LOAD AND RENDER
 # ============================================================
 
+def load_laps_scores():
+    laps_path = "laps_scores.csv"
+    if not os.path.exists(laps_path):
+        return None
+    return pd.read_csv(laps_path)
+
+def generate_laps_section(laps_df):
+    if laps_df is None:
+        return ""
+
+    # ── Dimension means ──────────────────────────────────────
+    dims = ["l", "a", "p", "s"]
+    dim_labels = {
+        "l": "Linguistic Accuracy",
+        "a": "Adaptive Responsiveness",
+        "p": "Pedagogical Appropriateness",
+        "s": "L1 Specificity"
+    }
+
+    means = {}
+    for d in dims:
+        means[f"a_{d}"] = round(laps_df[f"sys_a_{d}"].mean(), 2)
+        means[f"b_{d}"] = round(laps_df[f"sys_b_{d}"].mean(), 2)
+        means[f"delta_{d}"] = round(
+            means[f"b_{d}"] - means[f"a_{d}"], 2
+        )
+
+    # ── Scenario rows ─────────────────────────────────────────
+    scenario_rows = ""
+    for _, row in laps_df.iterrows():
+        winner = ""
+        if row["sys_a_total"] > row["sys_b_total"]:
+            winner = (
+                "<span style='color:#e8a020; font-weight:700;'>"
+                "System A</span>"
+            )
+        elif row["sys_b_total"] > row["sys_a_total"]:
+            winner = (
+                "<span style='color:#4a90a4; font-weight:700;'>"
+                "System B</span>"
+            )
+        else:
+            winner = (
+                "<span style='color:#888;'>Draw</span>"
+            )
+
+        scenario_rows += f"""
+        <tr>
+            <td class='num'>{int(row['scenario'])}</td>
+            <td>{row['category']}</td>
+            <td class='num'>{int(row['sys_a_l'])}</td>
+            <td class='num'>{int(row['sys_a_a'])}</td>
+            <td class='num'>{int(row['sys_a_p'])}</td>
+            <td class='num'>{int(row['sys_a_s'])}</td>
+            <td class='num' style='font-weight:700;
+                color:#e8a020;'>{int(row['sys_a_total'])}</td>
+            <td class='num'>{int(row['sys_b_l'])}</td>
+            <td class='num'>{int(row['sys_b_a'])}</td>
+            <td class='num'>{int(row['sys_b_p'])}</td>
+            <td class='num'>{int(row['sys_b_s'])}</td>
+            <td class='num' style='font-weight:700;
+                color:#4a90a4;'>{int(row['sys_b_total'])}</td>
+            <td style='text-align:center;'>{winner}</td>
+        </tr>"""
+
+    # ── Dimension means rows ──────────────────────────────────
+    means_rows = ""
+    for d in dims:
+        delta = means[f"delta_{d}"]
+        if delta > 0:
+            delta_str = (
+                f"<span style='color:#4a90a4; font-weight:700;'>"
+                f"+{delta}</span>"
+            )
+        elif delta < 0:
+            delta_str = (
+                f"<span style='color:#e8a020; font-weight:700;'>"
+                f"{delta}</span>"
+            )
+        else:
+            delta_str = (
+                f"<span style='color:#888;'>{delta}</span>"
+            )
+
+        means_rows += f"""
+        <tr>
+            <td><strong>{dim_labels[d]}</strong></td>
+            <td class='num'
+                style='color:#e8a020; font-weight:700;'>
+                {means[f'a_{d}']}</td>
+            <td class='num'
+                style='color:#4a90a4; font-weight:700;'>
+                {means[f'b_{d}']}</td>
+            <td class='num'>{delta_str}</td>
+        </tr>"""
+
+    # ── Wilcoxon block ────────────────────────────────────────
+    wilcoxon_block = """
+    <div style="
+        background:#ffffff;
+        border:2px solid #e8a020;
+        border-radius:8px;
+        padding:20px 24px;
+        margin-top:20px;
+        font-size:0.92rem;
+        line-height:1.8;
+    ">
+        <p style="font-weight:700; margin-bottom:10px;">
+            Wilcoxon Signed-Rank Test — Phase 1 Total Scores
+        </p>
+        <table style="width:auto; border:none;
+                      margin-bottom:0;">
+            <tbody>
+                <tr>
+                    <td style="border:none; padding:4px 20px 4px 0;
+                               color:#666;">W statistic</td>
+                    <td style="border:none; font-weight:700;">26</td>
+                </tr>
+                <tr>
+                    <td style="border:none; padding:4px 20px 4px 0;
+                               color:#666;">Z statistic</td>
+                    <td style="border:none; font-weight:700;">−1.02</td>
+                </tr>
+                <tr>
+                    <td style="border:none; padding:4px 20px 4px 0;
+                               color:#666;">p-value (two-tailed)</td>
+                    <td style="border:none; font-weight:700;">0.31</td>
+                </tr>
+                <tr>
+                    <td style="border:none; padding:4px 20px 4px 0;
+                               color:#666;">Effect size r</td>
+                    <td style="border:none; font-weight:700;">
+                        0.29 (small to medium)</td>
+                </tr>
+                <tr>
+                    <td style="border:none; padding:4px 20px 4px 0;
+                               color:#666;">Result</td>
+                    <td style="border:none; font-weight:700;
+                               color:#27ae60;">
+                        Not significant at p &lt; 0.05 —
+                        interpreted as indicative</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>"""
+
+    return f"""
+    <h2>Phase 1 — LAPS Scoring Results
+        <span style="font-size:0.8rem; font-weight:400;
+                     color:#888; margin-left:10px;">
+            12 scenarios — 3 per category — scored 1–5
+            per dimension — max 20 per response
+        </span>
+    </h2>
+
+    <h3 style="font-size:1rem; font-weight:700;
+               margin:0 0 12px 0; color:#1a1a1a;">
+        Dimension Means — System A vs System B
+    </h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Dimension</th>
+                <th style="text-align:center;">
+                    System A Mean</th>
+                <th style="text-align:center;">
+                    System B Mean</th>
+                <th style="text-align:center;">
+                    &Delta; (B &minus; A)</th>
+            </tr>
+        </thead>
+        <tbody>{means_rows}</tbody>
+    </table>
+
+    <h3 style="font-size:1rem; font-weight:700;
+               margin:24px 0 12px 0; color:#1a1a1a;">
+        Full Scenario Scores — All 12 Scenarios
+    </h3>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Category</th>
+                <th colspan="4"
+                    style="text-align:center;
+                           background:#a06010;">
+                    System A</th>
+                <th style="text-align:center;
+                           background:#a06010;">Total</th>
+                <th colspan="4"
+                    style="text-align:center;
+                           background:#1a6080;">
+                    System B</th>
+                <th style="text-align:center;
+                           background:#1a6080;">Total</th>
+                <th style="text-align:center;">Winner</th>
+            </tr>
+            <tr>
+                <th></th>
+                <th></th>
+                <th style="text-align:center;">L</th>
+                <th style="text-align:center;">A</th>
+                <th style="text-align:center;">P</th>
+                <th style="text-align:center;">S</th>
+                <th></th>
+                <th style="text-align:center;">L</th>
+                <th style="text-align:center;">A</th>
+                <th style="text-align:center;">P</th>
+                <th style="text-align:center;">S</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>{scenario_rows}</tbody>
+    </table>
+
+    {wilcoxon_block}"""
 def generate_html_report(summary_df, breakdown_df,
                           chi2, p, dof,
-                          total_sessions, total_rows):
+                          laps_section="",
+                          total_sessions=0, total_rows=0):
 
+    # ----------------------------------------------------------
+    # Helper — convert a saved chart PNG to a base64 string
+    # so it can be embedded directly into the HTML file.
+    # This means the report is one self-contained file.
+    # ----------------------------------------------------------
     def img_to_base64(filename):
         path = os.path.join(OUTPUT_DIR, filename)
         if not os.path.exists(path):
@@ -1141,7 +1666,12 @@ def generate_html_report(summary_df, breakdown_df,
     chart8  = img_to_base64("chart_08_cefr_boxplot.png")
     chart9  = img_to_base64("chart_09_top_errors.png")
     chart10 = img_to_base64("chart_10_comparative_pies.png")
+    chart11 = img_to_base64("chart_11_cefr_gap.png")
 
+    # ----------------------------------------------------------
+    # Pull key numbers from summary_df for the overview table.
+    # These are the same extractions that were already here.
+    # ----------------------------------------------------------
     total_a_errors = int(summary_df[
         summary_df["metric"] == "Total errors logged"
     ]["System_A"].values[0])
@@ -1161,6 +1691,9 @@ def generate_html_report(summary_df, breakdown_df,
         summary_df["metric"] == "L1 transfer errors"
     ]["System_B"].values[0])
 
+    # ----------------------------------------------------------
+    # Build the summary table rows (unchanged from v1.7)
+    # ----------------------------------------------------------
     summary_rows = ""
     for _, row in summary_df.iterrows():
         summary_rows += f"""
@@ -1170,6 +1703,9 @@ def generate_html_report(summary_df, breakdown_df,
             <td class="num">{row['System_B']}</td>
         </tr>"""
 
+    # ----------------------------------------------------------
+    # Build the per-participant breakdown table rows (unchanged)
+    # ----------------------------------------------------------
     participant_rows = ""
     for _, row in breakdown_df.iterrows():
         system_class = "sys-a" if row["system"] == "System_A" else "sys-b"
@@ -1197,6 +1733,9 @@ def generate_html_report(summary_df, breakdown_df,
             <td class="small">{row['all_error_types']}</td>
         </tr>"""
 
+    # ----------------------------------------------------------
+    # Chi-square stats block (unchanged from v1.7)
+    # ----------------------------------------------------------
     if chi2 is not None:
         significance = (
             "<span class='sig'>Statistically significant (p &lt; 0.05)</span>"
@@ -1227,8 +1766,332 @@ def generate_html_report(summary_df, breakdown_df,
             Collect more sessions and re-run.</p>
         </div>"""
 
+    # ==========================================================
+    # NEW — OPTION 1: DYNAMIC INTERPRETATION NOTES BLOCK
+    # Reads from actual data — nothing is hardcoded.
+    # ==========================================================
+
+    # --- Which system detected more errors overall? -----------
+    error_diff = total_b_errors - total_a_errors
+    if error_diff > 0:
+        overall_winner = (
+            f"System B (RAG-Based) detected more errors overall — "
+            f"<strong>{total_b_errors}</strong> vs System A's "
+            f"<strong>{total_a_errors}</strong> "
+            f"(a difference of <strong>{error_diff}</strong> errors)."
+        )
+    elif error_diff < 0:
+        overall_winner = (
+            f"System A (Prompt-Engineered) detected more errors overall — "
+            f"<strong>{total_a_errors}</strong> vs System B's "
+            f"<strong>{total_b_errors}</strong> "
+            f"(a difference of <strong>{abs(error_diff)}</strong> errors)."
+        )
+    else:
+        overall_winner = (
+            f"Both systems detected the same number of errors — "
+            f"<strong>{total_a_errors}</strong> each."
+        )
+
+    # --- Which CEFR level showed the strongest System B advantage? ---
+    # We group breakdown_df by cefr_estimate and system,
+    # sum the total_errors for each combination,
+    # then compute gap = System_B total minus System_A total per level.
+
+    cefr_gap_series = (
+        breakdown_df
+        .groupby(["cefr_estimate", "system"])["total_errors"]
+        .sum()
+        .unstack(fill_value=0)   # columns become System_A and System_B
+    )
+
+    # Make sure both columns exist — they may be missing if data is sparse
+    if "System_A" not in cefr_gap_series.columns:
+        cefr_gap_series["System_A"] = 0
+    if "System_B" not in cefr_gap_series.columns:
+        cefr_gap_series["System_B"] = 0
+
+    # Gap = System_B errors minus System_A errors per CEFR level.
+    # A positive gap means System B caught more at that level.
+    cefr_gap_series["gap"] = (
+        cefr_gap_series["System_B"] - cefr_gap_series["System_A"]
+    )
+
+    # Find the CEFR level with the largest positive gap (System B advantage)
+    max_gap_row = cefr_gap_series["gap"].idxmax()
+    max_gap_val = int(cefr_gap_series.loc[max_gap_row, "gap"])
+    max_gap_a   = int(cefr_gap_series.loc[max_gap_row, "System_A"])
+    max_gap_b   = int(cefr_gap_series.loc[max_gap_row, "System_B"])
+
+    # Find the CEFR level where System A had the largest advantage
+    min_gap_row = cefr_gap_series["gap"].idxmin()
+    min_gap_val = int(cefr_gap_series.loc[min_gap_row, "gap"])
+    min_gap_a   = int(cefr_gap_series.loc[min_gap_row, "System_A"])
+    min_gap_b   = int(cefr_gap_series.loc[min_gap_row, "System_B"])
+
+    if max_gap_val > 0:
+        cefr_advantage_note = (
+            f"The strongest System B advantage was at CEFR level "
+            f"<strong>{max_gap_row}</strong>, where System B detected "
+            f"<strong>{max_gap_b}</strong> errors vs System A's "
+            f"<strong>{max_gap_a}</strong> "
+            f"(gap: <strong>+{max_gap_val}</strong>)."
+        )
+    elif max_gap_val == 0:
+        cefr_advantage_note = (
+            "No CEFR level showed a clear System B advantage — "
+            "both systems performed equally across all levels."
+        )
+    else:
+        cefr_advantage_note = (
+            f"System A outperformed System B at all CEFR levels. "
+            f"The smallest gap was at "
+            f"<strong>{max_gap_row}</strong> "
+            f"(gap: <strong>{max_gap_val}</strong>)."
+        )
+
+    if min_gap_val < 0:
+        system_a_note = (
+            f"System A detected more errors at CEFR level "
+            f"<strong>{min_gap_row}</strong> — "
+            f"<strong>{min_gap_a}</strong> vs System B's "
+            f"<strong>{min_gap_b}</strong> "
+            f"(gap: <strong>{min_gap_val}</strong>)."
+        )
+    else:
+        system_a_note = (
+            "System A did not outperform System B at any CEFR level."
+        )
+
+    # --- Chi-square plain English interpretation ---------------
+    if chi2 is not None:
+        if p < 0.05:
+            chi_plain = (
+                f"The chi-square test returned a value of "
+                f"<strong>{chi2:.4f}</strong> with "
+                f"<strong>{dof}</strong> degrees of freedom "
+                f"and a p-value of <strong>{p:.4f}</strong>. "
+                f"This result is <strong>statistically significant</strong> "
+                f"(p &lt; 0.05), indicating that the difference in error "
+                f"category distributions between System A and System B "
+                f"is unlikely to have occurred by chance. "
+                f"This provides evidence that the two systems differ "
+                f"in the types of errors they detect."
+            )
+        else:
+            chi_plain = (
+                f"The chi-square test returned a value of "
+                f"<strong>{chi2:.4f}</strong> with "
+                f"<strong>{dof}</strong> degrees of freedom "
+                f"and a p-value of <strong>{p:.4f}</strong>. "
+                f"This result is <strong>not statistically significant</strong> "
+                f"(p &ge; 0.05), meaning the observed differences in error "
+                f"category distributions between the two systems could "
+                f"plausibly be due to chance. "
+            )
+    else:
+        chi_plain = (
+            "A chi-square test could not be run — insufficient data collected "
+            "so far. This note will update automatically once more sessions "
+            "are loaded."
+        )
+
+    # --- Build the interpretation block HTML ------------------
+    interpretation_block = f"""
+    <h2>Interpretation Notes</h2>
+    <div style="
+        background: #ffffff;
+        border: 2px solid #e8a020;
+        border-radius: 8px;
+        padding: 24px 28px;
+        margin-bottom: 24px;
+        font-size: 0.92rem;
+        line-height: 1.8;
+    ">
+
+        <p style="margin-bottom: 12px;">
+            <span style="
+                font-weight: 700;
+                color: #1a1a1a;
+                display: inline-block;
+                min-width: 200px;
+            ">Overall error detection:</span>
+            {overall_winner}
+        </p>
+
+        <p style="margin-bottom: 12px;">
+            <span style="
+                font-weight: 700;
+                color: #1a1a1a;
+                display: inline-block;
+                min-width: 200px;
+            ">Strongest System B advantage:</span>
+            {cefr_advantage_note}
+        </p>
+
+        <p style="margin-bottom: 12px;">
+            <span style="
+                font-weight: 700;
+                color: #1a1a1a;
+                display: inline-block;
+                min-width: 200px;
+            ">System A advantage:</span>
+            {system_a_note}
+        </p>
+
+        <p style="margin-bottom: 0;">
+            <span style="
+                font-weight: 700;
+                color: #1a1a1a;
+                display: inline-block;
+                min-width: 200px;
+            ">Statistical test:</span>
+            {chi_plain}
+        </p>
+    </div>"""
+
+    # ==========================================================
+    # NEW — OPTION 2: DATA COVERAGE SUMMARY TABLE
+    # One row per unique participant ID.
+    # Shows how many System A and System B sessions each
+    # participant has — confirms data completeness at a glance.
+    # ==========================================================
+
+    # Group breakdown_df by session_id (participant ID).
+    # For each participant, count System_A rows and System_B rows.
+    # Also grab their CEFR estimate — take the most common one
+    # across all their sessions using value_counts().idxmax().
+
+    coverage_rows_html = ""
+
+    # Get unique participant IDs in sorted order
+    participant_ids = sorted(breakdown_df["session_id"].unique())
+
+    for pid in participant_ids:
+        # All rows for this participant across both systems
+        p_rows = breakdown_df[breakdown_df["session_id"] == pid]
+
+        # Count how many System_A and System_B sessions exist
+        sys_a_count = int(
+            (p_rows["system"] == "System_A").sum()
+        )
+        sys_b_count = int(
+            (p_rows["system"] == "System_B").sum()
+        )
+
+        # CEFR level — take the most common value for this participant
+        cefr_val = p_rows["cefr_estimate"].value_counts().idxmax()
+
+        # Colour-code completeness:
+        # Both sessions present = green tick
+        # Only one session present = amber warning
+        # Neither = red cross (should not happen but handled)
+        if sys_a_count >= 1 and sys_b_count >= 1:
+            status_icon = (
+                "<span style='color:#27ae60; font-weight:700;'>"
+                "&#10003; Complete</span>"
+            )
+        elif sys_a_count >= 1 or sys_b_count >= 1:
+            status_icon = (
+                "<span style='color:#e8a020; font-weight:700;'>"
+                "&#9888; Partial</span>"
+            )
+        else:
+            status_icon = (
+                "<span style='color:#c0392b; font-weight:700;'>"
+                "&#10007; Missing</span>"
+            )
+
+        # System A count cell — amber if present, grey if not
+        a_cell = (
+            f"<td class='num' style='color:#a06010; font-weight:700;'>"
+            f"{sys_a_count}</td>"
+            if sys_a_count >= 1 else
+            f"<td class='num' style='color:#aaaaaa;'>{sys_a_count}</td>"
+        )
+        # System B count cell — teal if present, grey if not
+        b_cell = (
+            f"<td class='num' style='color:#1a6080; font-weight:700;'>"
+            f"{sys_b_count}</td>"
+            if sys_b_count >= 1 else
+            f"<td class='num' style='color:#aaaaaa;'>{sys_b_count}</td>"
+        )
+
+        coverage_rows_html += f"""
+        <tr>
+            <td style="font-weight:700; color:#e8a020;">{pid}</td>
+            {a_cell}
+            {b_cell}
+            <td style="text-align:center;">
+                <span class="cefr">{cefr_val}</span>
+            </td>
+            <td style="text-align:center;">{status_icon}</td>
+        </tr>"""
+
+    # Total row at the bottom of the coverage table
+    total_a_sessions = int((breakdown_df["system"] == "System_A").sum())
+    total_b_sessions = int((breakdown_df["system"] == "System_B").sum())
+    total_participants = len(participant_ids)
+
+    coverage_block = f"""
+    <h2>Data Coverage Summary</h2>
+    <div style="margin-bottom: 24px;">
+        <p style="
+            font-size: 0.88rem;
+            color: #555555;
+            margin-bottom: 12px;
+        ">
+            Confirms that all participants have sessions logged for
+            both systems. Each row represents one participant.
+            Use this table to check data completeness before
+            drawing conclusions from the analysis.
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Participant ID</th>
+                    <th style="text-align:center;">
+                        System A Sessions
+                    </th>
+                    <th style="text-align:center;">
+                        System B Sessions
+                    </th>
+                    <th style="text-align:center;">CEFR Level</th>
+                    <th style="text-align:center;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {coverage_rows_html}
+                <tr style="
+                    background:#1a1a1a;
+                    color:#e8a020;
+                    font-weight:700;
+                ">
+                    <td>Total ({total_participants} participants)</td>
+                    <td class="num" style="color:#f0c060;">
+                        {total_a_sessions}
+                    </td>
+                    <td class="num" style="color:#7ac8e0;">
+                        {total_b_sessions}
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>"""
+
+    # ----------------------------------------------------------
+    # Timestamp for header and footer (unchanged)
+    # ----------------------------------------------------------
     generated = datetime.datetime.now().strftime("%d %B %Y at %H:%M")
 
+    # ==========================================================
+    # FULL HTML REPORT STRING
+    # All existing structure is preserved exactly.
+    # {interpretation_block} and {coverage_block} are inserted
+    # after {stats_block} and before the <details> dropdown.
+    # ==========================================================
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1436,6 +2299,13 @@ def generate_html_report(summary_df, breakdown_df,
         }}
         .sig    {{ color: #c0392b; }}
         .notsig {{ color: #27ae60; }}
+        details[open] .details-arrow {{
+            display: inline-block;
+            transform: rotate(90deg);
+        }}
+        details summary::-webkit-details-marker {{
+            display: none;
+        }}
         footer {{
             background: #1a1a1a;
             color: #888888;
@@ -1563,30 +2433,6 @@ def generate_html_report(summary_df, breakdown_df,
         </div>
     </div>
 
-    <h2>Per-Participant Breakdown
-        <span style="font-size:0.85rem; font-weight:400;
-                     color:#888; margin-left:12px;">
-            Click a Session ID to open the individual report
-        </span>
-    </h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Session ID</th>
-                <th>System</th>
-                <th>Errors</th>
-                <th>Error-free</th>
-                <th>L1 Yes</th>
-                <th>L1 Possible</th>
-                <th>Top Category</th>
-                <th>Top Error Type</th>
-                <th>CEFR</th>
-                <th>All Error Types</th>
-            </tr>
-        </thead>
-        <tbody>{participant_rows}</tbody>
-    </table>
-
     <h2>Charts &mdash; RQ1 / RQ3: Proportional and Top Error Analysis
         <span style="font-size:0.8rem; font-weight:400;
                      color:#888; margin-left:10px;">
@@ -1617,11 +2463,15 @@ def generate_html_report(summary_df, breakdown_df,
         </div>
         <div class="chart-box">
             <img src="data:image/png;base64,{chart8}"
-                 alt="CEFR Box Plot">
+                 alt="System B Advantage Per Participant">
+        </div>
+        <div class="chart-box full">
+            <img src="data:image/png;base64,{chart11}"
+                 alt="Error Detection Gap by CEFR Level">
         </div>
     </div>
 
-    <h2>Chart &mdash; Comparative Pie Charts
+    <h2>Chart &mdash; Error Counts and Category Proportions
         <span style="font-size:0.8rem; font-weight:400;
                      color:#888; margin-left:10px;">
             Click chart to enlarge
@@ -1637,7 +2487,64 @@ def generate_html_report(summary_df, breakdown_df,
     <h2>Statistical Test &mdash; Chi-Square
         (Error Category Distribution)
     </h2>
+
     {stats_block}
+
+    {laps_section}
+
+    {interpretation_block}
+
+    {coverage_block}
+
+    <details style="margin-top: 36px;">
+        <summary style="
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            border-left: 4px solid #e8a020;
+            padding: 10px 12px;
+            background: #ffffff;
+            border-radius: 4px;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #e0d8cc;
+        ">
+            <span class="details-arrow" style="
+                font-size: 0.9rem;
+                color: #e8a020;
+            ">&#9654;</span>
+            Per-Participant Breakdown
+            <span style="
+                font-size: 0.8rem;
+                font-weight: 400;
+                color: #888;
+                margin-left: 8px;
+            ">Click to expand &mdash; click a Session ID to open individual report</span>
+        </summary>
+
+        <div style="margin-top: 16px;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Session ID</th>
+                    <th>System</th>
+                    <th>Errors</th>
+                    <th>Error-free</th>
+                    <th>L1 Yes</th>
+                    <th>L1 Possible</th>
+                    <th>Top Category</th>
+                    <th>Top Error Type</th>
+                    <th>CEFR</th>
+                    <th>All Error Types</th>
+                </tr>
+            </thead>
+            <tbody>{participant_rows}</tbody>
+        </table>
+        </div>
+    </details>
 
 </div>
 
@@ -1657,7 +2564,6 @@ def generate_html_report(summary_df, breakdown_df,
         f.write(html)
     print(f"\n  Master HTML report saved: {out_path}")
     print("  Open in Chrome:  Invoke-Item analysis_output\\report.html")
-
 
 # ============================================================
 # STEP 13 — INDIVIDUAL PARTICIPANT REPORTS
@@ -2167,6 +3073,7 @@ def main():
     chart_proportional_categories(df_a, df_b)
     chart_error_rate_over_time(df)
     chart_cefr_boxplot(df_a, df_b)
+    chart_cefr_gap(df_a, df_b)
     chart_top_error_types(df)
     chart_comparative_pies(df_a, df_b)
 

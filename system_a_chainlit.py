@@ -1,6 +1,6 @@
 # system_a_chainlit.py
 # Author: M Currie
-# Version: 2.4
+# Version: 2.5 (cleaned, for tutor)
 # ============================================================
 # SYSTEM A — Prompt-Engineered General-Purpose LLM
 # GPT-4 + System Prompt only (no knowledge base)
@@ -8,13 +8,16 @@
 # Features: TTS English + TTS Korean + STT English
 # STT: on_audio_start + on_audio_chunk + on_audio_end
 # Audio: WAV files saved to logs/ — MP3 TTS saved to public/audio/
-# CSV: logs user_stt role for spoken input
+# CSV: logs user role for spoken input
 # FAULT SHEET: hidden background error analysis — separate CSV
 # USER PLAYBACK: recorded audio played back after STT
 # UI: Tutor 1 — Side-by-side layout
 # ID: 3-character participant ID — 1 letter + 2 digits e.g. A42
 # CHANGED v2.4: AskUserMessage replaced with waiting_for_id flag
 #               AskUserMessage returns None in Chainlit 2.10.1
+# CHANGED v2.5: All author="System" in ID phase changed to
+#               author=TUTOR_NAME — eliminates white box placeholders
+#               user_stt role corrected to user in on_audio_end
 # ============================================================
 
 import asyncio
@@ -64,7 +67,6 @@ WELCOME_MESSAGE = """<div style="text-align: center; padding: 8px 0;">
 </div>"""
 
 # ── ID prompt shown after welcome message
-# ── Korean translation: "3자리 ID 코드를 입력해 주세요"
 ID_PROMPT_MESSAGE = """<div style="text-align: center; padding: 8px 0;">
 <p>Please enter your 3-character ID code into the message box.<br>
 <span style="color:#888888; font-size:0.95rem;">
@@ -102,44 +104,22 @@ LOG_DIR     = "logs"
 os.makedirs(LOG_DIR, exist_ok=True)
 
 
-# ── validate_participant_id replaces generate_session_id
-# ── Rules:
-# ──   - Exactly 3 characters
-# ──   - First character must be a letter (A-Z)
-# ──   - Second and third characters must be digits (0-9)
-# ──   - Stored as uppercase — e.g. "a42" becomes "A42"
 def validate_participant_id(raw_input):
     """
     Checks whether the string the user typed is a valid participant ID.
-
     Valid format: 1 letter + 2 digits — e.g. A42, B03, K91
-    Leading/trailing spaces are stripped automatically.
-    The letter is converted to uppercase automatically.
-
-    Returns the cleaned uppercase ID if valid.
-    Returns None if invalid.
+    Returns the cleaned uppercase ID if valid, None if invalid.
     """
     cleaned = raw_input.strip().upper()
-
-    # Must be exactly 3 characters
     if len(cleaned) != 3:
         return None
-
-    # First character must be a letter
     if not cleaned[0].isalpha():
         return None
-
-    # Second and third characters must be digits
     if not cleaned[1].isdigit() or not cleaned[2].isdigit():
         return None
-
     return cleaned
 
 
-# ── Filename uses participant ID + timestamp
-# ── Example: A42_System_A_2026-04-14_143022.csv
-# ── The timestamp makes each session file unique
-# ── even if the same participant uses the system twice
 def create_log_file(session_id):
     today     = datetime.datetime.now().strftime("%Y-%m-%d")
     timestamp = datetime.datetime.now().strftime("%H%M%S")
@@ -159,8 +139,6 @@ def create_log_file(session_id):
     return log_file
 
 
-# ── Fault file also uses participant ID + timestamp
-# ── Example: A42_System_A_2026-04-14_143022_faults.csv
 def create_fault_file(session_id):
     today      = datetime.datetime.now().strftime("%Y-%m-%d")
     timestamp  = datetime.datetime.now().strftime("%H%M%S")
@@ -229,10 +207,6 @@ def log_fault(fault_file, session_id, user_input, error_obj):
 
 # ============================================================
 # SILENT ERROR ANALYSER
-# ── Runs in the background after every user message
-# ── Uses gpt-4o-mini to keep costs low
-# ── Writes results to the fault sheet CSV
-# ── The user never sees this — it is invisible
 # ============================================================
 
 async def analyse_errors(user_input, fault_file, session_id):
@@ -265,7 +239,7 @@ Return the JSON array only. No other text whatsoever."""
     try:
         raw_output = ""
         response = await client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gpt-4",
             messages=[
                 {"role": "system", "content": analysis_prompt},
                 {"role": "user",
@@ -475,20 +449,9 @@ async def text_to_speech_korean(text):
 
 # ============================================================
 # STT — ENGLISH
-# ── Wraps raw PCM in a WAV container
-# ── Saves WAV to logs/ for research records
-# ── Also saves a copy to public/audio/ for in-chat playback
-# ── Returns (transcript_text, public_wav_url)
 # ============================================================
 
 async def speech_to_text(audio_bytes, session_id):
-    """
-    Converts raw PCM audio to WAV, sends to Whisper.
-    Saves WAV to logs/ for research records.
-    Also copies WAV to public/audio/ for in-chat playback.
-    Returns a tuple: (transcribed_text, public_wav_url)
-    """
-
     wav_buffer = io.BytesIO()
     with wave.open(wav_buffer, "wb") as wav_file:
         wav_file.setnchannels(1)
@@ -500,23 +463,19 @@ async def speech_to_text(audio_bytes, session_id):
     timestamp    = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     wav_filename = f"{session_id}_{SYSTEM_NAME}_{timestamp}_user.wav"
 
-    # ── Save to logs/ for research records
     wav_path = os.path.join(LOG_DIR, wav_filename)
     with open(wav_path, "wb") as f:
         f.write(wav_buffer.getvalue())
     print(f"  WAV saved to logs/: {wav_path}")
 
-    # ── Also save to public/audio/ for in-chat playback
     os.makedirs(os.path.join("public", "audio"), exist_ok=True)
     public_wav_path = os.path.join("public", "audio", wav_filename)
     with open(public_wav_path, "wb") as f:
         f.write(wav_buffer.getvalue())
     print(f"  WAV copied to public/audio/: {public_wav_path}")
 
-    # ── URL Chainlit will serve it from
     public_wav_url = f"/public/audio/{wav_filename}"
 
-    # ── Send to Whisper
     wav_buffer.seek(0)
     wav_buffer.name = "audio.wav"
     transcript = await client.audio.transcriptions.create(
@@ -646,11 +605,7 @@ async def on_audio_chunk(chunk: cl.InputAudioChunk):
 
 # ============================================================
 # AUDIO END HANDLER
-# ── Receives (text, url) tuple from speech_to_text()
-# ── Shows transcription + playback player in chat
-# ── Runs fault analysis silently in background
-# ── CHANGED v2.4: guard checks waiting_for_id flag
-# ──               ignores audio if ID not yet entered
+# ── CHANGED v2.5: log role corrected from user_stt to user
 # ============================================================
 
 @cl.on_audio_end
@@ -661,7 +616,6 @@ async def on_audio_end(elements=None):
     cl.user_session.set("audio_buffer", None)
 
     # ── If ID has not been collected yet, ignore audio
-    # ── and remind the user to enter their ID first
     waiting = cl.user_session.get("waiting_for_id")
     if waiting:
         await cl.Message(
@@ -669,7 +623,7 @@ async def on_audio_end(elements=None):
                 "⚠️ Please enter your ID code first. / "
                 "먼저 ID 코드를 입력해 주세요."
             ),
-            author="System"
+            author=TUTOR_NAME
         ).send()
         return
 
@@ -689,7 +643,6 @@ async def on_audio_end(elements=None):
     if not user_text:
         return
 
-    # ── Show transcription + audio playback in chat
     playback_html = f"""
 <div style="
     background: #ffffff;
@@ -729,20 +682,17 @@ async def on_audio_end(elements=None):
 
     await cl.Message(
         content=playback_html,
-        author="System"
+        author=TUTOR_NAME
     ).send()
 
-    # ── Log spoken input
-    log_message("user_stt", user_text, session_id, log_file)
+    # ── CHANGED v2.5: role corrected from user_stt to user
+    log_message("user", user_text, session_id, log_file)
 
-    # ── Run fault analysis silently in background
     if fault_file:
         asyncio.create_task(
             analyse_errors(user_text, fault_file, session_id)
         )
 
-    # ── Build message list and get GPT-4 response
-    # ── System A uses system prompt only — no RAG
     messages = cl.user_session.get("messages")
     messages.append({"role": "user", "content": user_text})
     cl.user_session.set("messages", messages)
@@ -772,35 +722,26 @@ async def on_audio_end(elements=None):
 
 # ============================================================
 # ON CHAT START
-# ── CHANGED v2.4: AskUserMessage removed
-# ──               AskUserMessage returns None in Chainlit 2.10.1
-# ──
-# ── New approach — waiting_for_id flag:
-# ── Step 1 — Show welcome message
-# ── Step 2 — Show ID prompt
-# ── Step 3 — Set waiting_for_id = True in session
-# ── Step 4 — on_message detects the flag and handles ID input
-# ── Step 5 — Once valid ID received, session begins normally
+# ── CHANGED v2.5: ID_PROMPT_MESSAGE author changed to
+# ──               TUTOR_NAME — eliminates white box
 # ============================================================
 
 @cl.on_chat_start
 async def on_chat_start():
 
-    # ── Step 1 — Welcome message — unchanged
+    # ── Step 1 — Welcome message
     await cl.Message(
         content=WELCOME_MESSAGE,
         author=TUTOR_NAME
     ).send()
 
-    # ── Step 2 — Show the ID prompt
+    # ── Step 2 — ID prompt
     await cl.Message(
         content=ID_PROMPT_MESSAGE,
-        author="System"
+        author=TUTOR_NAME
     ).send()
 
-    # ── Step 3 — Set the waiting_for_id flag
-    # ── on_message will check this flag before doing anything else
-    # ── All other session values are None until ID is confirmed
+    # ── Step 3 — Set waiting_for_id flag
     cl.user_session.set("waiting_for_id", True)
     cl.user_session.set("session_id",     None)
     cl.user_session.set("log_file",       None)
@@ -811,16 +752,8 @@ async def on_chat_start():
 
 # ============================================================
 # ON MESSAGE
-# ── CHANGED v2.4: checks waiting_for_id flag first
-# ──
-# ── If waiting_for_id is True:
-# ──   Treat the message as the participant ID attempt
-# ──   Validate it
-# ──   If invalid — show error message, keep waiting
-# ──   If valid  — confirm ID, create files, start session
-# ──
-# ── If waiting_for_id is False:
-# ──   Normal tutor conversation as before
+# ── CHANGED v2.5: all author="System" in ID phase changed
+# ──               to author=TUTOR_NAME
 # ============================================================
 
 @cl.on_message
@@ -830,17 +763,12 @@ async def on_message(message: cl.Message):
     if not user_text:
         return
 
-    # ── Check whether we are still waiting for the ID
     waiting = cl.user_session.get("waiting_for_id")
 
     if waiting:
-        # ── This message is the participant's ID attempt
         validated = validate_participant_id(user_text)
 
         if validated is None:
-            # ── Invalid format — show error and keep waiting
-            # ── The flag stays True so the next message
-            # ── is also treated as an ID attempt
             await cl.Message(
                 content=(
                     "<div style='text-align:center; padding:8px 0;'>"
@@ -856,15 +784,13 @@ async def on_message(message: cl.Message):
                     "<strong>K91</strong>"
                     "</p></div>"
                 ),
-                author="System"
+                author=TUTOR_NAME
             ).send()
             return
 
-        # ── Valid ID — store it and clear the flag
         session_id = validated
         cl.user_session.set("waiting_for_id", False)
 
-        # ── Confirm the ID back to the user
         await cl.Message(
             content=(
                 f"<div style='text-align:center; padding:8px 0;'>"
@@ -873,15 +799,12 @@ async def on_message(message: cl.Message):
                 f"ID가 확인되었습니다: <strong>{session_id}</strong>"
                 f"</p></div>"
             ),
-            author="System"
+            author=TUTOR_NAME
         ).send()
 
-        # ── Create log file and fault file
-        # ── Filenames: A42_System_A_2026-04-14_143022.csv
         log_file   = create_log_file(session_id)
         fault_file = create_fault_file(session_id)
 
-        # ── Store everything in the session
         cl.user_session.set("session_id",   session_id)
         cl.user_session.set("log_file",     log_file)
         cl.user_session.set("fault_file",   fault_file)
@@ -890,12 +813,10 @@ async def on_message(message: cl.Message):
         print(f"  Log file:   {log_file}")
         print(f"  Fault file: {fault_file}")
 
-        # ── Initialise message history with system prompt
         cl.user_session.set("messages", [
             {"role": "system", "content": SYSTEM_PROMPT}
         ])
 
-        # ── Generate and send the tutor opening greeting
         greeting_response = await client.chat.completions.create(
             model="gpt-4",
             messages=[
@@ -922,12 +843,9 @@ async def on_message(message: cl.Message):
         messages.append({"role": "assistant", "content": greeting})
         cl.user_session.set("messages", messages)
 
-        # ── ID phase complete
-        # ── Next message will follow the normal tutor path below
         return
 
     # ── Normal tutor conversation
-    # ── Only reached after a valid ID has been accepted
     session_id = cl.user_session.get("session_id")
     log_file   = cl.user_session.get("log_file")
     fault_file = cl.user_session.get("fault_file")
@@ -937,7 +855,6 @@ async def on_message(message: cl.Message):
 
     log_message("user", user_text, session_id, log_file)
 
-    # ── Run fault analysis silently in background
     if fault_file:
         asyncio.create_task(
             analyse_errors(user_text, fault_file, session_id)
@@ -947,7 +864,6 @@ async def on_message(message: cl.Message):
     messages.append({"role": "user", "content": user_text})
     cl.user_session.set("messages", messages)
 
-    # ── System A — uses system prompt only — no RAG retrieval
     response = await client.chat.completions.create(
         model="gpt-4",
         messages=messages
