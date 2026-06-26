@@ -1,5 +1,3 @@
-# Dissertation Report — Public Repository
-
 **Prompt-Engineered General-Purpose LLMs vs. Domain-Specific Adaptive AI Systems:
 A Comparative Evaluation of Adaptive Performance in ESL Education for Korean L1 Learners**
 
