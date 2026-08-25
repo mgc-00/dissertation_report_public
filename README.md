@@ -1,4 +1,4 @@
-# ESL Tutor AI System Comparison
+# ESL Tutor, AI System Comparison
 
 A comparative AI project evaluating two GPT-4-based ESL tutoring systems designed to support Korean L1 learners of English.
 
