@@ -2,7 +2,7 @@
 
 A comparative AI project evaluating two GPT-4-based ESL tutoring systems designed to support Korean L1 learners of English.
 
-## Project Summary
+## Summary
 
 This project compares two approaches to building an AI-powered ESL tutor:
 
