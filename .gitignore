@@ -1,28 +1,46 @@
-# Secret files
+# Secrets
 .env
+.env.*
+!.env.example
 
 # Virtual environments
 venv/
 .venv/
 
-# ChromaDB local database
-chroma_db/
-
 # Python cache
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
 
-# VS Code settings
+# Local config
+.python-version
+
+# Local databases / vector stores
+chroma_db/
+
+# Generated data / outputs
+*.npy
+logs/
+analysis_output/
+backup/
+.files/
+public/audio/
+
+# Chainlit local/generated files
+.chainlit/
+
+# Documents
+*.docx
+*.doc
+
+# IDE/editor
 .vscode/
+.idea/
 
 # OS files
 .DS_Store
 Thumbs.db
-# Pre-computed FAISS embeddings — generated locally
-kb_embeddings.npy
-kb_documents.npy
-kb_metadatas.npy
-*.docx
-*.doc
-public/audio/
+Desktop.ini
